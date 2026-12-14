@@ -26,7 +26,7 @@
       <nav class="nav" id="site-nav" aria-label="Main">
         <a href="index.html#about">About</a>
         <a href="index.html#practice">Practice</a>
-        <a href="portfolio.html">Portfolio</a>
+        <a href="media.html">Media</a>
         <a href="ai-tools.html" aria-current="page">AI Tools</a>
         <a class="btn btn-sm" href="work-with-me.html">Work With Me</a>
       </nav>
@@ -48,7 +48,18 @@
           <div><h3>Supervised</h3><p class="muted">Nothing is filed, sent or signed without an attorney’s approval, consistent with ABA Formal Opinion 512.</p></div>
           <div><h3>Confidential</h3><p class="muted">Client data stays inside approved systems, with consent and confidentiality rules enforced in the tool itself.</p></div>
         </div>
-        <div class="grid grid-3" data-feed="ai_tools" data-variant="full"></div>
+        <div class="tool-switch filters" role="group" aria-label="Jump to">
+          <a class="chip" href="#for-clients">For clients</a>
+          <a class="chip" href="#for-lawyers">Pro tools for lawyers</a>
+        </div>
+        <section class="tool-group" id="for-clients">
+          <div class="group-head"><h2>For clients</h2><p class="muted">Tools that help founders and businesses understand their documents and get organized before we talk.</p></div>
+          <div class="grid grid-3" data-feed="ai_tools" data-variant="full" data-audience="client" data-empty="Client-facing tools are on the way."></div>
+        </section>
+        <section class="tool-group" id="for-lawyers">
+          <div class="group-head"><h2>Pro tools for lawyers</h2><p class="muted">For attorneys and firms: drafting from precedent, diligence review and AI ethics compliance.</p></div>
+          <div class="grid grid-3" data-feed="ai_tools" data-variant="full" data-audience="lawyer" data-empty="Tools for lawyers are on the way."></div>
+        </section>
         <div class="cta-band" style="border-radius:14px;margin-top:56px;padding:48px 0">
           <div class="wrap">
             <div>
@@ -73,8 +84,8 @@
         <div>
           <h4>Explore</h4>
           <ul>
-            <li><a href="portfolio.html#writing">Writing</a></li>
-            <li><a href="portfolio.html#videos">Videos</a></li>
+            <li><a href="media.html#writing">Writing</a></li>
+            <li><a href="media.html#videos">Videos</a></li>
             <li><a href="ai-tools.html">AI Tools</a></li>
             <li><a href="work-with-me.html">Work With Me</a></li>
           </ul>

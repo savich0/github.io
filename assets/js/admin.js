@@ -40,9 +40,10 @@ const CONTENT = {
   },
   ai_tools: {
     label: 'AI Tools', singular: 'tool',
-    columns: [['name', 'Name'], ['status', 'Status', (s) => STATUS_LABEL[s] || s], ['is_published', 'Live', yesNo]],
+    columns: [['name', 'Name'], ['audience', 'For', (a) => AUDIENCE_LABEL[a] || a], ['status', 'Status', (s) => STATUS_LABEL[s] || s], ['is_published', 'Live', yesNo]],
     fields: [
       { name: 'name', label: 'Name', type: 'text', required: true },
+      { name: 'audience', label: 'Who it’s for', type: 'select', options: Object.entries(AUDIENCE_LABEL), required: true, hint: 'Client-facing tools and pro tools for lawyers show in separate sections.' },
       { name: 'tagline', label: 'One-line summary', type: 'text' },
       { name: 'status', label: 'Status', type: 'select', options: Object.entries(STATUS_LABEL), required: true },
       { name: 'description', label: 'Description', type: 'textarea' },
@@ -55,6 +56,7 @@ const CONTENT = {
   },
 };
 
+const AUDIENCE_LABEL = { lawyer: 'Pro tool for lawyers', client: 'Client-facing' };
 const INQUIRY_STATUS = ['new', 'contacted', 'conflict_check', 'engaged', 'declined', 'closed'];
 const AREA_LABEL = { corporate: 'Corporate & startup', contracts: 'Contracts', general: 'General practice', ai_governance: 'AI governance', other: 'Other' };
 const TIMELINE_LABEL = { urgent: 'Urgent (days)', weeks: 'Within a few weeks', months: 'Within a few months', exploring: 'Just exploring' };
@@ -315,7 +317,7 @@ async function renderProfile(panel) {
   panel.replaceChildren(el('div', { class: 'profile-admin' }, frame,
     el('div', {},
       el('h3', {}, 'Your photo'),
-      el('p', { class: 'muted' }, 'Shown on the home page and the Portfolio page. A portrait-orientation headshot works best (about 1200 × 1500 px, JPG, PNG or WebP).'),
+      el('p', { class: 'muted' }, 'Shown on the home page and the Media page. A portrait-orientation headshot works best (about 1200 × 1500 px, JPG, PNG or WebP).'),
       el('div', { class: 'field' }, el('label', { for: 'photo-file' }, 'Choose image'), input),
       el('div', { style: 'display:flex;gap:10px;flex-wrap:wrap' }, upload, remove),
       status)));

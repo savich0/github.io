@@ -349,3 +349,9 @@ dialog .dlg-foot { display: flex; justify-content: space-between; gap: 12px; pad
 .profile-admin { display: grid; grid-template-columns: 260px 1fr; gap: 40px; align-items: start; max-width: 820px; }
 .admin-portrait { max-width: 260px; justify-self: start; }
 @media (max-width: 700px) { .profile-admin { grid-template-columns: 1fr; } }
+
+/* AI tools: client vs lawyer sections */
+.tool-switch { margin-bottom: 8px; }
+.tool-switch .chip { text-decoration: none; }
+.tool-group { padding-top: 36px; scroll-margin-top: 90px; }
+.tool-group + .tool-group { margin-top: 24px; }

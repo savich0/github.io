@@ -5,8 +5,8 @@ A fast static site with a Supabase back end.
 | Page | File | What it does |
 |---|---|---|
 | Home | `index.html` | Hero with your photo, credentials, practice areas, latest articles/videos/tools, bio, call to action |
-| Portfolio | `portfolio.html` | Your media profile: articles and videos with All / Writing / Videos filters and search |
-| AI Tools | `ai-tools.html` | Showcase of your legal AI plugins |
+| Media | `media.html` | Your media profile: articles and videos with All / Writing / Videos filters and search |
+| AI Tools | `ai-tools.html` | Legal AI tools in two sections: For clients, and Pro tools for lawyers |
 | Work With Me | `work-with-me.html` | Client inquiry form with conflict-check fields and disclaimers |
 | Admin | `admin.html` | Private: sign in to post content and read or triage inquiries |
 
@@ -45,8 +45,8 @@ file adds security headers on Netlify and Cloudflare.
 Go to `https://your-domain/admin.html`, sign in, and use the tabs:
 - **Articles**: title, journal, citation, date, abstract, topics, PDF upload and/or a publisher/SSRN link.
 - **Videos**: paste the video link and choose the platform.
-- **AI Tools**: name, summary, status, features (one per line), demo and product links.
-- **Profile photo**: upload your headshot; it appears on the home and Portfolio pages.
+- **AI Tools**: name, who it’s for (client-facing or pro tool for lawyers), summary, status, features (one per line), demo and product links.
+- **Profile photo**: upload your headshot; it appears on the home and Media pages.
 - **Inquiries**: every form submission, with status (new → contacted → conflict check → engaged/declined/closed) and private notes.
 
 Nothing appears publicly until **Show on the site** is ticked.

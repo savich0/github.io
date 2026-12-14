@@ -6,7 +6,7 @@ import { el, formatDate, youtubeId, PLATFORM_LABEL, STATUS_LABEL } from './util.
 const COLUMNS = {
   articles: 'id,title,publication,citation,published_on,abstract,pdf_path,external_url,tags',
   videos: 'id,title,platform,url,description,thumbnail_url,published_on,tags',
-  ai_tools: 'id,name,tagline,description,features,status,link_url,demo_url',
+  ai_tools: 'id,name,tagline,description,features,status,link_url,demo_url,audience',
 };
 
 export async function load(table, limit) {
@@ -41,7 +41,7 @@ export function articleCard(a) {
     el('div', { class: 'actions' },
       pdf && el('a', { href: pdf, target: '_blank', rel: 'noopener' }, 'Read PDF →'),
       a.external_url && el('a', { href: a.external_url, target: '_blank', rel: 'noopener' }, 'Publisher →'),
-      !pdf && !a.external_url && el('a', { href: 'portfolio.html#writing' }, 'All writing →')));
+      !pdf && !a.external_url && el('a', { href: 'media.html#writing' }, 'All writing →')));
 }
 
 export function articleRow(a) {
@@ -130,11 +130,12 @@ for (const box of document.querySelectorAll('[data-feed]')) {
   const variant = box.dataset.variant || 'compact';
   const render = RENDER[`${table}:${variant}`];
   load(table, Number(box.dataset.limit) || 0)
-    .then((rows) => {
+    .then((all) => {
+      const rows = box.dataset.audience ? all.filter((r) => (r.audience || 'lawyer') === box.dataset.audience) : all;
       if (!rows.length) {
         // On the home page, hide a section until it has content.
         if (variant === 'compact') { const sec = box.closest('section'); if (sec) sec.hidden = true; return; }
-        box.replaceChildren(empty(EMPTY[table])); return;
+        box.replaceChildren(empty(box.dataset.empty || EMPTY[table])); return;
       }
       box.replaceChildren(...rows.map(render));
     })

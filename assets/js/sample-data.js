@@ -28,22 +28,28 @@ export const SAMPLE = {
   ],
   ai_tools: [
     {
-      id: 't1', name: 'Disclosure Review Assistant', status: 'case_study',
+      id: 't1', name: 'Disclosure Review Assistant', status: 'case_study', audience: 'lawyer',
       tagline: 'Audits client agreements against SPA representations and drafts disclosure schedules.',
       description: 'Sample entry drawn from your résumé. Edit the description to say what you are comfortable sharing publicly.',
       features: ['Routes findings to the matching rep section', 'Builds a master contracts table', 'Attorney approval before anything is filed'],
     },
     {
-      id: 't2', name: 'AI Ethics Compliance Layer', status: 'case_study',
+      id: 't2', name: 'AI Ethics Compliance Layer', status: 'case_study', audience: 'lawyer',
       tagline: 'Enforces a firm’s AI use policy inside every drafting tool.',
       description: 'Sample entry. Grounded in Rules 1.1, 1.6 and 2.1 and ABA Formal Opinion 512.',
       features: ['Confidentiality and client-consent checks', 'Source-tags every AI-generated passage', 'Verification gate for attorney review'],
     },
     {
-      id: 't3', name: 'Precedent-Grounded Drafter', status: 'in_development',
+      id: 't3', name: 'Precedent-Grounded Drafter', status: 'in_development', audience: 'lawyer',
       tagline: 'Drafts from a firm’s own precedent library, with every passage traceable.',
       description: 'Sample entry. Link to a demo video, a repository or a product page.',
       features: ['Three grounded drafting options', 'Tracked changes and provenance comments', 'Works from the firm’s forms'],
+    },
+    {
+      id: 't4', name: 'Founder Formation Guide', status: 'in_development', audience: 'client',
+      tagline: 'Walks a founder through entity choice and gathers what counsel needs.',
+      description: 'Sample client-facing entry. Mark a tool “Client-facing” in the admin panel to list it here.',
+      features: ['Plain-English questions', 'Organized summary for your attorney', 'No legal advice without review'],
     },
   ],
 };

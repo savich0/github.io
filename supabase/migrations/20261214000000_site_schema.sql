@@ -193,3 +193,10 @@ create policy "Admins delete site files" on storage.objects
 create policy "Admins list site files" on storage.objects
   for select to authenticated
   using (bucket_id = 'articles' and (select public.is_admin()));
+
+-- (applied separately as later migrations on the live project)
+-- profile_photo_and_inquiry_alerts: site_profile, notification_settings,
+--   intake_submissions.notified_at, intake_notify trigger -> notify-intake function
+alter table public.ai_tools
+  add column if not exists audience text not null default 'lawyer'
+  check (audience in ('client', 'lawyer'));
