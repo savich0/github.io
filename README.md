@@ -1,0 +1,86 @@
+# Jonathan G. Savich: personal & practice website
+
+A fast static site with a Supabase back end.
+
+| Page | File | What it does |
+|---|---|---|
+| Home | `index.html` | Hero, credentials, practice areas, latest articles/videos/tools, bio, call to action |
+| Writing | `articles.html` | Law review articles with search and topic filters, PDF downloads, publisher links |
+| Media | `media.html` | Social media videos (YouTube plays on the page; TikTok, Instagram, LinkedIn and X link out) |
+| AI Tools | `ai-tools.html` | Showcase of legal AI plugins |
+| Work With Me | `work-with-me.html` | Client inquiry form with conflict-check fields and disclaimers |
+| Admin | `admin.html` | Private: sign in to post content and read or triage inquiries |
+
+**Why two hosts?** Supabase runs the database, file storage (PDFs) and sign-in, but it
+does not serve web pages: its storage returns HTML as plain text. The pages themselves
+go on a free static host (Netlify, Cloudflare Pages or Vercel).
+
+---
+
+## 1. Set up Supabase (one time)
+
+1. Create a project at supabase.com (or have Claude create it for you).
+2. **SQL Editor** → paste and run `supabase/migrations/20261214000000_site_schema.sql`.
+   This creates the tables, the security rules and the `articles` storage bucket.
+3. **Authentication → Users → Add user**: create your own login (email + password).
+   Then turn **off** public sign-ups (Authentication → Sign In / Providers → "Allow new users to sign up").
+4. Make yourself the administrator. In the SQL Editor:
+   ```sql
+   insert into public.site_admins (user_id)
+   select id from auth.users where email = 'YOUR-LOGIN-EMAIL';
+   ```
+5. **Project Settings → API**: copy the Project URL and the publishable (anon) key into
+   `assets/js/config.js`. The publishable key is safe in public code; the security rules
+   protect the data. **Never** put the `service_role`/secret key in the site.
+6. **Authentication → URL Configuration**: set Site URL to your live domain.
+
+## 2. Publish the pages
+
+Easiest: Netlify. Go to app.netlify.com/drop and drag this whole folder in. Then add
+your own domain in Site settings → Domain management. Cloudflare Pages and Vercel
+work the same way (no build step; publish directory is the folder root). The `_headers`
+file adds security headers on Netlify and Cloudflare.
+
+## 3. Add content
+
+Go to `https://your-domain/admin.html`, sign in, and use the tabs:
+- **Articles**: title, journal, citation, date, abstract, topics, PDF upload and/or a publisher/SSRN link.
+- **Videos**: paste the video link and choose the platform.
+- **AI Tools**: name, summary, status, features (one per line), demo and product links.
+- **Inquiries**: every form submission, with status (new → contacted → conflict check → engaged/declined/closed) and private notes.
+
+Nothing appears publicly until **Show on the site** is ticked.
+
+Social profile links for the footer go in `assets/js/config.js`.
+
+## 4. Optional: email alert for new inquiries
+
+`supabase/functions/notify-intake` emails you a short notice (no summary text) when someone submits the form.
+1. Create a free Resend account and verify your domain.
+2. Deploy the function, with JWT verification off, and set the secrets
+   `RESEND_API_KEY`, `NOTIFY_TO`, `NOTIFY_FROM` and `WEBHOOK_SECRET`.
+3. **Database → Webhooks → Create**: table `intake_submissions`, event `INSERT`, type
+   Supabase Edge Function `notify-intake`, header `x-webhook-secret: <same secret>`.
+
+## Security model (tested)
+
+- Visitors can read only published content, and can **only insert** into the inquiry
+  table. They cannot read, change or delete inquiries, or set status or notes.
+- Signed-in accounts that are not in `site_admins` get nothing extra.
+- Only admins can write content, upload or delete files, and read inquiries.
+- The form has a hidden honeypot field and a minimum fill time against spam bots.
+  If spam becomes a problem, add Cloudflare Turnstile.
+- All database text is rendered as text (never as HTML), and links are limited to http(s).
+
+## Before launch: professional-responsibility checklist
+
+- [ ] Review the footer disclaimer and all copy against Texas Disciplinary Rules of
+      Professional Conduct Part VII (Rules 7.01–7.06), including whether the site must be
+      filed with the State Bar's Advertising Review Department.
+- [ ] If you take clients outside Texas or live in another state, confirm the
+      jurisdiction language and that general-practice services avoid unauthorized practice.
+- [ ] Confirm your employer allows outside practice, and review how your role and the AI tools
+      are described (the tool write-ups are drafts based on your résumé; publish only what
+      the firm is comfortable making public).
+- [ ] Post only PDFs you hold the rights to (check the journal's author agreement).
+- [ ] Replace the practice-area bullets with the services you actually offer.

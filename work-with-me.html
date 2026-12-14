@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Work With Me | Jonathan G. Savich</title>
+  <meta name="description" content="Start an inquiry with Jonathan G. Savich for corporate, startup, general practice or law-firm AI governance matters.">
+  <meta property="og:title" content="Work With Me | Jonathan G. Savich">
+  <meta property="og:description" content="Start an inquiry with Jonathan G. Savich for corporate, startup, general practice or law-firm AI governance matters.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%231b2a41'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='32' text-anchor='middle' fill='%23f3e9d2'%3EJS%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">JS</span>
+        <span class="brand-name">Jonathan G. Savich<small>Attorney at Law</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a href="index.html#about">About</a>
+        <a href="index.html#practice">Practice</a>
+        <a href="articles.html">Writing</a>
+        <a href="media.html">Media</a>
+        <a href="ai-tools.html">AI Tools</a>
+        <a class="btn btn-sm" href="work-with-me.html" aria-current="page">Work With Me</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="eyebrow">Work with me</p>
+        <h1>Start an inquiry</h1>
+        <p class="lede">Tell me briefly what you need. I’ll check for conflicts and get back to you, usually within two business days.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap form-layout">
+        <div>
+          <h2 style="font-size:1.6rem">How it works</h2>
+          <ol class="steps">
+            <li><strong>Send a short inquiry</strong><span>The basics only: who you are, who else is involved, and what you need.</span></li>
+            <li><strong>Conflict check</strong><span>Before discussing details, I confirm I can take the matter.</span></li>
+            <li><strong>Consultation</strong><span>We talk through your goals, options, timing and cost.</span></li>
+            <li><strong>Engagement letter</strong><span>Scope and fees are confirmed in writing before work begins.</span></li>
+          </ol>
+          <div class="notice">
+            <p><strong>Please read before submitting.</strong> Sending this form does not create an attorney-client relationship, and I can’t treat what you send as confidential until we’ve agreed to work together. Don’t include sensitive details or documents yet.</p>
+            <p style="margin:0"><strong>Licensure.</strong> I am licensed in Texas. If your matter is governed by another state’s law, I’ll tell you whether I can help or point you to someone who can.</p>
+          </div>
+        </div>
+
+        <form class="panel" id="intake-form" novalidate>
+          <div class="field-row">
+            <div class="field"><label for="full_name">Full name <span class="req">*</span></label><input id="full_name" name="full_name" required minlength="2" maxlength="200" autocomplete="name"></div>
+            <div class="field"><label for="email">Email <span class="req">*</span></label><input id="email" name="email" type="email" required maxlength="254" autocomplete="email"></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" maxlength="40" autocomplete="tel"></div>
+            <div class="field"><label for="jurisdiction">State where the matter arises <span class="req">*</span></label><input id="jurisdiction" name="jurisdiction" required minlength="2" maxlength="100" placeholder="e.g. Texas"></div>
+          </div>
+          <div class="field">
+            <span class="label">I am contacting you as <span class="req">*</span></span>
+            <div class="radio-group">
+              <label><input type="radio" name="client_type" value="individual" required> An individual</label>
+              <label><input type="radio" name="client_type" value="business"> A business</label>
+            </div>
+          </div>
+          <div class="field" data-org hidden><label for="organization">Business name</label><input id="organization" name="organization" maxlength="200" autocomplete="organization"></div>
+          <div class="field-row">
+            <div class="field"><label for="practice_area">Type of matter <span class="req">*</span></label>
+              <select id="practice_area" name="practice_area" required>
+                <option value="">Choose one…</option>
+                <option value="corporate">Corporate &amp; startup</option>
+                <option value="contracts">Contracts</option>
+                <option value="general">General practice</option>
+                <option value="ai_governance">AI governance for a firm</option>
+                <option value="other">Something else</option>
+              </select>
+            </div>
+            <div class="field"><label for="timeline">Timeline</label>
+              <select id="timeline" name="timeline">
+                <option value="">Choose one…</option>
+                <option value="urgent">Urgent (days)</option>
+                <option value="weeks">Within a few weeks</option>
+                <option value="months">Within a few months</option>
+                <option value="exploring">Just exploring</option>
+              </select>
+            </div>
+          </div>
+          <div class="field"><label for="other_parties">Other people or companies involved</label><input id="other_parties" name="other_parties" maxlength="1000"><span class="hint">Names only, for the conflict check (e.g. the other side of a contract, co-founders, investors).</span></div>
+          <div class="field"><label for="summary">Briefly, what do you need help with? <span class="req">*</span></label><textarea id="summary" name="summary" required minlength="10" maxlength="3000"></textarea><span class="hint">A few sentences is plenty. Please leave out confidential details for now.</span></div>
+          <div class="field"><label for="referral_source">How did you hear about me?</label><input id="referral_source" name="referral_source" maxlength="200"></div>
+          <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+          <div class="field"><label class="check"><input type="checkbox" name="acknowledged" required> <span>I understand that submitting this form does not create an attorney-client relationship and that I should not send confidential information until an engagement is confirmed. <span class="req">*</span></span></label></div>
+          <button class="btn" type="submit">Send inquiry</button>
+          <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+    <script type="module">
+      const area = new URLSearchParams(location.search).get('area');
+      if (area) { const s = document.getElementById('practice_area'); if ([...s.options].some(o => o.value === area)) s.value = area; }
+    </script>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h4>Jonathan G. Savich</h4>
+          <p>Attorney licensed in Texas. Corporate and startup law, general practice, and legal AI.</p>
+          <p><a href="work-with-me.html">Start an inquiry →</a></p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="articles.html">Writing</a></li>
+            <li><a href="media.html">Media</a></li>
+            <li><a href="ai-tools.html">AI Tools</a></li>
+            <li><a href="work-with-me.html">Work With Me</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Elsewhere</h4>
+          <ul data-social></ul>
+        </div>
+      </div>
+      <div class="disclaimer">
+        <p><strong>Attorney Advertising.</strong> Jonathan G. Savich is the attorney responsible for the content of this website. Licensed to practice law in Texas only. Not certified by the Texas Board of Legal Specialization.</p>
+        <p>This website provides general information, not legal advice. Viewing this site, or contacting me through it, does not create an attorney-client relationship. Please do not send confidential information until an engagement has been confirmed in writing. Prior results do not guarantee a similar outcome. Articles, videos and tool descriptions reflect my personal views and not those of any employer or client.</p>
+        <p>© <span data-year>2026</span> Jonathan G. Savich.</p>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="assets/js/layout.js"></script>
+  <script type="module" src="assets/js/intake.js"></script>
+</body>
+</html>
