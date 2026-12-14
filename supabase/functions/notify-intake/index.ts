@@ -57,9 +57,14 @@ Deno.serve(async (req) => {
     `<tr><td style="color:#6b7280;vertical-align:top;white-space:nowrap">${esc(k)}</td><td style="white-space:pre-wrap">${esc(String(v))}</td></tr>`).join('')}</table>
 <p style="color:#6b7280;font-size:13px">Not yet a client: run a conflict check before discussing details. Reply to this email to answer ${esc(r.full_name)} directly.</p></div>`;
 
+  const apiKey = (Deno.env.get('RESEND_API_KEY') ?? '').trim().replace(/^["']|["']$/g, '');
+  if (!apiKey || !apiKey.startsWith('re_')) {
+    await db.from('intake_submissions').update({ notified_at: null }).eq('id', r.id);
+    return new Response(apiKey ? `RESEND_API_KEY is set but does not look like a Resend key (length ${apiKey.length})` : 'RESEND_API_KEY is not set', { status: 500 });
+  }
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
-    headers: { Authorization: `Bearer ${Deno.env.get('RESEND_API_KEY')}`, 'Content-Type': 'application/json' },
+    headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
       from: Deno.env.get('NOTIFY_FROM') ?? 'Website Inquiries <onboarding@resend.dev>',
       to: [settings.notify_email],

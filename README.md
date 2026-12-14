@@ -5,7 +5,8 @@ A fast static site with a Supabase back end.
 | Page | File | What it does |
 |---|---|---|
 | Home | `index.html` | Hero with your photo, credentials, practice areas, latest articles/videos/tools, bio, call to action |
-| Portfolio | `portfolio.html` | Writing, videos and AI tools in one filterable profile: All / Writing / Videos / AI Tools, plus search |
+| Portfolio | `portfolio.html` | Your media profile: articles and videos with All / Writing / Videos filters and search |
+| AI Tools | `ai-tools.html` | Showcase of your legal AI plugins |
 | Work With Me | `work-with-me.html` | Client inquiry form with conflict-check fields and disclaimers |
 | Admin | `admin.html` | Private: sign in to post content and read or triage inquiries |
 

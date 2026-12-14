@@ -1,4 +1,4 @@
-import { load, articleRow, videoCard, toolCard, empty } from './content.js';
+import { load, articleRow, videoCard, empty } from './content.js';
 import { el } from './util.js';
 
 const GROUPS = [
@@ -6,8 +6,6 @@ const GROUPS = [
     search: ['title', 'publication', 'citation', 'abstract', 'tags'] },
   { key: 'videos', table: 'videos', title: 'Videos', blurb: 'Talks, interviews and short explainers.', render: videoCard, layout: 'grid',
     search: ['title', 'description', 'tags', 'platform'] },
-  { key: 'tools', table: 'ai_tools', title: 'AI Tools', blurb: 'Legal AI plugins built to be grounded, supervised and confidential.', render: toolCard, layout: 'grid',
-    search: ['name', 'tagline', 'description', 'features'] },
 ];
 
 const root = document.querySelector('[data-portfolio]');
