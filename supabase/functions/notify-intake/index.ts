@@ -12,7 +12,7 @@ const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ??
   JSON.parse(Deno.env.get('SUPABASE_SECRET_KEYS') ?? '{}').default;
 
 const AREA: Record<string, string> = {
-  corporate: 'Corporate & startup', contracts: 'Contracts', general: 'General practice',
+  corporate: 'Corporate & startup', constitutional: 'Constitutional law', contracts: 'Contracts', general: 'General practice',
   ai_governance: 'AI governance for a firm', other: 'Other',
 };
 const TIMELINE: Record<string, string> = {

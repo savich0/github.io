@@ -58,7 +58,7 @@ const CONTENT = {
 
 const AUDIENCE_LABEL = { lawyer: 'Pro tool for lawyers', client: 'Client-facing' };
 const INQUIRY_STATUS = ['new', 'contacted', 'conflict_check', 'engaged', 'declined', 'closed'];
-const AREA_LABEL = { corporate: 'Corporate & startup', contracts: 'Contracts', general: 'General practice', ai_governance: 'AI governance', other: 'Other' };
+const AREA_LABEL = { corporate: 'Corporate & startup', constitutional: 'Constitutional law', contracts: 'Contracts', general: 'General practice', ai_governance: 'AI governance', other: 'Other' };
 const TIMELINE_LABEL = { urgent: 'Urgent (days)', weeks: 'Within a few weeks', months: 'Within a few months', exploring: 'Just exploring' };
 
 function yesNo(v) { return el('span', { class: `pill ${v ? 'yes' : ''}` }, v ? 'Live' : 'Draft'); }

@@ -200,3 +200,7 @@ create policy "Admins list site files" on storage.objects
 alter table public.ai_tools
   add column if not exists audience text not null default 'lawyer'
   check (audience in ('client', 'lawyer'));
+-- add_constitutional_practice_area
+alter table public.intake_submissions drop constraint if exists intake_submissions_practice_area_check;
+alter table public.intake_submissions add constraint intake_submissions_practice_area_check
+  check (practice_area in ('corporate','constitutional','contracts','general','ai_governance','other'));
