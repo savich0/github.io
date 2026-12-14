@@ -42,6 +42,7 @@ const baseline = {
   steps: [
     {
       name: 'Drafting rules',
+      uses: ['rules', 'engine'],
       summary: 'The firm’s drafting rules, and this client’s own rules, are read and followed first.',
       body: () => [
         ...say('A rule is a call the firm has already made on a point a drafter could decide either way. A client rule outranks a firm rule for that client.'),
@@ -54,6 +55,7 @@ const baseline = {
     },
     {
       name: 'Client context',
+      uses: ['client', 'engine'],
       summary: 'Only because the wording needs it: the client’s memory and document index are read.',
       body: () => [
         ...say('The request names a client and needs language the client may already use, so the tool looks at what the client has signed before writing anything new.'),
@@ -64,6 +66,7 @@ const baseline = {
     },
     {
       name: 'The look',
+      uses: ['client', 'library', 'engine'],
       summary: 'Library forms, the client’s own documents, model documents and the law, weighed with no fixed priority.',
       body: () => [
         table(['Where it looked', 'What it found', 'Used'], [
@@ -77,6 +80,7 @@ const baseline = {
     },
     {
       name: 'Firm tone',
+      uses: ['rules', 'engine'],
       summary: 'Only the words no source supplies are written by AI, and they are written in the firm’s voice.',
       body: () => [
         ...say('Most of the clause comes word for word from the Atlas Labs agreement. Two short pieces had to be written to fit this agreement’s defined terms and numbering. Those, and only those, are AI-drafted.'),
@@ -92,6 +96,7 @@ const baseline = {
     },
     {
       name: 'Objectivity agent',
+      uses: ['agent'],
       summary: 'A separate reviewer that did not write the text reads it cold against the request.',
       body: () => [
         ...say('The agent gets only the document and what the attorney asked for: no library, no sources, no style guide. That is the point. It has nothing to lean toward.'),
@@ -105,6 +110,7 @@ const baseline = {
     },
     {
       name: 'Source tags',
+      uses: ['output'],
       summary: 'Every passage says where it came from, so the attorney can check it in seconds.',
       output: true,
       body: () => [
@@ -147,6 +153,7 @@ const drafter = {
   steps: [
     {
       name: 'Pick the base',
+      uses: ['client', 'library', 'engine'],
       summary: 'The tool settles which document to build from, in a fixed order.',
       body: () => [
         el('ol', { class: 'demo-order' },
@@ -159,6 +166,7 @@ const drafter = {
     },
     {
       name: 'Ground it',
+      uses: ['client', 'engine'],
       summary: 'Every deal value is pulled from a document and cited. Nothing is guessed.',
       body: () => [
         table(['Value', 'Filled with', 'From'], [
@@ -173,6 +181,7 @@ const drafter = {
     },
     {
       name: 'Choose how to build it',
+      uses: ['client', 'library', 'rules', 'engine'],
       summary: 'The selection screen. Nothing is written until the attorney presses Generate on a card.',
       chooser: true,
       body: (state, rerender) => [
@@ -195,6 +204,7 @@ const drafter = {
     },
     {
       name: 'The draft',
+      uses: ['output'],
       summary: 'The picked option, and nothing else, as a Word file: every edit tracked, every source tagged.',
       output: true,
       body: (state) => {
@@ -236,6 +246,7 @@ const drafter = {
     },
     {
       name: 'Delivery',
+      uses: ['output'],
       summary: 'A plain-words note with the file, so the attorney knows exactly what to check.',
       body: (state) => {
         const m = state.mode;
@@ -264,12 +275,20 @@ function mountDemo(root) {
   const tabs = root.querySelector('[data-demo-tabs]');
   const stage = root.querySelector('[data-demo-stage]');
 
+  // Light up the diagram's sources and stages that the current step draws on.
+  const flow = root.querySelector('[data-flow]');
+  function lightFlow(keys) {
+    if (!flow) return;
+    flow.classList.toggle('has-lit', keys.length > 0);
+    flow.querySelectorAll('[data-node]').forEach((n) => n.classList.toggle('lit', keys.includes(n.dataset.node)));
+  }
+
   function renderTabs() {
     tabs.replaceChildren(...Object.entries(demos).map(([key, d]) =>
       el('button', {
         type: 'button', role: 'tab', 'aria-selected': String(state.demo === key), id: `demo-tab-${key}`,
         'aria-controls': 'demo-stage',
-        onclick: () => { state.demo = key; state.step = 0; render(); },
+        onclick: () => { state.demo = key; state.step = 0; render(true); },
       }, d.tab)));
   }
 
@@ -301,6 +320,8 @@ function mountDemo(root) {
             ? el('button', { type: 'button', class: 'btn btn-sm', onclick: () => { state.step += 1; render(true); } }, step.chooser ? 'Generate →' : 'Next →')
             : el('button', { type: 'button', class: 'btn btn-sm btn-ghost', onclick: () => { state.demo = state.demo === 'baseline' ? 'drafter' : 'baseline'; state.step = 0; render(true); } },
               state.demo === 'baseline' ? 'See the Library Drafter →' : 'See the Drafting Baseline →'))));
+    if (focusStage) state.touched = true; // the diagram stays fully lit until a visitor starts stepping
+    lightFlow(state.touched ? step.uses || [] : []);
     if (focusStage) stage.querySelector('.demo-panel')?.focus({ preventScroll: true });
   }
 

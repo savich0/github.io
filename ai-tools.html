@@ -63,6 +63,49 @@
         </section>
         <section class="tool-group pro-demo" id="pro-tools-demo" data-pro-demo>
           <div class="group-head"><h2>See them work</h2><p class="muted">Two of the pro tools, step by step: what goes in, what the tool does, and what the attorney gets back.</p></div>
+          <figure class="flow" data-flow aria-labelledby="flow-cap">
+            <figcaption id="flow-cap" class="flow-cap"><strong>How the tools work.</strong> Three sources feed every draft at once, a separate reviewer checks it, and the attorney gets a document that says where each passage came from.</figcaption>
+            <div class="flow-grid">
+              <div class="flow-sources">
+                <div class="flow-node src" data-node="client">
+                  <span class="flow-kicker">Source</span>
+                  <h4>Client folder</h4>
+                  <ul><li>Charter, bylaws, board consents</li><li>Agreements the client has signed</li><li>Term sheets and deal uploads</li><li>Client memory: past decisions</li></ul>
+                </div>
+                <div class="flow-node src" data-node="library">
+                  <span class="flow-kicker">Source</span>
+                  <h4>Resource library</h4>
+                  <ul><li>The firm’s forms, by document type</li><li>Published model documents</li><li>Clause precedents</li><li>Authority on the point</li></ul>
+                </div>
+                <div class="flow-node src" data-node="rules">
+                  <span class="flow-kicker">Source</span>
+                  <h4>Rule books</h4>
+                  <ul><li>Firm drafting rules</li><li>Client rules, which outrank them</li><li>Firm tone and style guide</li><li>The firm’s AI use policy</li></ul>
+                </div>
+              </div>
+              <div class="flow-join" aria-hidden="true"><svg class="flow-arrow" viewBox="0 0 48 24" aria-hidden="true"><line x1="2" y1="12" x2="40" y2="12"/><polyline points="32,4 44,12 32,20"/></svg></div>
+              <div class="flow-core">
+                <div class="flow-node engine" data-node="engine">
+                  <span class="flow-kicker">Drafting tool</span>
+                  <h4>Draft from all three together</h4>
+                  <ol><li>Follow the rules</li><li>Pick the best base and values</li><li>Write only what no source supplies</li><li>Tag every passage with its source</li></ol>
+                </div>
+                <div class="flow-down" aria-hidden="true"><svg class="flow-arrow" viewBox="0 0 48 24" aria-hidden="true"><line x1="2" y1="12" x2="40" y2="12"/><polyline points="32,4 44,12 32,20"/></svg></div>
+                <div class="flow-node agent" data-node="agent">
+                  <span class="flow-kicker">Separate reviewer</span>
+                  <h4>Objectivity agent</h4>
+                  <p>Reads the draft cold against the request, with no access to the sources.</p>
+                </div>
+              </div>
+              <div class="flow-join" aria-hidden="true"><svg class="flow-arrow" viewBox="0 0 48 24" aria-hidden="true"><line x1="2" y1="12" x2="40" y2="12"/><polyline points="32,4 44,12 32,20"/></svg></div>
+              <div class="flow-node out" data-node="output">
+                <span class="flow-kicker">Output</span>
+                <h4>Draft for attorney review</h4>
+                <ul><li>Tracked changes</li><li>A source comment on each passage</li><li>Open items and lawyer’s calls flagged</li><li>Nothing sent until the attorney approves</li></ul>
+              </div>
+            </div>
+            <p class="flow-hint">Step through a demo below and the diagram lights up the sources each step uses.</p>
+          </figure>
           <div class="demo-tabs" role="tablist" aria-label="Choose a tool" data-demo-tabs></div>
           <div class="demo-stage" id="demo-stage" role="tabpanel" data-demo-stage>
             <noscript><p class="empty">Turn on JavaScript to step through the demo.</p></noscript>

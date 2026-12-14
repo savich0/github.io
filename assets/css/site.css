@@ -450,3 +450,40 @@ dialog .dlg-foot { display: flex; justify-content: space-between; gap: 12px; pad
   .mode-cards { grid-template-columns: 1fr; }
   .demo-doc { padding: 18px; }
 }
+
+/* Pro Tools demo: how-it-works diagram */
+.flow { margin: 0 0 32px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 26px; box-shadow: var(--shadow); }
+.flow-cap { color: var(--ink-2); margin-bottom: 20px; max-width: 72ch; }
+.flow-cap strong { color: var(--ink); font-family: var(--serif); font-size: 1.1rem; }
+.flow-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) 48px minmax(0, 1fr) 48px minmax(0, .95fr); align-items: center; gap: 10px; }
+.flow-sources { display: flex; flex-direction: column; gap: 12px; }
+.flow-core { display: flex; flex-direction: column; align-items: stretch; }
+.flow-node { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; background: var(--paper); transition: border-color .2s, box-shadow .2s, background .2s, opacity .2s; }
+.flow-node h4 { font-size: 1.08rem; margin: 2px 0 6px; }
+.flow-node ul, .flow-node ol { margin: 0; padding-left: 18px; font-size: .86rem; color: var(--ink-2); }
+.flow-node li { margin: 2px 0; }
+.flow-node p { margin: 0; font-size: .86rem; color: var(--ink-2); }
+.flow-kicker { font: 600 .68rem var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.flow-node.src { border-left: 4px solid var(--brass); }
+.flow-node.engine { background: var(--navy); border-color: var(--navy); }
+.flow-node.engine h4, .flow-node.engine li { color: #f3e9d2; }
+.flow-node.engine .flow-kicker { color: #c9b98f; }
+.flow-node.agent { border-left: 4px solid var(--ok); }
+.flow-node.out { background: #fff; border-left: 4px solid var(--accent); }
+.flow-arrow { width: 100%; height: 24px; fill: none; stroke: var(--brass); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.flow-arrow line { stroke-dasharray: 6 5; animation: flow-dash 1.2s linear infinite; }
+@keyframes flow-dash { to { stroke-dashoffset: -11; } }
+.flow-down { display: flex; justify-content: center; padding: 6px 0; }
+.flow-down .flow-arrow { width: 48px; transform: rotate(90deg); }
+.flow-hint { margin: 16px 0 0; font-size: .85rem; color: var(--muted); }
+/* While a demo step is showing, the nodes it uses light up */
+.flow.has-lit .flow-node { opacity: .45; }
+.flow.has-lit .flow-node.lit { opacity: 1; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(123,45,38,.14); }
+.flow.has-lit .flow-node.engine.lit { border-color: var(--brass); box-shadow: 0 0 0 3px rgba(168,135,79,.35); }
+@media (prefers-reduced-motion: reduce) { .flow-arrow line { animation: none; } .flow-node { transition: none; } }
+@media (max-width: 900px) {
+  .flow { padding: 18px; }
+  .flow-grid { grid-template-columns: minmax(0, 1fr); }
+  .flow-join { display: flex; justify-content: center; }
+  .flow-join .flow-arrow { width: 48px; transform: rotate(90deg); }
+}
