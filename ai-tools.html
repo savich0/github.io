@@ -51,6 +51,7 @@
         <div class="tool-switch filters" role="group" aria-label="Jump to">
           <a class="chip" href="#for-clients">For clients</a>
           <a class="chip" href="#for-lawyers">Pro tools for lawyers</a>
+          <a class="chip" href="#pro-tools-demo">See them work</a>
         </div>
         <section class="tool-group" id="for-clients">
           <div class="group-head"><h2>For clients</h2><p class="muted">Tools that help founders and businesses understand their documents and get organized before we talk.</p></div>
@@ -59,6 +60,14 @@
         <section class="tool-group" id="for-lawyers">
           <div class="group-head"><h2>Pro tools for lawyers</h2><p class="muted">For attorneys and firms: drafting from precedent, diligence review and AI ethics compliance.</p></div>
           <div class="grid grid-3" data-feed="ai_tools" data-variant="full" data-audience="lawyer" data-empty="Tools for lawyers are on the way."></div>
+        </section>
+        <section class="tool-group pro-demo" id="pro-tools-demo" data-pro-demo>
+          <div class="group-head"><h2>See them work</h2><p class="muted">Two of the pro tools, step by step: what goes in, what the tool does, and what the attorney gets back.</p></div>
+          <div class="demo-tabs" role="tablist" aria-label="Choose a tool" data-demo-tabs></div>
+          <div class="demo-stage" id="demo-stage" role="tabpanel" data-demo-stage>
+            <noscript><p class="empty">Turn on JavaScript to step through the demo.</p></noscript>
+          </div>
+          <p class="demo-disclaimer">A walkthrough with made-up companies, people and documents. No client information is used, and nothing here is legal advice.</p>
         </section>
         <div class="cta-band" style="border-radius:14px;margin-top:56px;padding:48px 0">
           <div class="wrap">
@@ -104,5 +113,6 @@
   </footer>
   <script type="module" src="assets/js/layout.js"></script>
   <script type="module" src="assets/js/content.js"></script>
+  <script type="module" src="assets/js/pro-demo.js"></script>
 </body>
 </html>
