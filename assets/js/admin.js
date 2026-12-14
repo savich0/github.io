@@ -100,7 +100,7 @@ async function showDashboard() {
     showLogin('This account is not an administrator of the site.');
     return;
   }
-  const tabs = [['inquiries', 'Inquiries'], ...Object.entries(CONTENT).map(([k, v]) => [k, v.label])];
+  const tabs = [['inquiries', 'Inquiries'], ...Object.entries(CONTENT).map(([k, v]) => [k, v.label]), ['profile', 'Profile photo']];
   const tabBar = el('div', { class: 'tabs', role: 'tablist' });
   const panel = el('div');
   const signOut = el('button', { class: 'btn btn-sm btn-ghost', type: 'button' }, 'Sign out');
@@ -109,7 +109,9 @@ async function showDashboard() {
 
   const select = (key) => {
     tabBar.querySelectorAll('button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.key === key)));
-    key === 'inquiries' ? renderInquiries(panel) : renderContent(panel, key);
+    if (key === 'inquiries') renderInquiries(panel);
+    else if (key === 'profile') renderProfile(panel);
+    else renderContent(panel, key);
     history.replaceState(null, '', `#${key}`);
   };
   for (const [key, label] of tabs) {
@@ -276,6 +278,47 @@ function openEditor(table, row, refresh) {
     refresh();
   }]);
   dialog(row ? `Edit ${def.singular}` : `New ${def.singular}`, [formEl], buttons).showModal();
+}
+
+// ---------- Profile photo ----------
+async function renderProfile(panel) {
+  panel.replaceChildren(el('p', { class: 'muted' }, 'Loading…'));
+  const { data, error } = await sb.from('site_profile').select('*').eq('id', 1).single();
+  if (error) { panel.replaceChildren(el('div', { class: 'empty' }, error.message)); return; }
+  const current = data.photo_path;
+  const frame = el('div', { class: 'portrait admin-portrait' },
+    current ? el('img', { src: `${publicFileUrl(current)}?v=${Date.now()}`, alt: 'Current photo' }) : el('span', { class: 'monogram' }, 'JS'));
+  const input = el('input', { type: 'file', accept: 'image/jpeg,image/png,image/webp', id: 'photo-file' });
+  const status = el('div', { class: 'form-status' });
+  const upload = el('button', { class: 'btn btn-sm', type: 'button' }, current ? 'Replace photo' : 'Upload photo');
+  upload.addEventListener('click', async () => {
+    const file = input.files[0];
+    if (!file) { status.textContent = 'Choose an image first.'; return; }
+    if (file.size > 10 * 1024 * 1024) { status.textContent = 'Please use an image under 10 MB.'; return; }
+    upload.disabled = true; status.textContent = 'Uploading…';
+    const ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '');
+    const path = `profile/headshot-${Date.now()}.${ext}`;
+    const up = await sb.storage.from('articles').upload(path, file, { contentType: file.type, upsert: false });
+    if (up.error) { status.textContent = `Upload failed: ${up.error.message}`; upload.disabled = false; return; }
+    const { error: e2 } = await sb.from('site_profile').update({ photo_path: path }).eq('id', 1);
+    if (e2) { status.textContent = e2.message; upload.disabled = false; return; }
+    if (current) await sb.storage.from('articles').remove([current]);
+    renderProfile(panel);
+  });
+  const remove = current && el('button', { class: 'btn btn-sm btn-ghost', type: 'button' }, 'Remove photo');
+  remove?.addEventListener('click', async () => {
+    if (!confirm('Remove your photo from the site?')) return;
+    await sb.from('site_profile').update({ photo_path: null }).eq('id', 1);
+    await sb.storage.from('articles').remove([current]);
+    renderProfile(panel);
+  });
+  panel.replaceChildren(el('div', { class: 'profile-admin' }, frame,
+    el('div', {},
+      el('h3', {}, 'Your photo'),
+      el('p', { class: 'muted' }, 'Shown on the home page and the Portfolio page. A portrait-orientation headshot works best (about 1200 × 1500 px, JPG, PNG or WebP).'),
+      el('div', { class: 'field' }, el('label', { for: 'photo-file' }, 'Choose image'), input),
+      el('div', { style: 'display:flex;gap:10px;flex-wrap:wrap' }, upload, remove),
+      status)));
 }
 
 // ---------- Dialog helper ----------

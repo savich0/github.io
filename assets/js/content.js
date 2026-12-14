@@ -9,7 +9,7 @@ const COLUMNS = {
   ai_tools: 'id,name,tagline,description,features,status,link_url,demo_url',
 };
 
-async function load(table, limit) {
+export async function load(table, limit) {
   if (!isConfigured()) return (SAMPLE[table] || []).slice(0, limit || undefined);
   const sb = await getClient();
   let q = sb.from(table).select(COLUMNS[table]).eq('is_published', true).order('sort_order', { ascending: true });
@@ -21,7 +21,7 @@ async function load(table, limit) {
   return data || [];
 }
 
-const empty = (msg) => el('div', { class: 'empty' }, msg);
+export const empty = (msg) => el('div', { class: 'empty' }, msg);
 
 // ---------- Articles ----------
 function articleLinks(a) {
@@ -32,7 +32,7 @@ function articleLinks(a) {
   ].filter(Boolean);
 }
 
-function articleCard(a) {
+export function articleCard(a) {
   const pdf = publicFileUrl(a.pdf_path);
   return el('article', { class: 'card' },
     el('div', { class: 'meta' }, [a.publication, formatDate(a.published_on)].filter(Boolean).join(' · ')),
@@ -41,10 +41,10 @@ function articleCard(a) {
     el('div', { class: 'actions' },
       pdf && el('a', { href: pdf, target: '_blank', rel: 'noopener' }, 'Read PDF →'),
       a.external_url && el('a', { href: a.external_url, target: '_blank', rel: 'noopener' }, 'Publisher →'),
-      !pdf && !a.external_url && el('a', { href: 'articles.html' }, 'All writing →')));
+      !pdf && !a.external_url && el('a', { href: 'portfolio.html#writing' }, 'All writing →')));
 }
 
-function articleRow(a) {
+export function articleRow(a) {
   return el('article', { class: 'article-row' },
     el('div', { class: 'date' }, formatDate(a.published_on) || '—'),
     el('div', {},
@@ -57,7 +57,7 @@ function articleRow(a) {
 }
 
 // ---------- Videos ----------
-function videoCard(v) {
+export function videoCard(v) {
   const yt = v.platform === 'youtube' ? youtubeId(v.url) : null;
   const thumbSrc = v.thumbnail_url || (yt ? `https://i.ytimg.com/vi/${yt}/hqdefault.jpg` : null);
   const thumb = el('div', { class: 'video-thumb' },
@@ -83,7 +83,7 @@ function videoCard(v) {
 }
 
 // ---------- AI tools ----------
-function toolCard(t) {
+export function toolCard(t) {
   return el('article', { class: 'card tool' },
     el('div', { class: 'tool-head' }, el('h3', {}, t.name), el('span', { class: `badge ${t.status}` }, STATUS_LABEL[t.status] || t.status)),
     t.tagline && el('div', { class: 'tagline' }, t.tagline),
@@ -94,34 +94,25 @@ function toolCard(t) {
       t.link_url && el('a', { href: t.link_url, target: '_blank', rel: 'noopener' }, 'Learn more →')));
 }
 
-// ---------- Filters (full pages) ----------
-function setupFilters(rows, { container, render, searchFields, facet, facetLabel }) {
-  const search = document.querySelector('[data-filter-search]');
-  const chipsBox = document.querySelector('[data-filter-chips]');
-  let active = 'all';
-  const values = [...new Set(rows.flatMap((r) => [].concat(r[facet] || [])))].filter(Boolean).sort();
-  if (chipsBox) {
-    const mk = (val, label) => {
-      const b = el('button', { class: 'chip', type: 'button', 'aria-pressed': String(val === active) }, label);
-      b.addEventListener('click', () => {
-        active = val;
-        chipsBox.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', String(c === b)));
-        draw();
-      });
-      return b;
-    };
-    chipsBox.replaceChildren(mk('all', 'All'), ...values.map((v) => mk(v, facetLabel ? facetLabel(v) : v)));
-    if (values.length < 2) chipsBox.hidden = true;
-  }
-  search?.addEventListener('input', draw);
-  function draw() {
-    const q = (search?.value || '').trim().toLowerCase();
-    const shown = rows.filter((r) =>
-      (active === 'all' || [].concat(r[facet] || []).includes(active)) &&
-      (!q || searchFields.some((f) => String([].concat(r[f] ?? '').join(' ')).toLowerCase().includes(q))));
-    container.replaceChildren(...(shown.length ? shown.map(render) : [empty('Nothing matches that search.')]));
-  }
-  draw();
+// ---------- Profile photo ----------
+export async function loadPhotoUrl() {
+  if (!isConfigured()) return null;
+  const sb = await getClient();
+  const { data } = await sb.from('site_profile').select('photo_path,updated_at').eq('id', 1).maybeSingle();
+  if (!data?.photo_path) return null;
+  return `${publicFileUrl(data.photo_path)}?v=${encodeURIComponent(data.updated_at || '')}`;
+}
+
+const photoBoxes = document.querySelectorAll('[data-photo]');
+if (photoBoxes.length) {
+  loadPhotoUrl().then((url) => {
+    if (!url) return;
+    photoBoxes.forEach((box) => {
+      const img = el('img', { src: url, alt: 'Jonathan G. Savich', loading: 'eager' });
+      img.addEventListener('load', () => box.classList.add('has-photo'));
+      box.replaceChildren(img);
+    });
+  }).catch(console.error);
 }
 
 // ---------- Boot ----------
@@ -145,13 +136,7 @@ for (const box of document.querySelectorAll('[data-feed]')) {
         if (variant === 'compact') { const sec = box.closest('section'); if (sec) sec.hidden = true; return; }
         box.replaceChildren(empty(EMPTY[table])); return;
       }
-      if (variant === 'full' && table === 'articles') {
-        setupFilters(rows, { container: box, render, searchFields: ['title', 'publication', 'citation', 'abstract', 'tags'], facet: 'tags' });
-      } else if (variant === 'full' && table === 'videos') {
-        setupFilters(rows, { container: box, render, searchFields: ['title', 'description', 'tags'], facet: 'platform', facetLabel: (p) => PLATFORM_LABEL[p] || p });
-      } else {
-        box.replaceChildren(...rows.map(render));
-      }
+      box.replaceChildren(...rows.map(render));
     })
     .catch((err) => {
       console.error(err);

@@ -4,10 +4,8 @@ A fast static site with a Supabase back end.
 
 | Page | File | What it does |
 |---|---|---|
-| Home | `index.html` | Hero, credentials, practice areas, latest articles/videos/tools, bio, call to action |
-| Writing | `articles.html` | Law review articles with search and topic filters, PDF downloads, publisher links |
-| Media | `media.html` | Social media videos (YouTube plays on the page; TikTok, Instagram, LinkedIn and X link out) |
-| AI Tools | `ai-tools.html` | Showcase of legal AI plugins |
+| Home | `index.html` | Hero with your photo, credentials, practice areas, latest articles/videos/tools, bio, call to action |
+| Portfolio | `portfolio.html` | Writing, videos and AI tools in one filterable profile: All / Writing / Videos / AI Tools, plus search |
 | Work With Me | `work-with-me.html` | Client inquiry form with conflict-check fields and disclaimers |
 | Admin | `admin.html` | Private: sign in to post content and read or triage inquiries |
 
@@ -47,20 +45,24 @@ Go to `https://your-domain/admin.html`, sign in, and use the tabs:
 - **Articles**: title, journal, citation, date, abstract, topics, PDF upload and/or a publisher/SSRN link.
 - **Videos**: paste the video link and choose the platform.
 - **AI Tools**: name, summary, status, features (one per line), demo and product links.
+- **Profile photo**: upload your headshot; it appears on the home and Portfolio pages.
 - **Inquiries**: every form submission, with status (new → contacted → conflict check → engaged/declined/closed) and private notes.
 
 Nothing appears publicly until **Show on the site** is ticked.
 
 Social profile links for the footer go in `assets/js/config.js`.
 
-## 4. Optional: email alert for new inquiries
+## 4. Email alert for new inquiries (installed)
 
-`supabase/functions/notify-intake` emails you a short notice (no summary text) when someone submits the form.
-1. Create a free Resend account and verify your domain.
-2. Deploy the function, with JWT verification off, and set the secrets
-   `RESEND_API_KEY`, `NOTIFY_TO`, `NOTIFY_FROM` and `WEBHOOK_SECRET`.
-3. **Database → Webhooks → Create**: table `intake_submissions`, event `INSERT`, type
-   Supabase Edge Function `notify-intake`, header `x-webhook-secret: <same secret>`.
+Every inquiry is saved in Supabase (Admin → Inquiries) **and** emailed to the address in
+the private `notification_settings` table. A database trigger calls the `notify-intake`
+Edge Function, which sends through Resend.
+
+- It needs one secret, `RESEND_API_KEY` (Supabase → Edge Functions → Secrets).
+- Until you verify your own domain in Resend, mail comes from `onboarding@resend.dev`
+  and can only go to the email address the Resend account was created with.
+- To change the recipient: `update public.notification_settings set notify_email = 'new@address' where id = 1;`
+- Replying to the alert email replies to the person who submitted the form.
 
 ## Security model (tested)
 

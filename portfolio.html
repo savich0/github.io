@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Writing | Jonathan G. Savich</title>
-  <meta name="description" content="Law review articles and commentary by Jonathan G. Savich on corporate law, venture financing, legal ethics and AI.">
-  <meta property="og:title" content="Writing | Jonathan G. Savich">
-  <meta property="og:description" content="Law review articles and commentary by Jonathan G. Savich on corporate law, venture financing, legal ethics and AI.">
+  <title>Portfolio | Jonathan G. Savich</title>
+  <meta name="description" content="Writing, talks and legal AI tools by Jonathan G. Savich, attorney licensed in Texas.">
+  <meta property="og:title" content="Portfolio | Jonathan G. Savich">
+  <meta property="og:description" content="Writing, talks and legal AI tools by Jonathan G. Savich, attorney licensed in Texas.">
   <meta property="og:type" content="website">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%231b2a41'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='32' text-anchor='middle' fill='%23f3e9d2'%3EJS%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,29 +26,43 @@
       <nav class="nav" id="site-nav" aria-label="Main">
         <a href="index.html#about">About</a>
         <a href="index.html#practice">Practice</a>
-        <a href="articles.html" aria-current="page">Writing</a>
-        <a href="media.html">Media</a>
-        <a href="ai-tools.html">AI Tools</a>
+        <a href="portfolio.html" aria-current="page">Portfolio</a>
         <a class="btn btn-sm" href="work-with-me.html">Work With Me</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <section class="page-hero">
-      <div class="wrap">
-        <p class="eyebrow">Writing</p>
-        <h1>Articles &amp; scholarship</h1>
-        <p class="lede">Law review articles, essays and commentary on corporate law, venture financing, legal ethics and AI in legal practice.</p>
+    <section class="page-hero profile-hero">
+      <div class="wrap profile-head">
+        <figure class="portrait avatar" data-photo aria-label="Photo of Jonathan G. Savich">
+          <span class="monogram" aria-hidden="true">JS</span>
+        </figure>
+        <div>
+          <p class="eyebrow">Portfolio</p>
+          <h1>Jonathan G. Savich</h1>
+          <p class="lede">Attorney and legal technologist. My writing, talks and the legal AI tools I build, all in one place.</p>
+          <div class="stats" data-stats></div>
+        </div>
       </div>
     </section>
     <section class="section">
       <div class="wrap">
-        <div class="filters">
-          <input type="search" placeholder="Search titles, journals, topics…" aria-label="Search articles" data-filter-search>
+        <div class="portfolio-bar">
+          <div class="filters" data-type-chips role="group" aria-label="Filter by type"></div>
+          <input type="search" placeholder="Search all work…" aria-label="Search all work" data-portfolio-search>
         </div>
-        <div class="filters" data-filter-chips aria-label="Filter by topic"></div>
-        <div data-feed="articles" data-variant="full" style="margin-top:20px"></div>
+        <div data-portfolio><p class="muted">Loading…</p></div>
+        <div class="cta-band" style="border-radius:14px;margin-top:64px;padding:48px 0">
+          <div class="wrap">
+            <div>
+              <h2>Bringing AI into your firm?</h2>
+              <p>I help firms write AI policies, evaluate platforms and design workflows that hold up to ethics review.</p>
+            </div>
+            <a class="btn" href="work-with-me.html?area=ai_governance">Talk about your firm</a>
+          </div>
+        </div>
+        <p class="hint" style="margin-top:24px">Articles and videos are general information, not legal advice.</p>
       </div>
     </section>
   </main>
@@ -64,9 +78,9 @@
         <div>
           <h4>Explore</h4>
           <ul>
-            <li><a href="articles.html">Writing</a></li>
-            <li><a href="media.html">Media</a></li>
-            <li><a href="ai-tools.html">AI Tools</a></li>
+            <li><a href="portfolio.html#writing">Writing</a></li>
+            <li><a href="portfolio.html#videos">Videos</a></li>
+            <li><a href="portfolio.html#tools">AI Tools</a></li>
             <li><a href="work-with-me.html">Work With Me</a></li>
           </ul>
         </div>
@@ -84,5 +98,6 @@
   </footer>
   <script type="module" src="assets/js/layout.js"></script>
   <script type="module" src="assets/js/content.js"></script>
+  <script type="module" src="assets/js/portfolio.js"></script>
 </body>
 </html>
