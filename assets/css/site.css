@@ -355,3 +355,6 @@ dialog .dlg-foot { display: flex; justify-content: space-between; gap: 12px; pad
 .tool-switch .chip { text-decoration: none; }
 .tool-group { padding-top: 36px; scroll-margin-top: 90px; }
 .tool-group + .tool-group { margin-top: 24px; }
+
+.practice .partner-note { font-size: .88rem; color: var(--ink-2); background: #fbf6ea; border-left: 3px solid var(--brass); padding: 10px 12px; border-radius: 0 6px 6px 0; margin: 4px 0 2px; }
+.practice .partner-note strong { color: var(--accent); }
