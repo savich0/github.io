@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Legal Suite demo | Jonathan G. Savich</title>
+  <meta name="description" content="An interactive walkthrough of Legal Suite, a set of Claude plugins for transactional legal work: drafting from a form library, resolving markups and final review, with every AI-written passage sourced.">
+  <meta property="og:title" content="Legal Suite demo | Jonathan G. Savich">
+  <meta property="og:description" content="An interactive walkthrough of Legal Suite, a set of Claude plugins for transactional legal work: drafting from a form library, resolving markups and final review, with every AI-written passage sourced.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%231b2a41'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='32' text-anchor='middle' fill='%23f3e9d2'%3EJS%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">JS</span>
+        <span class="brand-name">Jonathan G. Savich<small>Attorney at Law</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a href="index.html#about">About</a>
+        <a href="index.html#practice">Practice</a>
+        <a href="media.html">Media</a>
+        <a href="ai-tools.html" aria-current="page">AI Tools</a>
+        <a class="btn btn-sm" href="work-with-me.html">Work With Me</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="eyebrow"><a href="ai-tools.html#for-lawyers">AI Tools</a> · Pro tools for lawyers</p>
+        <h1>Legal Suite: a walkthrough</h1>
+        <p class="lede">A set of Claude plugins for transactional legal work. It drafts from a firm’s own form library, resolves an attorney’s markups, and reviews a finished draft against the firm’s checklists, while keeping the source of every AI-written passage visible until an attorney has checked it.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap">
+        <div class="notice ls-note"><strong>About this demo.</strong> The screens below are the actual review screens the plugins show an attorney, loaded with fictional sample data (Acme Robotics, Northwind Logistics and Northlight Scheduling are made up). They are fully clickable. In a real run, the buttons hand the attorney’s choices back to Claude, which writes the Word file; here they only show what would be sent.</div>
+
+        <div class="tabs ls-tabs" role="tablist" aria-label="Demo steps">
+          <button role="tab" id="tab-draft" aria-controls="panel-draft" aria-selected="true">1. Draft from the library</button>
+          <button role="tab" id="tab-markup" aria-controls="panel-markup" aria-selected="false" tabindex="-1">2. Resolve markups</button>
+          <button role="tab" id="tab-review" aria-controls="panel-review" aria-selected="false" tabindex="-1">3. Final review</button>
+          <button role="tab" id="tab-closeout" aria-controls="panel-closeout" aria-selected="false" tabindex="-1">4. Close out</button>
+        </div>
+
+        <section class="ls-panel" role="tabpanel" id="panel-draft" aria-labelledby="tab-draft">
+          <div class="ls-intro">
+            <h2>Draft from the firm’s own forms</h2>
+            <p>Asked for a mutual NDA for a client, the drafter finds the right form in the firm’s library, reads the client’s documents for names, terms and signatories, and lays out its options before writing a word. Each option lists its sources and marks every section it would change, so the attorney picks the approach, corrects any value, and resolves the open points up front.</p>
+            <p class="muted">Try it: open “show context”, edit a client term, or press Generate.</p>
+          </div>
+          <div class="ls-frame"><iframe src="demo/legal-suite/selection-screen.html" title="Draft options screen (sample data)" loading="lazy"></iframe></div>
+          <p class="ls-open"><a href="demo/legal-suite/selection-screen.html" target="_blank" rel="noopener">Open this screen full size →</a></p>
+        </section>
+
+        <section class="ls-panel" role="tabpanel" id="panel-markup" aria-labelledby="tab-markup" hidden>
+          <div class="ls-intro">
+            <h2>Turn an attorney’s markups into tracked changes</h2>
+            <p>An attorney marks up a draft the way they already do: a bracketed instruction in the text, or a Word comment. The tool finds matching language in the firm’s precedent, makes the change as a tracked change, and leaves a comment saying exactly where the new words came from.</p>
+          </div>
+          <div class="grid grid-2 ls-markup">
+            <figure class="ls-doc">
+              <figcaption>Before: the attorney’s markup</figcaption>
+              <p><strong>5. Permitted Disclosure.</strong> The Recipient may disclose Confidential Information to its employees and advisors who need to know it for the Purpose. <span class="ls-bracket">[add affiliates, but make them bound by the same confidentiality terms]</span></p>
+              <p><strong>9. Remedies.</strong> (b) the other party fails to cure a material breach within thirty (30) days after written notice of it.</p>
+            </figure>
+            <figure class="ls-doc">
+              <figcaption>After: tracked changes with sources</figcaption>
+              <p><strong>5. Permitted Disclosure.</strong> The Recipient may disclose Confidential Information to its <ins>Affiliates and its and their</ins> employees and advisors who need to know it for the Purpose. <ins>Each Affiliate that receives Confidential Information must be bound by confidentiality obligations at least as protective as those in this Agreement.</ins><span class="ls-cmt"><b>AI Source:</b> Library: Tri-Party NDA – Form §5(b), conformed to this Agreement’s defined terms.</span></p>
+              <p><strong>9. Remedies.</strong> (b) the other party fails to cure a material breach within <del>thirty (30)</del><ins>ten (10)</ins> days after written notice of it.<span class="ls-cmt ls-flag"><b>AI Inline Edit – Flag:</b> §9(a) gives ten days for the parallel default; conformed. AI-suggested – verify.</span></p>
+            </figure>
+          </div>
+          <ul class="ls-points">
+            <li>Every inserted passage carries an <b>AI Source</b> comment: a library form and section, a client document, or “AI-drafted – verify”.</li>
+            <li>A hidden source record travels with the file, so a later review can check each source side by side.</li>
+            <li>Changes stay as tracked changes; nothing is accepted on the attorney’s behalf.</li>
+          </ul>
+        </section>
+
+        <section class="ls-panel" role="tabpanel" id="panel-review" aria-labelledby="tab-review" hidden>
+          <div class="ls-intro">
+            <h2>Final review against the firm’s checklist</h2>
+            <p>Before a document goes out, the reviewer matches it to the firm’s own review template and answers every check with cited evidence: met, flag or not met. It also sweeps for problems no checklist asks about, such as the contradictory governing-law clauses in this sample, and proposes a fix for each finding that the attorney can accept, change or reject.</p>
+            <p class="muted">Try it: click a finding to see the cited passage in the document and the suggested fix.</p>
+          </div>
+          <div class="ls-frame ls-frame-tall"><iframe src="demo/legal-suite/final-review.html" title="Final review screen (sample data)" loading="lazy"></iframe></div>
+          <p class="ls-open"><a href="demo/legal-suite/final-review.html" target="_blank" rel="noopener">Open this screen full size →</a></p>
+        </section>
+
+        <section class="ls-panel" role="tabpanel" id="panel-closeout" aria-labelledby="tab-closeout" hidden>
+          <div class="ls-intro">
+            <h2>Close out a clean copy</h2>
+            <p>When the attorney is satisfied, a close-out step lists everything the AI tools left in the draft (open flags, unverified sources, placeholders) and, on request, makes a clean copy without the AI comments and the hidden source record. Nothing is sent to a client or counterparty automatically; the final document is always in the attorney’s hands.</p>
+          </div>
+          <ol class="steps">
+            <li><strong>Draft</strong><span>From the firm’s forms and the client’s own documents, with a selection screen before anything is written.</span></li>
+            <li><strong>Edit</strong><span>Bracketed instructions and comments resolved as tracked changes, each with its source.</span></li>
+            <li><strong>QC and review</strong><span>Grammar and house style, then a checklist review and a source-by-source check of the draft.</span></li>
+            <li><strong>Close out</strong><span>A list of what the tools left behind, and a clean copy for the attorney to send.</span></li>
+          </ol>
+        </section>
+
+        <div class="grid grid-3 ls-principles">
+          <div><h3>Grounded</h3><p class="muted">Drafts come from the firm’s own forms and the client’s own documents, never from a blank page when a form exists.</p></div>
+          <div><h3>Traceable</h3><p class="muted">Every AI-written passage names its source until an attorney has checked it.</p></div>
+          <div><h3>Supervised</h3><p class="muted">Nothing substantive is sent, filed or signed without the attorney.</p></div>
+        </div>
+
+        <div class="cta-band" style="border-radius:14px;margin-top:56px;padding:48px 0">
+          <div class="wrap">
+            <div>
+              <h2>Want this in your firm?</h2>
+              <p>I set up Legal Suite on a firm’s own form library and checklists, and help write the AI policy around it.</p>
+            </div>
+            <a class="btn" href="work-with-me.html?area=ai_governance">Talk about your firm</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h4>Jonathan G. Savich</h4>
+          <p>Attorney licensed in Texas. Corporate and startup law, constitutional law, general practice, and legal AI.</p>
+          <p><a href="work-with-me.html">Start an inquiry →</a></p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="media.html#writing">Writing</a></li>
+            <li><a href="media.html#videos">Videos</a></li>
+            <li><a href="ai-tools.html">AI Tools</a></li>
+            <li><a href="work-with-me.html">Work With Me</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Elsewhere</h4>
+          <ul data-social></ul>
+        </div>
+      </div>
+      <div class="disclaimer">
+        <p><strong>Attorney Advertising.</strong> Jonathan G. Savich is the attorney responsible for the content of this website. Licensed to practice law in Texas only. Not certified by the Texas Board of Legal Specialization.</p>
+        <p>This website provides general information, not legal advice. Viewing this site, or contacting me through it, does not create an attorney-client relationship. Please do not send confidential information until an engagement has been confirmed in writing. Prior results do not guarantee a similar outcome. Articles, videos and tool descriptions reflect my personal views and not those of any employer or client.</p>
+        <p>© <span data-year>2026</span> Jonathan G. Savich.</p>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('.ls-tabs [role="tab"]'));
+      function show(tab, focus) {
+        tabs.forEach(function (t) {
+          var on = t === tab;
+          t.setAttribute('aria-selected', String(on));
+          t.tabIndex = on ? 0 : -1;
+          document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+        });
+        if (focus) tab.focus();
+        history.replaceState(null, '', '#' + tab.id.replace('tab-', ''));
+      }
+      tabs.forEach(function (t, i) {
+        t.addEventListener('click', function () { show(t); });
+        t.addEventListener('keydown', function (e) {
+          var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+          if (d) { e.preventDefault(); show(tabs[(i + d + tabs.length) % tabs.length], true); }
+        });
+      });
+      var start = document.getElementById('tab-' + location.hash.slice(1));
+      if (start) show(start);
+    })();
+  </script>
+  <script type="module" src="assets/js/layout.js"></script>
+</body>
+</html>

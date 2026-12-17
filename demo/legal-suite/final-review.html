@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Legal Suite demo: final review</title><style>body{margin:0;background:#fff}</style></head>
+<body class="fr-page">
+<div class="demo-ribbon">Demo with fictional sample data. Buttons show what would be sent back to Claude in a real run.</div>
+<style>
+.demo-ribbon{font:500 13px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#1b2a41;color:#f3e9d2;padding:8px 14px;text-align:center}
+.demo-toast{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:99999;padding:20px}
+.demo-toast>div{background:#fff;border-radius:12px;max-width:640px;width:100%;padding:18px;font:14px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#1a1a1a;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.demo-toast pre{white-space:pre-wrap;max-height:300px;overflow:auto;background:#faf9f7;border:1px solid #e6e5e2;border-radius:8px;padding:10px;font:12.5px/1.45 ui-monospace,Menlo,monospace}
+.demo-toast button{background:#1b2a41;color:#fff;border:0;border-radius:8px;padding:8px 16px;font-weight:600;cursor:pointer;float:right}
+</style>
+<script>
+window.sendPrompt=function(msg){
+  var ov=document.createElement('div');ov.className='demo-toast';
+  var b=document.createElement('div');
+  b.innerHTML='<strong>In a real run, this goes back to Claude:</strong><p style="margin:4px 0 10px;color:#6b6b6b">Claude then writes the Word file as tracked changes, with an AI Source comment on every passage. Nothing is sent to anyone.</p>';
+  var pre=document.createElement('pre');pre.textContent=msg;b.appendChild(pre);
+  var c=document.createElement('button');c.textContent='Close';c.onclick=function(){ov.remove();};b.appendChild(c);
+  ov.appendChild(b);ov.onclick=function(e){if(e.target===ov)ov.remove();};document.body.appendChild(ov);
+};
+</script>
+
+<style>
+  .fr{font:13px/1.45 -apple-system,Segoe UI,Arial,sans-serif;color:var(--text-primary,#1a1a1a);max-width:860px;margin:0 auto}
+  .fr *{box-sizing:border-box}
+  /* Full page only: the Step 4 wrapper puts class fr-page on its body. The bare fragment has neither rule. */
+  body.fr-page{margin:0;background:#fff}
+  .fr-page .fr{padding:20px 20px 40px}
+  @media (max-width:480px){.fr-page .fr{padding:16px 16px 32px}}
+  .fr-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+  .fr-title{font-size:16px;font-weight:700}
+  .fr-sub{font-size:12px;opacity:.7}
+  .fr-summary{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
+  .fr-pill{padding:4px 10px;border-radius:999px;font-weight:600;font-size:12px;cursor:pointer;border:1px solid transparent;background:rgba(128,128,128,.15)}
+  .fr-pill.on{border-color:currentColor}
+  .c-pass{color:#1d7a3e}.c-flag{color:#b07a00}.c-fail{color:#b3261e}.c-na{color:#666}.c-unknown{color:#5a5aa0}.c-consider{color:#0e6e8c}.c-report{color:#6a4fb3}.c-term{color:#8a5a2b}
+  .fr-sec{margin:14px 0 4px;font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+  .fr-sec.crit{color:#b3261e;opacity:1}
+  .fr-row{border:1px solid var(--border,#ddd);border-radius:8px;margin:6px 0;overflow:hidden}
+  .fr-rowhead{display:flex;gap:10px;align-items:center;padding:9px 12px;cursor:pointer}
+  .fr-dot{width:10px;height:10px;border-radius:50%;flex:none}
+  .d-pass{background:#1d7a3e}.d-flag{background:#e0a100}.d-fail{background:#b3261e}.d-na{background:#999}.d-unknown{background:#7a7ac0}.d-consider{background:#1592b8}.d-report{background:#8a6fd3}.d-term{background:#b98a55}
+  .fr-q{flex:1;font-weight:600;min-width:0}
+  .fr-cat{font-size:11px;opacity:.6;flex:none}
+  .fr-body{display:none;padding:2px 12px 12px;border-top:1px solid var(--border,#eee)}
+  .fr-row.open .fr-body{display:block}
+  .fr-ans{margin:8px 0}
+  .fr-cnote{margin:6px 0;padding:7px 10px;border-left:3px solid #1592b8;background:rgba(21,146,184,.12);border-radius:0 6px 6px 0;font-size:12px}
+  /* Evidence: one line on the card (quote + cite); the click opens the document viewer. */
+  .fr-ev{display:flex;align-items:baseline;gap:10px;width:100%;margin:6px 0;padding:7px 10px;border:0;border-left:3px solid #999;border-radius:0 6px 6px 0;background:rgba(128,128,128,.15);color:inherit;font:inherit;font-size:12px;text-align:left;cursor:pointer}
+  .fr-ev:hover,.fr-ev:focus-visible{background:rgba(14,110,140,.16);border-left-color:#0e6e8c;outline:none}
+  .fr-evq{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fr-cite{font-size:11px;opacity:.65;flex:none;max-width:45%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fr-evopen{font-size:11px;font-weight:600;color:#0e6e8c;flex:none;white-space:nowrap}
+  .fr-more{font-size:11px;font-weight:600;cursor:pointer;color:#0e6e8c;text-decoration:underline}
+  .fr-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+  .fr-btn{padding:5px 10px;border-radius:6px;border:1px solid var(--border,#ccc);background:var(--surface,transparent);cursor:pointer;font:inherit;font-size:12px;font-weight:600;color:inherit}
+  .fr-btn:hover{background:rgba(128,128,128,.2)}
+  .fr-fix{border:1px dashed var(--border,#ccc);border-radius:8px;padding:9px 11px;margin:8px 0}
+  .fr-fixlab{font-weight:700;font-size:12px;margin-bottom:4px}
+  .fr-src{font-size:11px;opacity:.65}
+  .fr-clause{font-size:12px;white-space:pre-wrap;margin:5px 0}
+  .fr del{color:#b3261e}.fr ins{color:#1d7a3e;text-decoration:none;border-bottom:1px dotted #1d7a3e}
+  .fr-note{width:100%;margin-top:6px;padding:6px 8px;border:1px solid var(--border,#ccc);border-radius:6px;font:inherit;font-size:12px}
+  .fr-refine{display:flex;gap:6px;align-items:stretch;margin-top:6px}
+  .fr-refine .fr-note{margin-top:0;flex:1;min-width:0}
+  .fr-refine .fr-btn{flex:none}
+  .fr-export{margin:18px 0 4px;text-align:right}
+  .fr-export .fr-btn{font-size:13px;padding:8px 16px}
+  /* Points: one sub-card per separate shortfall of a check */
+  .fr-pt{border:1px solid var(--border,#ddd);border-left-width:3px;border-radius:8px;padding:9px 11px 11px;margin:10px 0}
+  .fr-pt.p-fail{border-left-color:#b3261e}.fr-pt.p-flag{border-left-color:#e0a100}.fr-pt.p-unknown{border-left-color:#7a7ac0}
+  .fr-pthead{display:flex;gap:8px;align-items:baseline}
+  .fr-pthead .fr-dot{align-self:center}
+  .fr-ptid{font-size:11px;font-weight:700;opacity:.6;flex:none;font-variant-numeric:tabular-nums}
+  .fr-ptans{flex:1;min-width:0}
+  .fr-fixh{margin-top:10px;font-weight:700}
+  .fr-whole{margin-top:12px;padding-top:8px;border-top:1px solid var(--border,#eee)}
+  /* v2 */
+  .fr-ctx{border:1px solid var(--border,#ddd);border-radius:8px;padding:9px 12px;margin:0 0 12px}
+  .fr-ctxh{font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.75;margin-bottom:4px}
+  .fr-ctxrow{display:grid;grid-template-columns:minmax(150px,210px) 1fr auto;gap:2px 12px;align-items:baseline;padding:5px 0;border-top:1px solid var(--border,#eee)}
+  .fr-ctxrow:first-of-type{border-top:0}
+  .fr-ctxl{font-size:12px;opacity:.75}
+  .fr-ctxv{font-weight:600}
+  .fr-ctxv.missing{font-weight:400;font-style:italic;color:#b07a00}
+  .fr-ctxs{grid-column:2 / 4;font-size:11px;opacity:.65}
+  .fr-ctxin{width:100%;padding:4px 7px;border:1px solid var(--border,#ccc);border-radius:6px;font:inherit;font-size:12px}
+  .fr-banner{border:1px solid #e0a100;background:rgba(224,161,0,.1);border-radius:8px;padding:9px 12px;margin:0 0 12px;font-size:12px}
+  .fr-banner ul{margin:5px 0 0 18px;padding:0}
+  .fr-cathead{display:flex;gap:10px;align-items:baseline;margin:10px 0 2px;padding:5px 2px;cursor:pointer;border-bottom:1px solid var(--border,#e4e4e4)}
+  .fr-catname{font-weight:700;flex:1}
+  .fr-roll{font-size:12px;font-weight:600}
+  .fr-rollx{font-size:11px;opacity:.65;font-weight:400}
+  .fr-caret{font-size:10px;opacity:.6;width:10px;flex:none}
+  .fr-ref{font-weight:700;opacity:.6;margin-right:6px;font-variant-numeric:tabular-nums}
+  .fr-term{font-size:12px;font-weight:400;margin-top:2px}
+  .fr-why{font-size:12px;opacity:.65;margin:8px 0 0}
+  .fr-verdict{font-size:11px;font-weight:700;flex:none}
+  .fr-find{margin:10px 0 0;padding-top:8px;border-top:1px solid var(--border,#eee)}
+  .fr-find:first-of-type{border-top:0;padding-top:0}
+  .fr-findtx{font-weight:400}
+  .fr-findtx ol{margin:4px 0 0 20px;padding:0}
+  .fr-findtx li{margin:2px 0}
+  .fr-imp{font-size:12px;margin:3px 0}
+  @media (max-width:560px){.fr-ctxrow{grid-template-columns:1fr auto}.fr-ctxl{grid-column:1 / 3}.fr-ctxs{grid-column:1 / 3}
+    .fr-evopen{display:none}}
+  /* Document viewer. Its own fixed colours (a white sheet), so it reads the same on any host theme. */
+  .fr-view{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:2147483000;background:rgba(17,20,28,.55)}
+  .fr-view.open{display:block}
+  .fr-vdlg{position:absolute;left:5%;width:90%;top:5%;height:90%;display:flex;flex-direction:column;background:#fff;color:#1a1a1a;border-radius:10px;box-shadow:0 12px 48px rgba(0,0,0,.35);overflow:hidden;outline:none}
+  .fr-vhead{display:flex;gap:12px;align-items:flex-start;padding:11px 14px 9px;border-bottom:1px solid #e2e2e2;flex:none}
+  .fr-vtitle{flex:1;min-width:0}
+  .fr-vname{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fr-vfor{font-size:12px;color:#555;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fr-vx{flex:none;width:30px;height:30px;border:1px solid #ccc;border-radius:6px;background:#fff;color:#1a1a1a;font-size:15px;line-height:1;cursor:pointer}
+  .fr-vx:hover,.fr-vnav button:hover:not(:disabled){background:#eee}
+  .fr-vnav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:7px 14px;border-bottom:1px solid #e2e2e2;background:#f6f6f4;font-size:12px;flex:none}
+  .fr-vnav button{padding:4px 10px;border:1px solid #ccc;border-radius:6px;background:#fff;color:#1a1a1a;font:inherit;font-weight:600;cursor:pointer}
+  .fr-vnav button:disabled{opacity:.4;cursor:default}
+  .fr-vcount{font-weight:700;font-variant-numeric:tabular-nums}
+  .fr-vcite{color:#555;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+  .fr-vmiss{display:none;flex:none;max-height:38%;overflow:auto;padding:9px 14px;border-bottom:1px solid #e0a100;background:#fff7dc;font-size:12px}
+  .fr-vmiss.on{display:block}
+  .fr-vmiss div{white-space:pre-wrap;margin-top:4px}
+  .fr-vbody{flex:1;overflow:auto;overscroll-behavior:contain;padding:18px 16px 60px;position:relative}
+  .fr-vdoc{max-width:760px;margin:0 auto;font-size:13.5px;line-height:1.6}
+  .fr-vdoc p{margin:0 0 .85em;white-space:pre-wrap;overflow-wrap:anywhere}
+  .fr-vdoc mark{background:#fff0a3;color:inherit;border-radius:2px;padding:1px 0}
+  .fr-vdoc mark.cur{background:#ffd23f;box-shadow:0 0 0 2px #e0a100}
+  .fr-vdoc p.hit{background:#fff7cf;border-left:3px solid #e0c060;padding:4px 8px;margin-left:-11px;border-radius:0 4px 4px 0}
+  .fr-vdoc p.hit.cur{background:#ffe88a;border-left-color:#e0a100}
+  .fr-vpass{border:1px solid #ddd;border-left:3px solid #999;border-radius:0 6px 6px 0;padding:8px 10px;margin:0 0 12px}
+  .fr-vpass.cur{border-left-color:#e0a100;background:#fff7cf}
+  .fr-vpass b{display:block;font-size:11px;color:#555;margin-bottom:3px}
+  .fr-vpass div{white-space:pre-wrap}
+  @media (max-width:560px){.fr-vdlg{left:2%;width:96%}.fr-vbody{padding:14px 12px 48px}.fr-vdoc p.hit{margin-left:0}}
+</style>
+<div class="fr">
+  <div id="fr-root"></div>
+  <div class="fr-view" id="fr-view" onclick="if(event.target===this)closeViewer()">
+    <div class="fr-vdlg" id="fr-vdlg" role="dialog" aria-modal="true" aria-label="Document viewer" tabindex="-1"></div>
+  </div>
+</div>
+<script>
+/* --- BEGIN_DATA --- */
+const DOC = {
+  name: "Sample SaaS Agreement.docx",          // source filename
+  checklist: "SaaS Review Template.xlsx", // matched checklist
+  checklist_url: null,                          // Dropbox link to the checklist, or null
+  runner_up: "MSA Review Template.xlsx",  // or null
+  format: "v2",                                 // v2 = standards. OMIT for a v1 (questions) template
+  sides: ["provider", "customer"],              // v2: the two sides THIS sheet names, lower case; [] when it names none
+  side: "provider",                             // v2: the client's side on this deal (one of sides), or null
+  context: [                                    // v2: the Deal Context, filled, each with its source
+    { field:"client_industry", label:"Client Industry", value:"Scheduling software for clinics",
+      source:"Sample SaaS Agreement.docx, Recital A", src_url:null, basis:"agreement" },
+    { field:"counterparty_industry", label:"Counterparty Industry", value:"Outpatient clinics",
+      source:"Sample SaaS Agreement.docx, Recital B", src_url:null, basis:"agreement" },
+    { field:"contract_size", label:"Expected Contract Size ($)", value:"$120,000 (three-year initial term)",
+      source:"Sample SaaS Agreement.docx, Order Form", src_url:null, basis:"agreement" },
+    { field:"client_side", label:"Client is the (Provider or Customer)", value:"Provider",
+      source:"Sample SaaS Agreement.docx, preamble", src_url:null, basis:"agreement" },
+    { field:"home_state", label:"Client's home state", value:"North Carolina (formed in Delaware)",
+      source:"Certificate of Incorporation.pdf, Article I", src_url:null, basis:"client folder" },
+    { field:"insurance_limits", label:"Client's insurance limits on file", value:null,   // not found:
+      source:"No certificate in the client's folder; nothing in the client profile", src_url:null, basis:"not found" } // asked once in chat
+  ],
+  other_side: [                                 // v2: rows removed before grading (the other side's)
+    { id:"C6", ref:"1.2", section:"PRIMARY TERMS", category:"Scope of Services", applies_when:"customer",
+      standard:"The Provider must stay responsible for the work of its subcontractors." }
+  ],
+  paragraphs: [                                 // the WHOLE document as it currently reads, once, in document order
+    { i:0,  text:"SOFTWARE AS A SERVICE AGREEMENT" },
+    { i:1,  text:"This Software as a Service Agreement (this “Agreement”) is entered into as of March 1, 2026 between Northlight Scheduling, Inc., a Delaware corporation (“Provider”), and Harbor Clinics, LLC, a North Carolina limited liability company (“Customer”)." },
+    { i:2,  text:"1. Services" },
+    { i:3,  text:"1.1 Services. Provider shall make the Services described in the Order Form attached as Exhibit A available to Customer during the Term. The service levels that apply to the Services are set out in the Order Form." },
+    { i:4,  text:"1.2 Support. Provider shall provide support for the Services in accordance with the support terms attached as Exhibit B." },
+    { i:5,  text:"4. Fees and Payment" },
+    { i:6,  text:"4.2 Payment. Customer shall pay each undisputed invoice within forty-five (45) days of the invoice date." },
+    { i:7,  text:"4.3 Late Payment. Amounts not paid when due bear interest at the rate of 1.5% per month from the due date until paid." },
+    { i:8,  text:"4.4 Invoice Disputes. Customer shall notify Provider of any disputed amount within fifteen (15) days of the invoice date, and the parties shall work in good faith to resolve the dispute." },
+    { i:9,  text:"4.5 Suspension. Provider may suspend the Services on ten (10) days' written notice if any undisputed amount is more than thirty (30) days overdue." },
+    { i:10, text:"9.1 Cap. Each party's total liability under this Agreement shall not exceed the fees paid in the six (6) months preceding the claim." },
+    { i:11, text:"9.2 Exceptions. The limit in Section 9.1 does not apply to a party's indemnity obligations under Section 12." },
+    { i:12, text:"12.1 Customer Indemnity. Customer shall indemnify Provider against all claims arising from Customer Data or from Customer's use of the Services in breach of this Agreement." },
+    { i:13, text:"14.2 Governing Law. This Agreement shall be governed by the laws of the State of Delaware, without regard to its conflict of laws rules." },
+    { i:14, text:"17.6 Miscellaneous. This Agreement shall be construed in accordance with California law. Headings are for convenience only." },
+    { i:15, text:"EXHIBIT A — ORDER FORM" },
+    { i:16, text:"Services: Northlight Scheduling Platform, Clinic Edition, for up to 40 locations. Fees: $40,000 per year. Initial Term: three (3) years." }
+  ]
+};
+const CHECKS = [
+  { id:"X1", section:"CRITICAL ISSUES", category:"Internal contradiction",   // critical-sweep
+    question:"Governing law is stated two different ways.",                  // findings ALWAYS
+    status:"fail",                                                           // come first
+    answer:"§14.2 selects Delaware law; §17.6 selects California law. One must control.",
+    evidence:[                                  // two locations: the viewer highlights both, "1 of 2"
+      { quote:"“…governed by the laws of the State of Delaware…”", cite:"§14.2", para:13 },
+      { quote:"“…construed in accordance with California law…”", cite:"§17.6", para:14 }
+    ],
+    fixes:{                                     // one suggested fix: a correction of the
+      fix:{ label:"Suggested fix", source_doc:"Sample SaaS Agreement.docx §17.6", src_url:null,   // document's own text
+            tag:"AI-drafted, house style, based on Sample SaaS Agreement.docx §17.6 – verify",
+            clause:"<del>construed in accordance with California law</del><ins>construed in accordance with the laws of the State of Delaware</ins>",
+            note:"◆ conforms §17.6 to the controlling clause in §14.2" }
+    } },
+  { id:"C1", section:"GENERAL CONSIDERATIONS", category:"General",
+    question:"Consider who holds the position of greater bargaining power in this deal.",
+    status:"consider",                // ungraded — informational only: no buttons, no inputs,
+    answer:"Weigh whether the risk allocation matches the client's leverage.",
+    note:"Here the indemnity (§12.1) runs in the Provider's favor.", // Claude's application to THIS doc, or null
+    evidence:[
+      { quote:"“Customer shall indemnify Provider against all claims…”", cite:"§12.1", para:12 }
+    ],
+    fixes:null },
+  { id:"C5", ref:"1.1", section:"PRIMARY TERMS", category:"Scope of Services",
+    standard:"The agreement must describe the Services and the service levels and support that apply to them, or point to an order form or exhibit that does.",
+    question:"The agreement must describe the Services and the service levels and support that apply to them, or point to an order form or exhibit that does.", // = standard
+    type:"graded", applies_when:"both",
+    why:"A service that is not described cannot be enforced or priced.",
+    status:"fail",                    // pass | flag | fail | na | unknown | consider | report. With points: the WORST of them
+    answer:"Three separate shortfalls: Exhibit B is missing, the Order Form has no service levels, and no support level is stated.", // one-line roll-up
+    evidence:[],                      // a check with points carries its evidence on the points
+    fixes:null,                       // … and its fixes: one per point, keyed C5.a, C5.b, C5.c
+    points:[                          // ONLY when the row found more than one distinct shortfall
+      { pid:"a", status:"fail",
+        answer:"Exhibit B, which §1.2 says holds the support terms, is not attached.",
+        evidence:[ { quote:"“…in accordance with the support terms attached as Exhibit B.”", cite:"§1.2", para:4 } ],
+        fixes:{ fix:{ label:"Suggested fix", source_doc:null, src_url:null,
+              tag:"AI-drafted, house style, no source – verify",
+              clause:"<ins>EXHIBIT B — SUPPORT TERMS\nProvider shall respond to each support request within one (1) business day.</ins>",
+              note:"◆ Adds the exhibit §1.2 refers to, after Exhibit A. [ARL-2]" } } },
+      { pid:"b", status:"flag",
+        answer:"The Order Form does not contain the service levels §1.1 says it does.",
+        evidence:[ { quote:"“The service levels that apply to the Services are set out in the Order Form.”", cite:"§1.1", para:3 },
+                   { quote:"“Services: Northlight Scheduling Platform, Clinic Edition…”", cite:"Exhibit A, Order Form", para:16 } ],
+        fixes:{ fix:{ label:"Suggested fix", source_doc:"Sample SaaS Agreement.docx Exhibit A", src_url:null,
+              tag:"AI-drafted, house style, based on Sample SaaS Agreement.docx Exhibit A – verify",
+              clause:"Initial Term: three (3) years.<ins> Service level: the Services will be available 99.5% of each calendar month.</ins>",
+              note:"◆ States a service level in the Order Form, where §1.1 says it is. [ARL-2]" } } },
+      { pid:"c", status:"flag",
+        answer:"No support level (a response or resolution time) is stated anywhere in the agreement.",
+        evidence:[ { quote:"not present", cite:"§1.2, where a support level would be stated", para:4 } ],
+        fixes:{ fix:{ label:"Suggested fix", source_doc:"Sample SaaS Agreement.docx §1.2", src_url:null,
+              tag:"AI-drafted, house style, based on Sample SaaS Agreement.docx §1.2 – verify",
+              clause:"…attached as Exhibit B<ins>, and shall respond to each support request within one (1) business day</ins>.",
+              note:"◆ States a response time in §1.2 itself; the rest of the section is untouched." } } }
+    ] },
+  { id:"C7", ref:"2.1", section:"PRIMARY TERMS", category:"Compensation",
+    standard:"The Customer must pay undisputed invoices within a stated number of days.",
+    question:"The Customer must pay undisputed invoices within a stated number of days.",
+    type:"graded", applies_when:"provider",
+    why:"A longer period pushes out the Client's cash collection.",
+    preferred_term:"30 days or less", // the firm's preferred position — a preference, not a fail line
+    actual_term:"45 days",            // the agreement's own number, quoted; null when none is stated
+    status:"flag",                    // falling short of a preferred term is ALWAYS flag, never fail
+    answer:"The payment period is longer than the preferred term.",   // names the matched condition
+    evidence:[                        // ALWAYS an array — one entry per relevant location
+      { quote:"“…within forty-five (45) days of the invoice date…”", cite:"§4.2", para:6 }
+    ],                                // `para` resolved, so the page leaves `full` out (it stays in the run record)
+    fixes:{                           // ONE suggested fix per finding (a check with no points is one finding)
+      fix:{ label:"Suggested fix", source_doc:"Sample SaaS Agreement.docx §4.2", src_url:null,
+            tag:"AI-drafted, based on Sample SaaS Agreement.docx §4.2 – verify",
+            clause:"…within <del>forty-five (45)</del><ins>thirty (30)</ins> days of the invoice date…",
+            note:"◆ Brings the payment period to the firm's preferred term for row 2.1; the rest of §4.2 is untouched. [ARL-2]" }
+      // a source clause taken word for word carries the form (or client document) as source_doc,
+      // its Dropbox link as src_url, and tag "Library: <form> §<n>" or "Client doc: <document> §<n>".
+    } },
+  { id:"C8", ref:"2.2", section:"PRIMARY TERMS", category:"Compensation",
+    standard:"The agreement must give the Customer a stated period in which to dispute an invoice.",
+    question:"The agreement must give the Customer a stated period in which to dispute an invoice.",
+    type:"graded", applies_when:"both",
+    why:"Without a period, an invoice can be disputed at any time.",
+    status:"pass",
+    answer:"Disputes must be raised within fifteen days of the invoice date.",
+    evidence:[                        // no `para`: the viewer finds the passage from the quote
+      { quote:"“…any disputed amount within fifteen (15) days of the invoice date…”", cite:"§4.4" }
+    ],
+    fixes:null },                     // fixes only for flag/fail
+  { id:"C9", ref:"2.3", section:"PRIMARY TERMS", category:"Compensation",
+    standard:"Report the late charges and any right to suspend the Services for non-payment.",
+    question:"Report the late charges and any right to suspend the Services for non-payment.",
+    type:"report", applies_when:"both",
+    why:"These decide what a missed payment costs.",
+    status:"report",                  // Report row: findings, no verdict, no fix
+    answer:"Late charge of 1.5% a month; suspension on 10 days' notice.",
+    findings:[                        // ONE entry per item the row asks for — never "(1) … (2) …" in one string
+      { finding:"Late amounts bear interest at 1.5% per month from the due date.",
+        // implication: what the finding means for the Client on this deal, one or two sentences. A clause it
+        // relies on (here §4.5) is a further entry in THIS finding's evidence, after the finding's own passage.
+        implication:"As Provider, the Client is paid for a late invoice. The charge runs alongside the right to suspend under §4.5, so a missed payment costs the Customer both.",
+        evidence:[ { quote:"“…interest at the rate of 1.5% per month…”", cite:"§4.3", para:7 },
+                   { quote:"“…if any undisputed amount is more than thirty (30) days overdue.”", cite:"§4.5", para:9 } ] },
+      { finding:"The Provider may suspend the Services on 10 days' written notice of non-payment.",
+        implication:"As Provider, the Client has a remedy short of termination. No other term of the agreement changes its effect.",
+        evidence:[ { quote:"“…may suspend the Services on ten (10) days' written notice…”", cite:"§4.5", para:9 } ] }
+    ],
+    fixes:null },
+  { id:"C10", ref:"2.4", section:"PRIMARY TERMS", category:"Compensation",
+    standard:"Business term: each party's liability cap, in dollars or months of fees.",
+    question:"Business term: each party's liability cap, in dollars or months of fees.",
+    type:"business_term", applies_when:"both",
+    why:"The cap amount is a negotiated business term.",
+    status:"term",                    // Business term row: the agreement's term beside the usual range, no verdict, no fix
+    preferred_term:"12 months of fees", // the sheet's Usual range, when the row has one
+    actual_term:"Fees paid in the prior 6 months",   // the term the agreement has, or null when it is silent
+    marked:true,                      // the row's "Note when" condition is met: marked for the attorney
+    answer:"Each party's liability is capped at the fees paid in the 6 months before the claim. The Counterparty's cap is below 12 months of fees.",
+    // implication: what the term means for the Client's side and how other terms change it (one or two sentences).
+    // It adds to the answer; it never decides `marked`. Each clause it relies on is a further evidence entry.
+    implication:"As Provider, the Client's own exposure on most claims stops at six months of fees. §9.2 takes indemnity obligations out of the cap, so the Customer's indemnity under §12.1 is not limited by it.",
+    evidence:[ { quote:"“…shall not exceed the fees paid in the six (6) months preceding the claim.”", cite:"§9.1", para:10 },
+               { quote:"“The limit in Section 9.1 does not apply to a party's indemnity obligations under Section 12.”", cite:"§9.2", para:11 },
+               { quote:"“Customer shall indemnify Provider against all claims…”", cite:"§12.1", para:12 } ],
+    fixes:null }
+];
+/* --- END_DATA --- */
+
+const V2=DOC.format==="v2";
+const ORDER=["fail","flag","unknown","consider","term","report","pass","na"];
+// What the attorney can mark a card: never "na" or "unknown" (Claude's own verdicts), never "consider", "report" or "term".
+const OVR=["pass","flag","fail"];
+const LABEL1={pass:"Pass",flag:"Flag",fail:"Fail",na:"N/A",unknown:"Can't determine",consider:"Consider",report:"Report",term:"Business term"};
+const LABEL2={pass:"Met",flag:"Flag",fail:"Not met",na:"N/A",unknown:"Can't determine",consider:"Consider",report:"Report",term:"Business term"};
+const LABEL=V2?LABEL2:LABEL1;   // the summary pills
+const PILL={term:"Business terms"};   // a group named in the plural on its pill
+// A card graded against a Standard reads Met / Not met; any other card (a v1 question, a critical-sweep finding) reads Pass / Fail.
+function lab(x){return V2&&x.standard?LABEL2:LABEL1;}
+// The answer names the condition that matched; drop a verdict word it repeats in front ("Flag: ...").
+function ans(x){const a=String(x.answer||"").replace(/^\s*(Met|Not met|Pass|Fail|Flag)\s*[:.]\s*/i,"");return a.charAt(0).toUpperCase()+a.slice(1);}
+const SPECIAL=["CRITICAL ISSUES","ADDITIONAL POINTS BEYOND THE CHECKLIST","GENERAL CONSIDERATIONS"];  // never grouped by category
+// The two sides are the ones the sheet names ("Client is the (Provider or Customer)"), lower case.
+const SIDES=(DOC.sides&&DOC.sides.length===2)?DOC.sides:["provider","customer"];
+const SIDELAB={};SIDES.forEach(s=>{SIDELAB[s]=s.charAt(0).toUpperCase()+s.slice(1);});
+const TIERS=["fix","refined"];   // the one suggested fix + the runtime refined version of it
+const TIERLAB={fix:"Suggested fix",refined:"Refined (accepted)"};
+const TIERHINT={fix:"the one fix that best cures this finding",refined:"your direction, applied"};
+// AI Source tag, used when a fix carries no `tag` of its own.
+function tagOf(f,t){ if(f&&f.tag) return f.tag;
+  if(f&&f.source_doc) return "AI-drafted, house style, based on "+f.source_doc+" – verify";
+  return "AI-drafted, house style, no source – verify"; }
+// A fix is keyed by its finding: the check id ("C7"), or check id + point ("C5.a").
+let filter=null; const chosen={};   // key -> "fix" | "refined"
+const dismissed={}; // key -> true: the finding stands, no edit
+const notes={};   // id -> attorney note; any note replaces Claude's comment text
+const orig={};    // id -> Claude's own status, kept from the attorney's first override so it can be put back
+const raised={};  // id -> true: a Report row or a Business term row to be raised as a comment
+const catOpen={}; // "section|category" -> true/false once the attorney has toggled it
+const rowOpen={}; // id -> true while a card is open, so it stays open through a re-render
+const ctx=(DOC.context||[]).map(x=>Object.assign({},x));
+let side=DOC.side||null, editing=-1;
+const root=document.getElementById("fr-root");
+
+// v2: a row shows when it is written for both sides or for the client's side.
+function visible(x){return !V2||!side||!x.applies_when||x.applies_when==="both"||x.applies_when===side;}
+function shown(){return CHECKS.filter(visible);}
+function counts(){const c={pass:0,flag:0,fail:0,na:0,unknown:0,consider:0,report:0,term:0};shown().forEach(x=>c[x.status]++);return c;}
+function esc(s){return (s||"").replace(/</g,"&lt;").replace(/&lt;(\/?)(del|ins)>/g,"<$1$2>");}
+function tx(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");}
+function nodot(s){return String(s||"").replace(/[.\s]+$/,"");}
+function termLine(x){
+  // A Business term row leads with the term the agreement has; its usual range, when it has one, follows.
+  if(x.status==="term") return `This agreement: ${x.actual_term?tx(nodot(x.actual_term)):"none stated"}.${x.preferred_term?` Usual range: ${tx(nodot(x.preferred_term))}.`:""}`;
+  return x.preferred_term?`Usual range: ${tx(nodot(x.preferred_term))}. This agreement: ${x.actual_term?tx(nodot(x.actual_term)):"none stated"}.`:"";}
+function pts(x){return Array.isArray(x.points)?x.points:[];}
+function checkOf(key){const id=String(key).split(".")[0];return CHECKS.find(c=>c.id===id);}
+// The object that carries `fixes` for a key: the check itself, or one of its points.
+function fixOwner(key){const x=checkOf(key);if(!x)return null;const k=String(key),d=k.indexOf(".");
+  return d<0?x:(pts(x).find(p=>String(p.pid)===k.slice(d+1))||null);}
+
+// Every evidence location on a card, in the order the card shows them: the check's own, then
+// each point's, then each finding's. The viewer highlights all of them and steps through them.
+function evAll(x){const out=[];
+  (x.evidence||[]).forEach(e=>out.push({e:e,tag:""}));
+  pts(x).forEach(p=>(p.evidence||[]).forEach(e=>out.push({e:e,tag:"Point "+p.pid})));
+  (x.findings||[]).forEach((f,i)=>(f.evidence||[]).forEach(e=>out.push({e:e,tag:"Finding "+(i+1)})));
+  return out;}
+// One line per location: the quote and its cite. The click opens the document viewer there.
+function evHtml(x,list){const all=evAll(x);let h="";
+  (list||[]).forEach(e=>{const n=all.findIndex(o=>o.e===e);
+    h+=`<button type="button" class="fr-ev" onclick="view('${x.id}',${n},event)" title="Open the document at this passage"><span class="fr-evq">${tx(String(e.quote||"").replace(/\s+/g," "))}</span><span class="fr-cite">${tx(e.cite||"")}</span><span class="fr-evopen">View in document</span></button>`;});
+  return h;}
+
+function ctxHtml(){
+  if(!V2||!ctx.length) return "";
+  let h=`<div class="fr-ctx"><div class="fr-ctxh">Deal Context</div>`;
+  ctx.forEach((r,i)=>{
+    const isSide=r.field==="client_side";
+    let val;
+    if(editing===i&&!isSide){
+      val=`<input class="fr-ctxin" id="cx-${i}" value="${tx(r.value||"")}" placeholder="Type the value, press Enter" onkeydown="if(event.key==='Enter'){setCtx(${i},this.value.trim());}else if(event.key==='Escape'){editing=-1;render();}">`;
+    }else if(editing===i&&isSide){
+      val=`<select class="fr-ctxin" id="cx-${i}" onchange="setCtx(${i},this.value)"><option value="">Choose…</option>`+
+        SIDES.map(s=>`<option ${side===s?"selected":""}>${tx(SIDELAB[s])}</option>`).join("")+`</select>`;
+    }else{
+      val=r.value?`<span class="fr-ctxv">${tx(r.value)}</span>`:`<span class="fr-ctxv missing">not found</span>`;
+    }
+    h+=`<div class="fr-ctxrow"><span class="fr-ctxl">${tx(r.label)}</span><span>${val}</span>
+      <span class="fr-more" onclick="editCtx(${i})">${editing===i?"cancel":(r.value?"edit":"enter")}</span>
+      <span class="fr-ctxs">Source: ${r.src_url?`<a href="${tx(r.src_url)}" target="_blank">${tx(r.source||"")}</a>`:tx(r.source||"none")}</span></div>`;});
+  return h+`</div>`;
+}
+
+// v2: the attorney changed the client's side on the screen and chat has not re-graded yet.
+function sideBanner(){
+  if(!V2||!side||!DOC.side||side===DOC.side) return "";
+  const hidden=CHECKS.filter(x=>x.applies_when===DOC.side).length;
+  const add=(DOC.other_side||[]).filter(x=>x.applies_when===side);
+  return `<div class="fr-banner"><b>The client's side is now ${SIDELAB[side]}.</b> ${hidden} row${hidden===1?"":"s"} written for the ${SIDELAB[DOC.side]} side ${hidden===1?"is":"are"} hidden.
+    ${add.length?`${add.length} row${add.length===1?"":"s"} written for the ${SIDELAB[side]} side ${add.length===1?"has":"have"} not been graded yet:<ul>${add.map(r=>`<li><span class="fr-ref">${tx(r.ref||r.id)}</span>${tx(r.standard)}</li>`).join("")}</ul>`:""}
+    The change was sent to chat, which grades those rows and shows this screen again.</div>`;
+}
+
+// A finding from an older run may run several items together as "(1) … (2) …": show them as a
+// list. A numeral that only repeats a spelled-out number ("thirty (30) days", "one (1) year") is not a marker.
+const NUMWORD=/(?:^|[\s-])(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s*$/i;
+function numbered(s){s=String(s||"");const re=/\((\d{1,2})\)\s+/g;let m,marks=[],want=1;
+  while((m=re.exec(s))){const before=s.slice(0,m.index);
+    if(+m[1]!==want||/[A-Za-z0-9§]$/.test(before)||NUMWORD.test(before)) continue;
+    marks.push({at:m.index,end:re.lastIndex});want++;}
+  if(marks.length<2) return null;
+  const items=marks.map((k,i)=>s.slice(k.end,i+1<marks.length?marks[i+1].at:s.length).trim().replace(/[;,]\s*(?:and)?$/i,"")).filter(Boolean);
+  return {lead:s.slice(0,marks[0].at).trim(),items:items};}
+function findingHtml(s){const n=numbered(s);
+  if(!n) return tx(s);
+  return (n.lead?tx(n.lead):"")+`<ol>${n.items.map(t=>`<li>${tx(t)}</li>`).join("")}</ol>`;}
+
+// What a Report finding or a Business term means for the Client on this deal: one line under it, the same on both cards.
+// Nothing is shown where there is none (a finding of nothing whose absence does not matter; a row from an older run).
+function impHtml(s){s=String(s==null?"":s).trim();
+  return s?`<div class="fr-imp"><span class="fr-src">Implication:</span> ${tx(s)}</div>`:"";}
+
+// The one suggested fix for a finding (a check, or one point of a check), with Accept / Refine / Dismiss.
+function fixHtml(key,fixes){let h=`<div class="fr-fixh">Suggested fix</div>`;
+  for(const t of TIERS){const f=fixes[t];if(t==="refined"&&!f)continue;
+    if(!f){h+=`<div class="fr-fix"><span class="fr-fixlab">${TIERLAB[t]}</span> — <span class="fr-src">none offered</span></div>`;continue;}
+    h+=`<div class="fr-fix"><div class="fr-fixlab">${f.label||TIERLAB[t]} <span class="fr-src" style="font-weight:400">· ${TIERHINT[t]}</span> ${chosen[key]===t?"✓ selected":""}</div>
+      ${f.source_doc?`<div class="fr-src">${f.src_url?`<a href="${f.src_url}" target="_blank">${f.source_doc}</a>`:f.source_doc}</div>`:""}
+      <div class="fr-clause">${esc(f.clause)}</div><div class="fr-src">${f.note||""}</div>
+      <div class="fr-src">Source comment: ${esc(tagOf(f,t))}</div>
+      <div class="fr-btns"><button class="fr-btn" onclick="pick('${key}','${t}')">Accept this fix</button></div></div>`;}
+  h+=`<div class="fr-refine"><input class="fr-note" id="rf-${key}" placeholder="Refine and accept — type a direction; it goes straight into the redline" onkeydown="if(event.key==='Enter'){refineFrom('${key}');}"><button class="fr-btn" onclick="refineFrom('${key}')">Refine</button></div>
+    <div class="fr-btns"><button class="fr-btn" onclick="dismiss('${key}')">${dismissed[key]?"✓ Dismissed — finding stands, no edit":"Dismiss (finding stands, no edit)"}</button></div>`;
+  return h;}
+
+// One separate shortfall of a check: its own status, answer, evidence and fix.
+function pointHtml(x,p){const key=x.id+"."+p.pid;
+  let h=`<div class="fr-pt p-${p.status}" id="pt-${key}"><div class="fr-pthead"><span class="fr-dot d-${p.status}"></span><span class="fr-ptid">${tx(x.ref||x.id)}.${tx(p.pid)}</span>
+    <span class="fr-ptans"><b class="c-${p.status}">${lab(x)[p.status]||tx(p.status)}.</b> ${ans(p)}</span></div>`;
+  h+=evHtml(x,p.evidence);
+  if(p.fixes) h+=fixHtml(key,p.fixes);
+  return h+`</div>`;}
+
+function rowHtml(x,grouped){
+  const rep=x.status==="report", bt=x.status==="term", P=pts(x);
+  const head=V2&&x.standard?`${x.ref?`<span class="fr-ref">${tx(x.ref)}</span>`:""}${tx(x.standard)}`:x.question;
+  const term=termLine(x);
+  const np=P.length?` · ${P.length} points`:"";
+  let h=`<div class="fr-row${rowOpen[x.id]?" open":""}" id="row-${x.id}"><div class="fr-rowhead" onclick="tog('${x.id}')">
+    <span class="fr-dot d-${x.status}"></span><span class="fr-q">${head}${term?`<div class="fr-term">${term}</div>`:""}</span>
+    ${grouped?`<span class="fr-verdict c-${x.status}">${lab(x)[x.status]}${np}${bt&&x.marked?" · for the attorney":""}${(rep||bt)&&raised[x.id]?" · raised":""}</span>`:`<span class="fr-cat">${x.category}${np}</span>`}</div><div class="fr-body">`;
+  if(V2&&x.why){h+=`<div class="fr-why">Why it matters: ${tx(x.why)}</div>`;}
+  if(rep){
+    (x.findings||[]).forEach(f=>{
+      h+=`<div class="fr-find"><div class="fr-findtx">${findingHtml(f.finding)}</div>${impHtml(f.implication)}${evHtml(x,f.evidence)}</div>`;});
+    if(!(x.findings||[]).length){h+=`<div class="fr-ans">${x.answer||"Nothing to report."}</div>`;}
+    h+=`<div class="fr-btns"><button class="fr-btn" onclick="raise('${x.id}')">${raised[x.id]?"✓ Will be raised as a comment (undo)":"Raise as a comment"}</button></div>`;
+    return h+`</div></div>`;
+  }
+  if(bt){   // Business term: not graded. The answer, its implication, where the term is stated (and the clauses the implication relies on), one action.
+    h+=`<div class="fr-ans">${x.marked?`<b class="c-term">For the attorney.</b> `:""}${tx(x.answer||"")}</div>`+impHtml(x.implication)+evHtml(x,x.evidence);
+    h+=`<div class="fr-btns"><button class="fr-btn" onclick="raise('${x.id}')">${raised[x.id]?"✓ Will be raised as a comment (undo)":"Raise as a comment"}</button></div>`;
+    return h+`</div></div>`;
+  }
+  h+=`<div class="fr-ans"><b class="c-${x.status}">${x.status==="consider"?"For attorney consideration.":lab(x)[x.status]+"."}</b> ${x.status==="consider"?x.answer:ans(x)}</div>`;
+  if(x.status==="consider"&&x.note){h+=`<div class="fr-cnote"><b>Note:</b> ${x.note}</div>`;}
+  h+=evHtml(x,x.evidence);
+  P.forEach(p=>{h+=pointHtml(x,p);});
+  if(x.status!=="consider"){
+    const was=(x.id in orig)&&orig[x.id]!==x.status;
+    h+=`<div class="${P.length?"fr-whole":""}">${P.length?`<div class="fr-src">The whole check (all ${P.length} points). Marking it ${lab(x).pass} clears every point.</div>`:""}
+      <input class="fr-note" id="on-${x.id}" value="${(notes[x.id]||"").replace(/"/g,"&quot;")}" placeholder="Note (optional) — replaces Claude's comment text. Leave blank to keep Claude's. Enter saves without changing status." onkeydown="if(event.key==='Enter'){saveNote('${x.id}');}">
+      <div class="fr-btns">`+OVR.filter(s=>s!==x.status).map(s=>
+      `<button class="fr-btn c-${s}" onclick="ovr('${x.id}','${s}')">Mark ${lab(x)[s]}</button>`).join("")+
+      (was?`<span class="fr-more" style="align-self:center" onclick="unovr('${x.id}')">undo override (Claude's: ${lab(x)[orig[x.id]]})</span>`:"")+`</div></div>`;
+  }
+  if(x.fixes) h+=fixHtml(x.id,x.fixes);
+  return h+`</div></div>`;
+}
+
+// v2 roll-up for one category: how many of its graded rows are met, over every row shown (not the filter).
+function rollup(sec,cat){
+  const rows=shown().filter(x=>x.section===sec&&x.category===cat);
+  const n=s=>rows.filter(x=>x.status===s).length;
+  const graded=n("pass")+n("flag")+n("fail"), met=n("pass");
+  const extra=[[n("unknown"),"can't determine"],[n("term"),n("term")===1?"business term":"business terms"],[n("report"),"report"],[n("na"),"N/A"]].filter(e=>e[0]).map(e=>e[0]+" "+e[1]).join(" · ");
+  const allMet=rows.length>0&&rows.every(x=>x.status==="pass"||x.status==="na");
+  const cls=graded===0?"c-na":met===graded?"c-pass":n("fail")?"c-fail":"c-flag";
+  return {text:graded?`${met} of ${graded} met`:"", extra, allMet, cls};
+}
+
+function render(){
+  // what is typed but not yet sent (a note, a refine direction) survives the re-render
+  const draft={};root.querySelectorAll("input.fr-note[id]").forEach(el=>{draft[el.id]=el.value;});
+  const c=counts(), list=shown();
+  let h=`<div class="fr-head"><div><div class="fr-title">Final Review — ${DOC.name}</div>
+    <div class="fr-sub">Checklist: ${DOC.checklist_url?`<a href="${DOC.checklist_url}" target="_blank">${DOC.checklist}</a>`:DOC.checklist}
+    ${DOC.runner_up?` · <a href="#" onclick="send('Final-Review: reclassify using ${DOC.runner_up}');return false;">switch to ${DOC.runner_up}</a>`:""}</div></div></div>`+
+    ctxHtml()+sideBanner()+`<div class="fr-summary">`+
+    ORDER.filter(s=>(s!=="report"&&s!=="term")||c[s]).map(s=>`<span class="fr-pill c-${s} ${filter===s?"on":""}" onclick="setFilter('${s}')">${c[s]} ${c[s]!==1&&PILL[s]||LABEL[s]}</span>`).join("")+
+    `<span class="fr-pill ${filter===null?"on":""}" onclick="setFilter(null)">All ${list.length}</span></div>`;
+  let sec=null, cat=null, open=true;
+  list.filter(x=>!filter||x.status===filter).forEach(x=>{
+    if(x.section!==sec){sec=x.section;cat=null;h+=`<div class="fr-sec ${sec==="CRITICAL ISSUES"?"crit":""}">${sec}</div>`;}
+    const grouped=V2&&SPECIAL.indexOf(sec)<0;
+    if(grouped&&x.category!==cat){cat=x.category;
+      const r=rollup(sec,cat), key=sec+"|"+cat;
+      open=filter?true:(key in catOpen?catOpen[key]:!r.allMet);
+      h+=`<div class="fr-cathead" onclick="togCat('${key.replace(/\\/g,"\\\\").replace(/'/g,"\\'")}',${open})"><span class="fr-caret">${open?"▾":"▸"}</span>
+        <span class="fr-catname">${tx(cat)}</span><span class="fr-roll ${r.cls}">${r.text}${r.extra?` <span class="fr-rollx">${r.text?"· ":""}${r.extra}</span>`:""}</span></div>`;}
+    if(!grouped){open=true;cat=null;}
+    if(open) h+=rowHtml(x,grouped);});
+  const vis=key=>{const q=checkOf(key);return !!q&&visible(q);};
+  const sel=Object.entries(chosen).filter(([k])=>vis(k)).map(([k,v])=>{const o=fixOwner(k);const f=o&&o.fixes?o.fixes[v]:null;return `${k} — ${TIERLAB[v]||v} — ${esc(tagOf(f,v))}`;});
+  const rc=Object.keys(raised).filter(k=>raised[k]&&vis(k)).map(k=>{const q=CHECKS.find(k2=>k2.id===k);return `${k}${q&&q.ref?" ("+tx(q.ref)+")":""} — ${q&&q.status==="term"?"Business term":"Report"} row, comment only`;});
+  h+=`<div class="fr-export">${sel.length?`<div class="fr-src" style="text-align:left;margin-bottom:6px"><b>Export will apply</b> (source comment per fix):<br>${sel.join("<br>")}</div>`:""}${rc.length?`<div class="fr-src" style="text-align:left;margin-bottom:6px"><b>Export will raise as comments</b>:<br>${rc.join("<br>")}</div>`:""}<button class="fr-btn" onclick="doExport()">Export redline (tracked changes + comments)</button></div>
+    <div id="fr-log" style="display:none;margin-top:12px;border:2px solid #7c5cff;border-radius:10px;padding:10px"><b>Decisions to paste into chat</b> — there is no live chat link on this surface; copy this block and paste it.
+    <textarea id="fr-logbox" readonly style="width:100%;min-height:90px;margin-top:6px;font:12px monospace"></textarea>
+    <div class="fr-btns"><button class="fr-btn" onclick="copyLog()">Copy</button></div></div>`;
+  root.innerHTML=h;
+  Object.keys(draft).forEach(id=>{const el=document.getElementById(id);if(el&&draft[id]&&!el.value)el.value=draft[id];});
+  if(LOG.length){document.getElementById("fr-log").style.display="block";document.getElementById("fr-logbox").value=LOG.join("\n");}
+  if(editing>=0){const el=document.getElementById("cx-"+editing);if(el)el.focus();}
+}
+/* Chat relay where it exists (show_widget); elsewhere every command lands in the paste log above. */
+const LOG=[];
+function send(t){ if(typeof sendPrompt==="function"){ try{ sendPrompt(t); return; }catch(e){} }
+  LOG.push(t); const w=document.getElementById("fr-log"), b=document.getElementById("fr-logbox");
+  if(w&&b){ w.style.display="block"; b.value=LOG.join("\n"); } }
+function copyLog(){ const b=document.getElementById("fr-logbox"); b.focus(); b.select();
+  try{ document.execCommand("copy"); }catch(e){} if(navigator.clipboard) navigator.clipboard.writeText(b.value).catch(function(){}); }
+function tog(id){rowOpen[id]=!rowOpen[id];const el=document.getElementById("row-"+id);if(el)el.classList.toggle("open",!!rowOpen[id]);}
+function togCat(key,isOpen){catOpen[key]=!isOpen;render();}
+function setFilter(s){filter=(filter===s?null:s);render();}
+// Deal Context: every value is the attorney's to change. The client's side re-filters the rows.
+function editCtx(i){editing=(editing===i?-1:i);render();}
+function setCtx(i,v){ if(!v){editing=-1;render();return;}
+  const r=ctx[i]; r.value=v; r.source="Attorney-entered"; r.src_url=null; r.basis="attorney"; editing=-1;
+  if(r.field==="client_side"){ const hit=SIDES.find(s=>v.toLowerCase().indexOf(s)>=0); if(hit) side=hit; }
+  render(); send(`Final-Review: set context ${r.field} = ${v}`);}
+// Report row or Business term row: one action. Raising it adds a comment-only item to the export.
+function raise(id){raised[id]=!raised[id];rowOpen[id]=true;render();
+  send(`Final-Review: ${raised[id]?"raise":"drop"} report ${id}`);}
+// Override: the attorney marks the whole check Met / Flag / Not met (Pass / Flag / Fail). Never N/A, never Can't determine.
+function ovr(id,s){const x=CHECKS.find(c=>c.id===id); if(OVR.indexOf(s)<0) return;
+  const el=document.getElementById("on-"+id);const n=el?el.value.trim():"";
+  if(!(id in orig)) orig[id]=x.status;
+  notes[id]=n;x.status=s;render();
+  send(`Final-Review: override check ${id} to ${s} — ${n||"no note"}`);}
+// Undo: Claude's own verdict stands again (the only way back to N/A or Can't determine).
+function unovr(id){const x=CHECKS.find(c=>c.id===id); if(!(id in orig)) return;
+  x.status=orig[id]; delete orig[id]; render();
+  send(`Final-Review: restore check ${id}`);}
+// Note saved alone: status unchanged, but the note replaces Claude's comment text.
+function saveNote(id){const el=document.getElementById("on-"+id);const n=el?el.value.trim():"";
+  notes[id]=n;render();
+  send(`Final-Review: note check ${id} — ${n||"no note"}`);}
+// Refine = accept. Marks the fix accepted immediately; no confirmation step.
+function refineFrom(key){const el=document.getElementById("rf-"+key);const d=el?el.value.trim():"";
+  if(!d){if(el)el.focus();return;} el.value=""; refine(key,d);}
+function refine(key,dir){const o=fixOwner(key); if(!o||!o.fixes) return;
+  const bf=o.fixes.refined||o.fixes.fix||null;
+  const sd=bf&&bf.source_doc?bf.source_doc:null;
+  const tg=sd?"AI-drafted, house style, based on "+sd+" – verify":"AI-drafted, house style, no source – verify";
+  o.fixes.refined={label:"Refined (accepted) — AI-drafted",source_doc:sd,tag:tg,
+    clause:"Refined per direction: "+dir+". The refined language is written in chat under the Final-Review: refine line — read it there before exporting.",
+    note:"◆ refined per attorney direction; accepted; "+tg};
+  chosen[key]="refined";delete dismissed[key];render();
+  send(`Final-Review: refine fix ${key} with direction "${dir}"`);}
+function pick(key,t){chosen[key]=t;delete dismissed[key];render();
+  send(`Final-Review: accept fix ${key}`);}
+function dismiss(key){delete chosen[key];dismissed[key]=true;render();
+  send(`Final-Review: dismiss fix ${key}`);}
+function doExport(){const vis=key=>{const q=checkOf(key);return !!q&&visible(q);};
+  const sel=Object.entries(chosen).filter(([k])=>vis(k)).map(([k,v])=>k+"="+v).join(", ")||"none";
+  const rc=Object.keys(raised).filter(k=>raised[k]&&vis(k));
+  send(`Final-Review: export. Fixes: ${sel}`+(rc.length?`. Comments: ${rc.join(", ")}`:""));}
+
+/* ---------- Document viewer ----------
+   The whole document (DOC.paragraphs), opened from an evidence line, scrolled to the passage and
+   highlighted. Everything stays inside this page: no browser dialog and no new window, so it
+   works in the show_widget sandbox and in a published artifact alike. */
+const PARAS=Array.isArray(DOC.paragraphs)?DOC.paragraphs:[];
+const PIDX={};PARAS.forEach((p,k)=>{PIDX[p.i==null?k:p.i]=k;});
+const PN=[];   // paragraph k, normalised for matching (lazily)
+// Matching ignores whitespace, case, curly vs straight quotes and dash style. m[j] = where n[j] sits in s.
+function nmap(s){s=String(s==null?"":s);let n="";const m=[];
+  for(let k=0;k<s.length;k++){let ch=s[k];
+    if(/\s/.test(ch)||ch==="​"||ch==="﻿") continue;
+    if("“”„‟″«»".indexOf(ch)>=0) ch='"';
+    else if("‘’‚‛′`".indexOf(ch)>=0) ch="'";
+    else if("‐‑‒–—−".indexOf(ch)>=0) ch="-";
+    else{const lc=ch.toLowerCase(); if(lc.length===1) ch=lc;}
+    n+=ch;m.push(k);}
+  return {n:n,m:m};}
+function pn(k){return PN[k]||(PN[k]=nmap(PARAS[k].text));}
+// A quote, cut at its ellipses ("…", "...", "[…]") into the pieces that must appear, in order.
+function segs(q){const s=String(q||"").replace(/\[\s*(?:…|\.{3,}|(?:\.\s){2,}\.)\s*\]/g,"…").replace(/\.{3,}|(?:\.\s){2,}\./g,"…");
+  return s.split("…").map(t=>nmap(t).n.replace(/^["']+|["']+$/g,"")).filter(t=>t.length>=3);}
+function findIn(k,sg){const P=pn(k);let pos=0,first=-1,last=-1;
+  for(const t of sg){const at=P.n.indexOf(t,pos); if(at<0) return null; if(first<0) first=at; pos=at+t.length; last=pos-1;}
+  return first<0?null:[P.m[first],P.m[last]+1];}
+function findLongest(k,sg){const t=sg.slice().sort((a,b)=>b.length-a.length)[0];
+  return (t&&t.length>=12)?findIn(k,[t]):null;}
+function fullHits(full){const f=nmap(full).n, out=[]; if(f.length<20) return out;
+  for(let k=0;k<PARAS.length;k++){const p=pn(k).n; if(p===f||(p.length>=20&&f.indexOf(p)>=0)||p.indexOf(f)>=0) out.push(k);}
+  return out;}
+// Where one evidence entry sits: {k: paragraph, r: [start,end) in its text or null for the whole paragraph, n: how many places matched}.
+function locate(e){const sg=segs(e.quote);
+  if(e.para!=null&&PIDX[e.para]!=null){const k=PIDX[e.para];
+    return {k:k,r:sg.length?(findIn(k,sg)||findLongest(k,sg)):null,n:1};}
+  if(!PARAS.length) return {k:null,r:null,n:0};
+  let hits=[];
+  if(sg.length){
+    for(let k=0;k<PARAS.length;k++){const r=findIn(k,sg); if(r) hits.push({k:k,r:r});}
+    if(!hits.length) for(let k=0;k<PARAS.length;k++){const r=findLongest(k,sg); if(r) hits.push({k:k,r:r});}
+    if(hits.length>1&&e.full){const fh=fullHits(e.full), nar=hits.filter(h=>fh.indexOf(h.k)>=0); if(nar.length) hits=nar;}
+    if(hits.length) return {k:hits[0].k,r:hits[0].r,n:hits.length};
+  }
+  if(e.full){const fh=fullHits(e.full); if(fh.length) return {k:fh[0],r:null,n:1};}
+  return {k:null,r:null,n:0};}
+
+let V=null, lastY=0, vOpener=null;   // V = {x, locs:[{e,tag,k,r,n}], cur}
+function vEl(id){return document.getElementById(id);}
+function view(id,idx,ev){const x=CHECKS.find(c=>c.id===id); if(!x) return;
+  const locs=evAll(x).map(o=>Object.assign({},o,locate(o.e)));
+  if(!locs.length) return;
+  if(ev&&typeof ev.clientY==="number") lastY=ev.clientY;
+  vOpener=document.activeElement;
+  V={x:x,locs:locs,cur:Math.max(0,Math.min(idx||0,locs.length-1))};
+  drawViewer(); vEl("fr-view").classList.add("open"); placeViewer();}
+function drawViewer(){const x=V.x, L=V.locs;
+  // ranges to highlight, per paragraph
+  const by={}; L.forEach((l,n)=>{ if(l.k==null) return; (by[l.k]=by[l.k]||[]).push({n:n,r:l.r}); });
+  let doc="";
+  if(PARAS.length){
+    PARAS.forEach((p,k)=>{const t=String(p.text==null?"":p.text), hs=by[k];
+      if(!hs){doc+=`<p>${tx(t)}</p>`;return;}
+      const whole=hs.filter(h=>!h.r), rg=hs.filter(h=>h.r).sort((a,b)=>a.r[0]-b.r[0]);
+      let out="",pos=0;
+      rg.forEach(h=>{const s=Math.max(h.r[0],pos), e=Math.max(h.r[1],s);
+        if(e<=s){h.alias=true;return;}            // lies inside an earlier highlight: shares it
+        out+=tx(t.slice(pos,s))+`<mark data-loc="${h.n}">${tx(t.slice(s,e))}</mark>`;pos=e;});
+      out+=tx(t.slice(pos));
+      const locs=whole.concat(rg.filter(h=>h.alias)).map(h=>h.n);
+      doc+=`<p${locs.length?` class="hit" data-locs=",${locs.join(",")},"`:""} data-k="${k}">${out}</p>`;});
+  }else{
+    doc=`<p style="color:#555">The full document text is not attached to this page. These are the passages this card cites.</p>`+
+      L.map((l,n)=>`<div class="fr-vpass" data-loc="${n}"><b>${tx(l.e.cite||"")}${l.tag?" · "+tx(l.tag):""}</b><div>${tx(l.e.full||l.e.quote||"")}</div></div>`).join("");
+  }
+  const head=(x.ref?x.ref+" ":"")+(x.standard||x.question||"");
+  vEl("fr-vdlg").innerHTML=`<div class="fr-vhead"><div class="fr-vtitle"><div class="fr-vname">${tx(DOC.name||"Document")}</div><div class="fr-vfor">${tx(head)}</div></div>
+      <button type="button" class="fr-vx" onclick="closeViewer()" aria-label="Close" title="Close (Esc)">✕</button></div>
+    <div class="fr-vnav"><button type="button" id="fr-vprev" onclick="vStep(-1)">‹ Previous</button><span class="fr-vcount" id="fr-vcount"></span><button type="button" id="fr-vnext" onclick="vStep(1)">Next ›</button><span class="fr-vcite" id="fr-vcite"></span></div>
+    <div class="fr-vmiss" id="fr-vmiss"></div>
+    <div class="fr-vbody" id="fr-vbody"><div class="fr-vdoc">${doc}</div></div>`;}
+function vTarget(n){const b=vEl("fr-vbody"); if(!b) return null;
+  return b.querySelector(`[data-loc="${n}"]`)||b.querySelector(`[data-locs*=",${n},"]`);}
+// Show location n: mark it current, scroll it into the middle of the viewer, say where we are.
+function vGo(n){if(!V) return; const L=V.locs; n=(n+L.length)%L.length; V.cur=n; const l=L[n];
+  const b=vEl("fr-vbody"); b.querySelectorAll(".cur").forEach(el=>el.classList.remove("cur"));
+  const t=vTarget(n), miss=vEl("fr-vmiss");
+  vEl("fr-vcount").textContent=(n+1)+" of "+L.length;
+  vEl("fr-vprev").disabled=vEl("fr-vnext").disabled=L.length<2;
+  let label=(l.e.cite||"")+(l.tag?" · "+l.tag:"");
+  if(t){t.classList.add("cur");
+    if(PARAS.length&&l.n>1) label+=" · this wording appears in "+l.n+" places; showing the first";
+    miss.classList.remove("on"); miss.innerHTML="";
+    b.scrollTop+=t.getBoundingClientRect().top-b.getBoundingClientRect().top-b.clientHeight*0.3;
+  }else{
+    miss.innerHTML=`<b>This passage could not be found in the document text.</b> As it was quoted (${tx(l.e.cite||"no cite")}):<div>${tx(l.e.full||l.e.quote||"")}</div>`;
+    miss.classList.add("on"); label+=" · not located";}
+  vEl("fr-vcite").textContent=label;}
+function vStep(d){if(V) vGo(V.cur+d);}
+function closeViewer(){if(!V) return; V=null; vEl("fr-view").classList.remove("open"); vEl("fr-vdlg").innerHTML="";
+  if(vOpener&&vOpener.focus){try{vOpener.focus({preventScroll:true});}catch(e){}} vOpener=null;}
+// About 90% of what the reader can see. On an ordinary page that is the window. Inside a frame
+// the host has stretched to the page's full height (a chat widget), the window is far taller than
+// the screen, so ask where the visible band is and put the viewer there.
+function placeViewer(){const ov=vEl("fr-view"), dlg=vEl("fr-vdlg"); if(!V) return;
+  const vh=window.innerHeight||document.documentElement.clientHeight;
+  let done=false;
+  const set=(top,h)=>{ if(done||!V) return; done=true;
+    const hh=Math.min(vh,Math.max(260,Math.round(h*0.9)));
+    const tp=Math.max(0,Math.min(vh-hh,Math.round(top+(h-hh)/2)));
+    dlg.style.top=tp+"px"; dlg.style.height=hh+"px"; dlg.style.visibility="visible";
+    vGo(V.cur); try{dlg.focus({preventScroll:true});}catch(e){} };
+  const guess=()=>{const sh=(window.screen&&screen.availHeight)||vh;
+    if(vh<=sh*1.1) return set(0,vh);
+    const h=Math.round(sh*0.8); set(Math.max(0,Math.min(vh-h,lastY-h/2)),h);};
+  dlg.style.visibility="hidden";
+  try{const io=new IntersectionObserver(es=>{io.disconnect(); const r=es[0]&&es[0].intersectionRect;
+      if(r&&r.height>=200) set(r.top,r.height); else guess();});
+    io.observe(ov);}catch(e){guess();}
+  setTimeout(guess,300);}
+document.addEventListener("keydown",function(ev){ if(!V) return;
+  if(ev.key==="Escape"){ev.preventDefault();closeViewer();}
+  else if(ev.key==="ArrowRight"){ev.preventDefault();vStep(1);}
+  else if(ev.key==="ArrowLeft"){ev.preventDefault();vStep(-1);}});
+window.addEventListener("resize",function(){ if(V) placeViewer(); });
+render();
+</script>
+
+</body></html>
