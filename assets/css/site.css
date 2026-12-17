@@ -359,25 +359,16 @@ dialog .dlg-foot { display: flex; justify-content: space-between; gap: 12px; pad
 .practice .partner-note { font-size: .88rem; color: var(--ink-2); background: #fbf6ea; border-left: 3px solid var(--brass); padding: 10px 12px; border-radius: 0 6px 6px 0; margin: 4px 0 2px; }
 .practice .partner-note strong { color: var(--accent); }
 
-/* Legal Suite demo page */
+/* Final Review demo page */
+.ls-how { margin-top: 56px; gap: 48px; }
+.ls-how h2 { margin: 0 0 18px; }
 .ls-note { margin-bottom: 32px; }
-.ls-tabs { margin-top: 8px; }
-.ls-intro { max-width: 72ch; margin-bottom: 20px; }
-.ls-intro h2 { margin: 0 0 10px; }
-.ls-intro p { color: var(--ink-2); }
 .ls-frame { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: #fff; box-shadow: var(--shadow); }
 .ls-frame iframe { display: block; width: 100%; height: 760px; border: 0; }
 .ls-frame-tall iframe { height: 900px; }
 .ls-open { font-size: .9rem; font-weight: 600; margin-top: 12px; }
-.ls-doc { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 26px; font-family: var(--serif); font-size: 1.02rem; line-height: 1.6; }
-.ls-doc figcaption { font: 600 .75rem var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
-.ls-doc ins { color: #1d5fa8; text-decoration: underline; }
-.ls-doc del { color: #a3271f; }
-.ls-bracket { background: #fff1c2; font-weight: 600; }
-.ls-cmt { display: block; margin: 8px 0 0; padding: 8px 12px; border-left: 3px solid #1d5fa8; background: #eef4fb; font: .85rem/1.45 var(--sans); color: var(--ink-2); border-radius: 0 6px 6px 0; }
-.ls-cmt.ls-flag { border-left-color: var(--brass); background: #fbf6ea; }
 .ls-points { margin: 24px 0 0; padding-left: 20px; color: var(--ink-2); max-width: 72ch; }
 .ls-points li { margin: 6px 0; }
-.ls-principles { margin-top: 56px; }
 .tool.ls-feature { border-color: var(--brass); }
-@media (max-width: 700px) { .ls-frame iframe { height: 640px; } .ls-tabs button { padding: 10px 10px; font-size: .82rem; } }
+@media (max-width: 700px) { .ls-frame iframe { height: 640px; } }
+.ls-how .ls-points { margin-top: 0; } .ls-how .ls-points li { margin: 0 0 14px; }
