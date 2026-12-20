@@ -358,3 +358,39 @@ dialog .dlg-foot { display: flex; justify-content: space-between; gap: 12px; pad
 
 .practice .partner-note { font-size: .88rem; color: var(--ink-2); background: #fbf6ea; border-left: 3px solid var(--brass); padding: 10px 12px; border-radius: 0 6px 6px 0; margin: 4px 0 2px; }
 .practice .partner-note strong { color: var(--accent); }
+
+/* Drafting Baseline page */
+.ls-jump { margin-top: 28px; }
+.ls-head { max-width: 72ch; margin-bottom: 28px; }
+.ls-head h2 { margin: 0 0 10px; }
+.ls-head p:last-child { color: var(--ink-2); }
+.ls-alt { background: var(--paper-2); }
+.ls-flow { list-style: none; padding: 0; margin: 0 0 48px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+.ls-flow li { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 4px; }
+.ls-flow b { font-family: var(--serif); font-size: 1.08rem; font-weight: 600; }
+.ls-flow span { color: var(--ink-2); font-size: .88rem; line-height: 1.45; }
+.ls-flow li.ls-key { border-color: var(--accent); box-shadow: inset 0 3px 0 var(--accent); }
+.ls-split { gap: 48px; align-items: start; margin-bottom: 56px; }
+.ls-split h3 { font-size: 1.5rem; margin: 0 0 10px; }
+.ls-split p { color: var(--ink-2); }
+.ls-points { margin: 16px 0 0; padding-left: 20px; color: var(--ink-2); }
+.ls-points li { margin: 0 0 12px; }
+.ls-paper, .ls-doc { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 26px; box-shadow: var(--shadow); }
+.ls-paper figcaption, .ls-doc figcaption { font: 600 .75rem var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; display: flex; justify-content: space-between; }
+.ls-paper figcaption span { font-weight: 500; letter-spacing: .04em; text-transform: none; }
+.ls-paper h4 { font: 600 1rem var(--serif); margin: 16px 0 6px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+.ls-paper p { font-size: .92rem; margin: 0; }
+.ls-rules { list-style: none; padding: 0; margin: 0; font-size: .94rem; }
+.ls-rules li { margin: 6px 0; }
+.ls-rules code { font-size: .78rem; background: var(--paper-2); padding: 1px 6px; border-radius: 4px; margin-right: 6px; }
+.ls-doc { font-family: var(--serif); font-size: 1.02rem; line-height: 1.6; }
+.ls-doc p { color: var(--ink); }
+.ls-doc ins { color: #1d5fa8; text-decoration: underline; }
+.ls-doc del { color: #a3271f; }
+.ls-cmt { display: block; margin: 8px 0 14px; padding: 8px 12px; border-left: 3px solid #1d5fa8; background: #eef4fb; font: .85rem/1.45 var(--sans); color: var(--ink-2); border-radius: 0 6px 6px 0; }
+.ls-cmt.ls-flag { border-left-color: var(--brass); background: #fbf6ea; }
+.ls-cmt.ls-agent { border-left-color: var(--accent); background: #f8ecea; }
+.tool.ls-feature { border-color: var(--brass); }
+.ls-tools .card h3 { font-size: 1.5rem; }
+.ls-tools .ls-points { margin-top: 4px; }
+@media (max-width: 900px) { .ls-flow { grid-template-columns: repeat(2, 1fr); } @media (max-width: 700px) { 

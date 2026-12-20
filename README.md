@@ -7,6 +7,7 @@ A fast static site with a Supabase back end.
 | Home | `index.html` | Hero with your photo, credentials, practice areas, latest articles/videos/tools, bio, call to action |
 | Media | `media.html` | Your media profile: articles and videos with All / Writing / Videos filters and search |
 | AI Tools | `ai-tools.html` | Legal AI tools in two sections: For clients, and Pro tools for lawyers |
+| Drafting Baseline | `drafting-baseline.html` | Pro tool page: how the drafting baseline works (firm drafting rules, objectivity agent) and the supplemental drafting and review tools |
 | Work With Me | `work-with-me.html` | Client inquiry form with conflict-check fields and disclaimers |
 | Admin | `admin.html` | Private: sign in to post content and read or triage inquiries |
 
