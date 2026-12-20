@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Precedent-Grounded Drafter | Jonathan G. Savich</title>
-  <meta name="description" content="How an AI drafting system for a law firm works: firm drafting rules and an independent objectivity agent, then a drafter that builds from a form library and pulls deal variables from client documents. Interactive demo.">
-  <meta property="og:title" content="Precedent-Grounded Drafter | Jonathan G. Savich">
-  <meta property="og:description" content="How an AI drafting system for a law firm works: firm drafting rules and an independent objectivity agent, then a drafter that builds from a form library and pulls deal variables from client documents. Interactive demo.">
+  <title>The Drafting Baseline | Jonathan G. Savich</title>
+  <meta name="description" content="How the drafting baseline of a law firm’s AI drafting system works: the firm’s own drafting rules come first, and an independent objectivity agent checks every draft. Plus the supplemental drafting and review tools built on it.">
+  <meta property="og:title" content="The Drafting Baseline | Jonathan G. Savich">
+  <meta property="og:description" content="How the drafting baseline of a law firm’s AI drafting system works: the firm’s own drafting rules come first, and an independent objectivity agent checks every draft. Plus the supplemental drafting and review tools built on it.">
   <meta property="og:type" content="website">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%231b2a41'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='32' text-anchor='middle' fill='%23f3e9d2'%3EJS%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,11 +37,11 @@
     <section class="page-hero">
       <div class="wrap">
         <p class="eyebrow"><a href="ai-tools.html#for-lawyers">AI Tools</a> · Pro tool for lawyers</p>
-        <h1>Precedent-Grounded Drafter</h1>
-        <p class="lede">An AI drafting system built for a law firm. Every draft runs through a drafting baseline: the firm’s own rules come first, and an independent objectivity agent checks the result. The drafting tool then builds documents from the firm’s form library, pulling each deal value from the client’s own documents and showing where it came from.</p>
+        <h1>The Drafting Baseline</h1>
+        <p class="lede">The core of an AI drafting system built for a law firm. Whenever the AI writes or changes legal language, the firm’s own rules come first, and an independent objectivity agent checks the result before an attorney sees it. A set of supplemental drafting and review tools runs on the same baseline.</p>
         <div class="tool-switch filters ls-jump" role="group" aria-label="Jump to">
-          <a class="chip" href="#baseline">The drafting baseline</a>
-          <a class="chip" href="#drafter">The drafting tool</a>
+          <a class="chip" href="#baseline">How the baseline works</a>
+          <a class="chip" href="#tools">Supplemental drafting and review tools</a>
         </div>
       </div>
     </section>
@@ -49,17 +49,16 @@
     <section class="section" id="baseline">
       <div class="wrap">
         <div class="ls-head">
-          <p class="eyebrow">Part 1</p>
-          <h2>The drafting baseline</h2>
-          <p>Whenever the AI writes or changes legal language, in a tool or in plain chat, the same six steps run in the same order. Nobody has to ask for them.</p>
+          <h2>How the baseline works</h2>
+          <p>Whenever the AI writes or changes legal language, in a firm tool or in plain chat, the same six steps run in the same order. Nobody has to ask for them, and no step runs twice.</p>
         </div>
         <ol class="ls-flow">
-          <li class="ls-key"><b>Firm rules</b><span>Read and followed first</span></li>
-          <li><b>Client context</b><span>Only when the wording needs it</span></li>
-          <li><b>The look</b><span>Library, client documents, models and authority</span></li>
-          <li><b>House style</b><span>For anything the AI words itself</span></li>
-          <li class="ls-key"><b>Objectivity agent</b><span>A cold, independent read</span></li>
-          <li><b>Sourcing</b><span>Every passage tagged</span></li>
+          <li class="ls-key"><b>1. Firm rules</b><span>The firm’s drafting rules, and the client’s own rules, are read and followed first.</span></li>
+          <li><b>2. Client context</b><span>The client’s file is read only when the wording needs a fact or a past decision.</span></li>
+          <li><b>3. The look</b><span>The form library, the client’s documents, model forms and the law, weighed as references.</span></li>
+          <li><b>4. House style</b><span>Anything the AI words itself is written to the firm’s style guide.</span></li>
+          <li class="ls-key"><b>5. Objectivity agent</b><span>A separate agent reads the result cold and checks it against the request.</span></li>
+          <li><b>6. Sourcing</b><span>Every passage is tagged with where it came from, until an attorney checks it.</span></li>
         </ol>
 
         <div class="grid grid-2 ls-split">
@@ -109,36 +108,32 @@
       </div>
     </section>
 
-    <section class="section ls-alt" id="drafter">
+    <section class="section ls-alt" id="tools">
       <div class="wrap">
         <div class="ls-head">
-          <p class="eyebrow">Part 2</p>
-          <h2>The drafting tool: a library and its variables</h2>
-          <p>Asked for “a mutual NDA for Acme Robotics with Northwind”, the drafter doesn’t start from a blank page. It finds the firm’s form, reads the client’s documents for every deal value, and shows the attorney the plan before writing anything.</p>
+          <h2>Supplemental drafting and review tools</h2>
+          <p>On top of the baseline sits a set of tools for specific jobs. The drafting tools run the same six steps themselves, so a draft gets the firm’s rules and the objectivity agent whichever way it was made. The review tools check finished work before it leaves the attorney’s hands.</p>
         </div>
-        <ol class="ls-flow ls-flow-3">
-          <li><b>1. The form library</b><span>The firm’s own forms, one folder per kind of document, indexed so the right base and any donor clause can be found fast.</span></li>
-          <li><b>2. The variables</b><span>Party names, entity types, signatories, terms and addresses, each read from the client’s executed documents first, with its source.</span></li>
-          <li><b>3. The options</b><span>Library As-Is or Minimal-Change, and Tailored only where the deal needs it. Each lists its sources and every section it touches.</span></li>
-        </ol>
-
-        <div class="ls-vars">
-          <table class="data">
-            <thead><tr><th>Variable</th><th>In the form</th><th>Filled with</th><th>Source</th></tr></thead>
-            <tbody>
-              <tr><td>Party 1</td><td><code>[COMPANY NAME], a [STATE] corporation</code></td><td>Acme Robotics, Inc., a Delaware corporation</td><td>Client doc: board consent (executed), preamble</td></tr>
-              <tr><td>Signatory</td><td><code>By: ____</code></td><td>Dana Reyes, Chief Executive Officer</td><td>Client doc: board consent (executed), §2</td></tr>
-              <tr><td>Party 2</td><td><code>[COUNTERPARTY]</code></td><td>Northwind Logistics LLC, a Texas LLC</td><td>Client doc: term sheet, Parties <span class="ls-warn">not executed, verify</span></td></tr>
-              <tr><td>Term</td><td><code>three (3) years</code></td><td>Two (2) years</td><td>Client doc: term sheet, §4 <span class="ls-warn">not executed, verify</span></td></tr>
-              <tr><td>Business purpose</td><td><code>[PURPOSE]</code></td><td><code>[•]</code> left open</td><td>Not found; flagged in the draft for the attorney</td></tr>
-            </tbody>
-          </table>
-          <p class="muted ls-small">Executed documents are read first. A value from an unsigned document says so, and anything that can’t be found is left as <code>[•]</code> with a comment rather than guessed.</p>
+        <div class="grid grid-2 ls-tools">
+          <div class="card">
+            <h3>Drafting tools</h3>
+            <ul class="ls-points">
+              <li><b>Library drafter.</b> Builds a client’s document from the firm’s own form library, pulling each deal value from the client’s documents with its source, and shows the options before writing a word.</li>
+              <li><b>New draft.</b> For a document the library has no form for, built section by section with a source and a reason on each.</li>
+              <li><b>Inline edit.</b> Turns an attorney’s bracketed instructions and Word comments into tracked changes, each with a source comment.</li>
+              <li><b>Template filler.</b> Fills a set of templates from one form, so a shared value is entered once.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Review tools</h3>
+            <ul class="ls-points">
+              <li><b>Quality check.</b> Grammar as tracked changes and house-style points as comments, before a draft reaches the reviewing partner.</li>
+              <li><b>Final review.</b> Every check on the firm’s own review checklist answered with cited evidence, plus a sweep for critical errors.</li>
+              <li><b>Open review and source review.</b> A cold read for errors of substance, and a source-by-source check of what the draft relied on.</li>
+              <li><b>Close-out.</b> Lists what the AI tools left in a finished draft and makes a clean copy for the attorney to send.</li>
+            </ul>
+          </div>
         </div>
-
-        <div class="notice ls-note"><strong>Try it below.</strong> This is the actual selection screen the drafter shows the attorney, with fictional sample data (Acme Robotics and Northwind Logistics are made up). Edit a variable, fill an open item, open “show context” to see where a value lands in the form, or press Generate. In a real run that sends the attorney’s choices back to Claude, which writes the Word file with every change tracked and sourced. Here it only shows what would be sent.</div>
-        <div class="ls-frame"><iframe src="demo/legal-suite/selection-screen.html" title="Drafting options screen (sample data)"></iframe></div>
-        <p class="ls-open"><a href="demo/legal-suite/selection-screen.html" target="_blank" rel="noopener">Open the selection screen full size →</a></p>
 
         <div class="cta-band" style="border-radius:14px;margin-top:56px;padding:48px 0">
           <div class="wrap">
