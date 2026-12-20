@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Client Intake Agent | Jonathan G. Savich</title>
+  <meta name="description" content="A client-facing AI intake agent: it narrows a legal request down to the exact facts an attorney needs, separates the facts from the decisions only an attorney should make, and routes the matter to the firm or to a standard path.">
+  <meta property="og:title" content="Client Intake Agent | Jonathan G. Savich">
+  <meta property="og:description" content="A client-facing AI intake agent: it narrows a legal request down to the exact facts an attorney needs, separates the facts from the decisions only an attorney should make, and routes the matter to the firm or to a standard path.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%231b2a41'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='32' text-anchor='middle' fill='%23f3e9d2'%3EJS%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">JS</span>
+        <span class="brand-name">Jonathan G. Savich<small>Attorney at Law</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a href="index.html#about">About</a>
+        <a href="index.html#practice">Practice</a>
+        <a href="media.html">Media</a>
+        <a href="ai-tools.html" aria-current="page">AI Tools</a>
+        <a class="btn btn-sm" href="work-with-me.html">Work With Me</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="eyebrow"><a href="ai-tools.html#for-clients">AI Tools</a> · For clients</p>
+        <h1>Client Intake Agent</h1>
+        <p class="lede">An intake interview the client runs in their own AI assistant. It narrows a request down to the exact facts an attorney needs, reads them from the client’s own documents where it can, separates those facts from the decisions only an attorney should make, and then routes the matter: to an attorney, to a standard document, or nowhere at all.</p>
+        <div class="tool-switch filters ls-jump" role="group" aria-label="Jump to">
+          <a class="chip" href="#how">How the interview works</a>
+          <a class="chip" href="#split">Facts and decisions</a>
+          <a class="chip" href="#routes">Where it goes</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="wrap">
+        <div class="ls-head">
+          <h2>How the interview works</h2>
+          <p>Founders compress. “We’re raising a bit from an angel” feels like an answer and isn’t one. The agent’s whole job is the follow-up, asked the way the attorney who will draft the matter would ask it, so that attorney never has to run the interview again.</p>
+        </div>
+        <ol class="ls-flow">
+          <li><b>1. Classify</b><span>Works out the kind of matter first, such as a formation, a financing, an equity grant or a dispute, and loads the firm’s checklist for it.</span></li>
+          <li class="ls-key"><b>2. Documents first</b><span>Asks for the charter, cap table or term sheet that already holds the answers, and copies each value exactly, with its source.</span></li>
+          <li><b>3. Narrow</b><span>Asks only what the documents left open, one plain question at a time. A range becomes a number, “soon” becomes a date.</span></li>
+          <li><b>4. Cross-check</b><span>When two sources disagree, it quotes both and asks which is current. It never picks one itself.</span></li>
+          <li class="ls-key"><b>5. Split</b><span>Sorts everything into facts, decisions for the client, decisions for an attorney, and escalations.</span></li>
+          <li><b>6. Route</b><span>Sends a complete file to an attorney, a request on a standard form, or a plain answer that no engagement is needed.</span></li>
+        </ol>
+
+        <div class="grid grid-2 ls-split">
+          <div>
+            <h3>It asks what changes the most</h3>
+            <p>The order of questions matters. The entity and its state change half the available answers, so they come before anything about documents. Whether a deadline has already passed comes before anything about strategy.</p>
+            <ul class="ls-points">
+              <li><b>The uncomfortable questions.</b> Whether anything is already signed, contested or threatened, and whether anyone else has advised. Clients volunteer these last, and they matter most.</li>
+              <li><b>Approvals hiding elsewhere.</b> Investor consent rights, loan covenants and anti-assignment clauses that a request for “just a board consent” never mentions.</li>
+              <li><b>Relentless, not a hostage-taker.</b> It pushes once, specifically, using the client’s own words. After two dodges it records an open question and moves on.</li>
+              <li><b>No legal advice.</b> It gathers and routes. It never says a document is enforceable or safe to sign, and never tells a client they are fine.</li>
+            </ul>
+          </div>
+          <figure class="ls-doc">
+            <figcaption>One turn of the interview</figcaption>
+            <p><strong>Client:</strong> We’re raising a few hundred thousand from an angel on a safe.</p>
+            <p><strong>Agent:</strong> Is that closer to two hundred or closer to five, and is it committed or still being discussed?</p>
+            <p><strong>Client:</strong> 250, committed. Same terms as our last safe.</p>
+            <p><strong>Agent:</strong> If you have it, attach the last safe and your current cap table. They answer most of what I would otherwise ask, including the cap and any other safes that will convert.</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section ls-alt" id="split">
+      <div class="wrap">
+        <div class="grid grid-2 ls-split">
+          <div>
+            <h3>Facts, separated from decisions</h3>
+            <p>A form collects answers. This agent also sorts them, so the attorney’s first read is the judgment calls, not the data entry. Nothing in the bottom three groups is ever decided by the agent: it frames the choice, records what the client prefers and why, and hands it over.</p>
+            <ul class="ls-points">
+              <li><b>Facts.</b> Values that have a source: a document and section, or “client said”.</li>
+              <li><b>Client decisions.</b> Business choices the founders or board own, such as the size of the option pool.</li>
+              <li><b>Attorney decisions.</b> Calls that need legal judgment, such as which instrument to use or whether preferred holders must consent.</li>
+              <li><b>Escalations.</b> A passed deadline, a threat of suit, money already moved, or a possible conflict, stated at the top of the file.</li>
+              <li><b>Open questions.</b> What the client could not answer, so the attorney knows exactly where to start.</li>
+            </ul>
+          </div>
+          <figure class="ls-paper">
+            <figcaption>Intake file <span>sample</span></figcaption>
+            <h4>Escalations</h4>
+            <p>None.</p>
+            <h4>Decisions for the attorney</h4>
+            <ol class="ls-rules">
+              <li><code>D-1</code> New safe on the same terms, or a side letter on the existing one? Client prefers a new safe.</li>
+              <li><code>D-2</code> Does the investor’s pro rata request need a separate letter?</li>
+            </ol>
+            <h4>Facts</h4>
+            <ol class="ls-rules">
+              <li><code>F-1</code> Acme Robotics, Inc., a Delaware corporation. <em>Certificate of Incorporation, Art. I</em></li>
+              <li><code>F-2</code> $250,000, committed. <em>Client said</em></li>
+              <li><code>F-3</code> Post-money cap of $8,000,000. <em>Prior safe, §1</em></li>
+            </ol>
+            <h4>Open questions</h4>
+            <p>Whether a second 2025 safe was ever signed.</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="routes">
+      <div class="wrap">
+        <div class="ls-head">
+          <h2>Where it goes</h2>
+          <p>Every intake ends in exactly one of three places, and the client is told which one and why.</p>
+        </div>
+        <div class="grid grid-3 ls-tools">
+          <div class="card">
+            <h3>To an attorney</h3>
+            <p class="muted">Anything with judgment in it: more than two parties with different interests, an existing agreement to amend, a dispute or a threat, a passed deadline, or anything the other side “wants us to change”. The attorney receives a file they can start drafting from.</p>
+          </div>
+          <div class="card">
+            <h3>Standard document</h3>
+            <p class="muted">A request that plainly fits one of the firm’s forms, such as an NDA, a simple safe, a routine board consent or an 83(b) election. The agent collects and checks the form’s answers, and an attorney still approves the document before anything goes out.</p>
+          </div>
+          <div class="card">
+            <h3>No engagement needed</h3>
+            <p class="muted">A general question, an administrative task, or a matter outside what the firm handles. The agent says so plainly and points to the right resource or referral, without telling the client they are fine or offering advice.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-2 ls-split" style="margin-top:56px">
+          <div>
+            <h3>What is sent, and what is not</h3>
+            <ul class="ls-points">
+              <li><b>Sent:</b> the client’s name and contact, a summary of the matter, the facts with their sources, the decisions, and the list of documents read.</li>
+              <li><b>Not sent:</b> the attachments themselves. They stay in the client’s conversation, and the attorney may ask for the originals.</li>
+              <li><b>Never sent:</b> Social Security numbers, bank details or passwords, even when a document contains them.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>No relationship until engagement</h3>
+            <p>Using the agent doesn’t create an attorney-client relationship, and nothing it says is legal advice. What a client types is not privileged until conflicts are cleared and an engagement letter is signed, and the agent says so early in the interview.</p>
+          </div>
+        </div>
+
+        <div class="cta-band" style="border-radius:14px;margin-top:24px;padding:48px 0">
+          <div class="wrap">
+            <div>
+              <h2>Have a matter now?</h2>
+              <p>The intake agent is in development. Until it launches, start an inquiry here.</p>
+            </div>
+            <a class="btn" href="work-with-me.html">Start an inquiry</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h4>Jonathan G. Savich</h4>
+          <p>Attorney licensed in Texas. Corporate and startup law, constitutional law, general practice, and legal AI.</p>
+          <p><a href="work-with-me.html">Start an inquiry →</a></p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="media.html#writing">Writing</a></li>
+            <li><a href="media.html#videos">Videos</a></li>
+            <li><a href="ai-tools.html">AI Tools</a></li>
+            <li><a href="work-with-me.html">Work With Me</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Elsewhere</h4>
+          <ul data-social></ul>
+        </div>
+      </div>
+      <div class="disclaimer">
+        <p><strong>Attorney Advertising.</strong> Jonathan G. Savich is the attorney responsible for the content of this website. Licensed to practice law in Texas only. Not certified by the Texas Board of Legal Specialization.</p>
+        <p>This website provides general information, not legal advice. Viewing this site, or contacting me through it, does not create an attorney-client relationship. Please do not send confidential information until an engagement has been confirmed in writing. Prior results do not guarantee a similar outcome. Articles, videos and tool descriptions reflect my personal views and not those of any employer or client.</p>
+        <p>© <span data-year>2026</span> Jonathan G. Savich.</p>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="assets/js/layout.js"></script>
+</body>
+</html>
