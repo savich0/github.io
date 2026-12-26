@@ -12,6 +12,8 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23a6c8f0' d='M0 0h64v64H0z'/%3E%3Cpath fill='%23c40f2b' d='M10 18h28l16 14-16 14H10z'/%3E%3C/svg%3E">
   <link rel="preload" href="assets/fonts/schola-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Page-to-page transitions: inline, because browsers check for this before the stylesheet is ready. -->
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
   <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
@@ -51,7 +53,7 @@
         </div>
         <a class="entry entry-wide" href="savi.html">
           <span class="who">A plugin for Claude</span>
-          <h3 style="view-transition-name:vt-savi"><span>Savi</span></h3>
+          <h3><span>Savi</span></h3>
           <p>Works inside your own Claude. It explains your documents in plain English, gets your matter organized, and sends me a short inquiry when you say so.</p>
         </a>
         <div data-feed="ai_tools" data-audience="client" data-optional></div>
@@ -71,7 +73,7 @@
         </dl>
         <a class="entry entry-wide" href="drafting-baseline.html">
           <span class="who">How it works</span>
-          <h3 style="view-transition-name:vt-baseline"><span>The Drafting Baseline</span></h3>
+          <h3><span>The Drafting Baseline</span></h3>
           <p>Every AI draft follows the firm’s own drafting rules, by document type and by client. An objectivity agent then reads each draft cold and flags errors of substance. Supplemental drafting and review tools are built on the same baseline.</p>
         </a>
         <div data-feed="ai_tools" data-audience="lawyer" data-optional></div>

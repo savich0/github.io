@@ -37,7 +37,8 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-padding-top: calc(var(--bar) + 24px); -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--white); color: var(--ink); font: 400 1.0625rem/1.6 var(--sans); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--blue); color: var(--ink); font: 400 1.0625rem/1.6 var(--sans); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+main { background: var(--white); }
 img { display: block; max-width: 100%; }
 a { color: inherit; text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: .2em; }
 a:hover { text-decoration-thickness: 4px; }
@@ -96,8 +97,8 @@ ul, ol { margin: 0; padding: 0; }
 .hero { position: relative; overflow: clip; background: var(--blue); min-height: calc(min(100svh, 1000px) - var(--bar)); display: flex; }
 .hero .wrap { position: relative; width: 100%; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding-block: clamp(28px, 4.5vh, 56px) clamp(32px, 5vh, 56px); }
 .hero .rosette { width: min(1060px, 118vw); right: max(-22vw, -330px); top: 50%; translate: 0 -50%; color: var(--white); }
-.hero-foot { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px 6vw; align-items: end; }
-.hero-foot .lede { margin-bottom: 24px; }
+.hero-foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px 5vw; align-items: end; }
+.hero-foot .lede { margin-bottom: 24px; max-width: 30em; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
 
 .redline { font-size: clamp(3rem, 8vw, 8.4rem); line-height: .96; letter-spacing: -.045em; max-width: 9.6em; text-wrap: wrap; }
@@ -406,8 +407,8 @@ textarea { min-height: 160px; resize: vertical; }
    Motion. Everything above reads complete without it.
    ========================================================== */
 @media (prefers-reduced-motion: no-preference) {
-  /* Going to another page lays the next sheet over this one. */
-  @view-transition { navigation: auto; }
+  /* Going to another page lays the next sheet over this one.
+     The @view-transition rule that turns this on is in each page's head. */
   ::view-transition-group(*) { animation-duration: .55s; animation-timing-function: var(--ease); }
   ::view-transition-old(root) { animation: sheet-under .55s var(--ease) both; }
   ::view-transition-new(root) { animation: sheet-over .55s var(--ease) both; }

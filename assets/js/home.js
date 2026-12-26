@@ -60,13 +60,19 @@ function reserve() {
 const survivors = () => [...heading.querySelectorAll('.k, .i')];
 
 function show(view, animate) {
+  const from = heading.dataset.view;
   const words = survivors();
   const before = words.map((w) => (w.offsetParent === null ? null : w.getBoundingClientRect()));
-  heading.classList.toggle('is-writing', animate && view === 'marked' && heading.dataset.view === 'original');
+  heading.classList.toggle('is-writing', animate && view === 'marked' && from === 'original');
   heading.dataset.view = view;
   const radio = controls.querySelector(`[value="${view}"]`);
   if (radio) radio.checked = true;
-  if (!animate) return;
+  if (!animate || view === from) return;
+  if (view !== 'clean' && from !== 'clean') {
+    // Same size of text, slightly different line breaks: a soft reflow is enough.
+    heading.lastElementChild.animate([{ opacity: 0.2 }, { opacity: 1 }], { duration: 350, easing: 'ease-out' });
+    return;
+  }
   // Each surviving word travels from its place in one view to its place in the next.
   words.forEach((w, n) => {
     const a = before[n];
