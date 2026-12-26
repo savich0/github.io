@@ -50,7 +50,7 @@ Go to `https://your-domain/admin.html`, sign in, and use the tabs:
 - **Articles**: title, journal, citation, date, abstract, topics, PDF upload and/or a publisher/SSRN link.
 - **Videos**: paste the video link and choose the platform.
 - **AI Tools**: name, who it’s for (client-facing or pro tool for lawyers), summary, status, features (one per line), demo and product links.
-- **Profile photo**: upload your headshot; it replaces the initials inside the engraved ring on the home page.
+- **Profile photo**: upload your headshot; it replaces the initials inside the ring of thirteen stars on the home page.
 - **Inquiries**: every form submission, with status (new → contacted → conflict check → engaged/declined/closed) and private notes.
 
 Nothing appears publicly until **Show on the site** is ticked.
@@ -61,11 +61,12 @@ The home page shows Recent articles and Talks & short videos only once something
 
 ## Design notes
 
-- **Colours** are the variables at the top of `assets/css/site.css`. Red marks edits and the one thing to act on, so avoid using it for decoration.
-- **Headline**: the finished sentence is in `index.html`; the legalese it is cut from is `DRAFT` in `assets/js/home.js`. Change both together.
-- **Engraved rosettes**: `assets/js/rosette.js` draws them. Add one with `<div class="rosette" data-rosette="seal"></div>`.
+- **Colours** are the variables at the top of `assets/css/site.css`: flag blue, red and white, with sky blue for quiet grounds.
+- **Headline**: the finished sentence is in `index.html`; the legalese it is cut from is `DRAFT` in `assets/js/home.js`. Change both together. On the first visit of a session the pen strokes through the legalese widen into the stripes of the flag.
+- **The flag**: a section with the class `flag` holding one `canton` (the blue block with the text). CSS draws it flat; `assets/js/flag.js` makes it move. `--rows` is the number of stripes, and `grid-template-rows` says how many the canton takes (keep that number odd, so white sits under the blue).
+- **Practice folders**: each `sheet` in `index.html` holds its own picture as inline SVG. The foot of a picture runs long on purpose, because the next folder's tab covers it.
 - **Motion** is the last block of `site.css`. All of it switches off for visitors who ask their device for reduced motion, and the pages read complete without JavaScript.
-- **Fonts** are served from `assets/fonts` (TeX Gyre Schola, GUST Font License; Archivo, SIL Open Font License), so the site loads nothing from Google.
+- **Fonts** are served from `assets/fonts` (Libre Franklin, SIL Open Font License; TeX Gyre Schola, GUST Font License), so the site loads nothing from Google.
 - The header and footer are repeated in each HTML file. Change one, change them all.
 
 ## 4. Email alert for new inquiries (installed)

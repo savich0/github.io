@@ -1,6 +1,7 @@
 // Home page: the headline is a sentence of legalese, redlined into plain
-// English. The HTML holds only the finished sentence, so it reads correctly
-// without this script.
+// English, and the pen strokes then widen into the stripes of the flag. The
+// HTML holds only the finished sentence, so it reads correctly without this.
+import { flagOf } from './flag.js';
 
 const DRAFT = [
   ['d', 'The undersigned hereby represents and warrants that it has read, and does'],
@@ -19,6 +20,8 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const heading = document.querySelector('[data-redline]');
 const controls = document.querySelector('[data-views]');
+const hero = heading?.closest('.flag');
+const flag = hero && flagOf(hero);
 let run = 0;
 
 function build() {
@@ -44,6 +47,11 @@ function build() {
   heading.classList.add('is-built');
 }
 
+function setView(view) {
+  heading.dataset.view = view;
+  hero.classList.toggle('is-paper', view !== 'clean');
+}
+
 // Hold the space of the tallest view so nothing below moves.
 function reserve() {
   const now = heading.dataset.view;
@@ -53,8 +61,26 @@ function reserve() {
     heading.dataset.view = v;
     tallest = Math.max(tallest, heading.offsetHeight);
   }
-  heading.dataset.view = now;
   heading.style.minHeight = `${tallest}px`;
+  flag.setStars(); // laid out around the finished sentence
+  heading.dataset.view = 'marked';
+  flag.strokes = strokes();
+  heading.dataset.view = now;
+}
+
+// Where each struck line sits, so the stripes can start from the same place.
+function strokes() {
+  const origin = hero.getBoundingClientRect();
+  const lines = [];
+  for (const cut of heading.querySelectorAll('.d')) {
+    const size = parseFloat(getComputedStyle(cut).fontSize) * 0.085;
+    for (const r of cut.getClientRects()) {
+      const y = r.top - origin.top + (r.height - size) * 0.56;
+      const same = lines.find((l) => Math.abs(l.y - y) < 4);
+      if (same) { same.x0 = Math.min(same.x0, r.left - origin.left); same.x1 = Math.max(same.x1, r.right - origin.left); } else lines.push({ x0: r.left - origin.left, x1: r.right - origin.left, y, size });
+    }
+  }
+  return lines.sort((a, b) => a.y - b.y);
 }
 
 const survivors = () => [...heading.querySelectorAll('.k, .i')];
@@ -64,7 +90,8 @@ function show(view, animate) {
   const words = survivors();
   const before = words.map((w) => (w.offsetParent === null ? null : w.getBoundingClientRect()));
   heading.classList.toggle('is-writing', animate && view === 'marked' && from === 'original');
-  heading.dataset.view = view;
+  setView(view);
+  flag.turn(view === 'clean' ? 1 : 0, animate);
   const radio = controls.querySelector(`[value="${view}"]`);
   if (radio) radio.checked = true;
   if (!animate || view === from) return;
@@ -97,19 +124,36 @@ async function play() {
   }
 }
 
-if (heading && controls) {
+if (heading && controls && flag) {
   build();
-  heading.dataset.view = 'clean';
+  setView('clean');
   controls.hidden = false;
   controls.addEventListener('change', (e) => { run++; show(e.target.value, !still.matches); });
   document.fonts.ready.then(() => {
     reserve();
     let width = innerWidth;
     addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; reserve(); } });
-    let seen = false;
-    try { seen = sessionStorage.getItem('redline') === '1'; sessionStorage.setItem('redline', '1'); } catch { /* storage blocked */ }
-    if (!still.matches && !seen) play();
+    // The page's head decides whether this visit gets the opening, and holds
+    // the hero blank until here so the finished flag never flashes first.
+    const opening = document.documentElement.classList.contains('opening');
+    if (opening && !still.matches) play();
+    document.documentElement.classList.remove('opening');
+    try { sessionStorage.setItem('redline', '1'); } catch { /* storage blocked */ }
   });
+}
+
+// Practice folders: give every sheet the height of the tallest, so the tabs
+// stay lined up along the top until the last one is in place.
+const binder = document.querySelector('.binder');
+if (binder) {
+  const sheets = [...binder.querySelectorAll('.sheet-body')];
+  let width = 0;
+  new ResizeObserver(() => {
+    if (binder.clientWidth === width) return;
+    width = binder.clientWidth;
+    binder.style.removeProperty('--sheet');
+    binder.style.setProperty('--sheet', `${Math.max(...sheets.map((s) => s.offsetHeight))}px`);
+  }).observe(binder);
 }
 
 // "My name is … and I need help with …" carries over to the inquiry form.

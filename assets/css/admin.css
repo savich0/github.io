@@ -6,13 +6,13 @@
 .tabs .count { background: var(--red); color: #fff; border-radius: 999px; font-size: .8rem; padding: 1px 7px; margin-left: 6px; }
 table.data { width: 100%; border-collapse: collapse; background: var(--white); border: 1px solid var(--rule); font-size: .92rem; }
 table.data th, table.data td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--rule); vertical-align: top; }
-table.data th { background: var(--blue-light); font-size: .9rem; color: var(--ink-2); }
+table.data th { background: var(--sky-light); font-size: .9rem; color: var(--ink-2); }
 table.data tr:last-child td { border-bottom: 0; }
 table.data tr.clickable { cursor: pointer; }
-table.data tr.clickable:hover td { background: var(--blue-light); }
-.pill { font-size: .85rem; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: var(--blue-light); border: 1px solid var(--rule); text-transform: capitalize; white-space: nowrap; }
+table.data tr.clickable:hover td { background: var(--sky-light); }
+.pill { font-size: .85rem; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: var(--sky-light); border: 1px solid var(--rule); text-transform: capitalize; white-space: nowrap; }
 .pill.new { background: var(--red); border-color: var(--red); color: var(--white); }
-.pill.yes { background: var(--blue); border-color: var(--blue); }
+.pill.yes { background: var(--sky); border-color: var(--sky); }
 .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
 dialog { border: 1px solid var(--rule); padding: 0; width: min(720px, 94vw); max-height: 90vh; box-shadow: 0 20px 60px rgba(0,0,0,.25); background: var(--white); color: var(--ink); }
 dialog::backdrop { background: rgba(17,24,35,.45); }
