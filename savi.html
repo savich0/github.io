@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Savi | Jonathan G. Savich</title>
-  <meta name="description" content="Savi is an agent for clients of Jonathan G. Savich. It works inside your own Claude, collects the context of your legal matter, and hands over a brief when you say yes.">
+  <meta name="description" content="Savi is an agent for clients of Jonathan G. Savich. It works inside your own Claude, collects the context of your legal matter, rates your document, and hands over a brief when you say yes.">
   <meta property="og:title" content="Savi | Jonathan G. Savich">
   <meta property="og:description" content="Savi is an agent for clients of Jonathan G. Savich. It works inside your own Claude, collects the context of your legal matter, and hands over a brief when you say yes.">
   <meta property="og:type" content="website">
@@ -39,6 +39,7 @@
         <p class="lede">Savi is an agent that collects the context of your legal matter and hands it to me. You explain it once, inside your own Claude, and I start with the facts.</p>
         <nav class="filters" aria-label="On this page">
           <a class="chip" href="#how">How it works</a>
+          <a class="chip" href="#rating">Rate a document</a>
           <a class="chip" href="#ask">What to ask for</a>
           <a class="chip" href="#install">Install</a>
           <a class="chip" href="#sent">What is sent</a>
@@ -53,28 +54,72 @@
         </div>
         <ol class="steps-run three">
           <li><b>Savi collects the context.</b><span>One short question at a time: who is involved, what you want, what is on paper, and what is still open.</span></li>
-          <li><b>Savi decides what happens next.</b><span>If you only need to understand a document or get organized, it helps you do that. If you need a lawyer, it goes to me.</span></li>
+          <li><b>Savi rates your document and decides what happens next.</b><span>From three bars, use it on your own, to one bar, hand it to me. If you only need to understand a document or get organized, it helps you do that. If you need a lawyer, it goes to me.</span></li>
           <li><b>I get the brief.</b><span>You read it word for word first, and nothing is sent until you say yes.</span></li>
         </ol>
         <p class="note"><strong>Planned, not available yet:</strong> for simple matters, a first draft from my own baseline.</p>
       </div>
     </section>
 
-    <section class="section on-tint" id="ask">
+    <section class="section on-tint" id="rating">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Do you need a lawyer for this document?</h2>
+          <p>Savi rates every document the same way, on fixed rules: what kind of document it is, and a few yes-or-no questions. Try it here. Your answers stay in your browser.</p>
+        </div>
+        <div class="legend">
+          <div>
+            <div class="meter" data-level="3"><i></i><i></i><i></i><span>3 of 3: Use it on your own</span></div>
+            <h3>The form is the answer</h3>
+            <p>An NDA between two parties, a routine board consent, an IP assignment to your company. Names, dates and amounts change. Check them, and you can use it.</p>
+          </div>
+          <div>
+            <div class="meter" data-level="2"><i></i><i></i><i></i><span>2 of 3: Have Jonathan review it first</span></div>
+            <h3>Choices that carry weight</h3>
+            <p>Offer letters, contractor agreements, stock grants, convertible notes. Fill it in or gather it, then I review it before you sign or send.</p>
+          </div>
+          <div>
+            <div class="meter" data-level="1"><i></i><i></i><i></i><span>1 of 3: Hand it to Jonathan</span></div>
+            <h3>The document is the judgment</h3>
+            <p>Leases, priced rounds, buying a business, settlements, court papers. Savi collects the facts so our first call starts further along.</p>
+          </div>
+        </div>
+        <div class="rate">
+          <form id="rate-form" novalidate>
+            <div class="field">
+              <label for="kind">What kind of document is it?</label>
+              <select id="kind" name="kind" required><option value="">Choose one…</option></select>
+              <span class="hint" data-kind-hint aria-live="polite"></span>
+            </div>
+            <div data-questions></div>
+            <p class="note">Each yes, or “not sure”, can only lower the rating. If your document fits none of the kinds, choose “Something else”.</p>
+            <div class="rate-actions">
+              <button type="submit" class="btn">Rate it</button>
+              <button type="reset" class="btn btn-ghost">Start over</button>
+            </div>
+          </form>
+          <div id="rate-result" class="rate-result" tabindex="-1" aria-live="polite" hidden></div>
+        </div>
+        <noscript><p class="note">The rating needs JavaScript in this page. Savi gives the same rating inside Claude.</p></noscript>
+      </div>
+    </section>
+
+    <section class="section" id="ask">
       <div class="wrap">
         <div class="head">
           <h2>What you can ask for</h2>
         </div>
         <dl class="asks">
           <div><dt>“I need Jonathan’s help with a supply agreement.”</dt><dd>A few questions, then a brief, shown to you word for word and sent only after you say yes.</dd></div>
-          <div><dt>“Explain this lease to me.”</dt><dd>What it says in plain English, section by section, with questions to ask a lawyer.</dd></div>
+          <div><dt>“Do I need a lawyer for this NDA?”</dt><dd>Savi’s rating, from three bars to one, with the reasons behind it.</dd></div>
+          <div><dt>“Explain this lease to me.”</dt><dd>What it says in plain English, section by section, with questions to ask a lawyer, and the rating.</dd></div>
           <div><dt>“Help me get my papers in order.”</dt><dd>A matter file with the people, documents, dates and open questions. You keep it.</dd></div>
           <div><dt>“I have a call with Jonathan on Thursday.”</dt><dd>A one-page brief with your key facts, dates and questions.</dd></div>
         </dl>
       </div>
     </section>
 
-    <section class="section" id="install">
+    <section class="section on-tint" id="install">
       <div class="wrap">
         <div class="section-head">
           <h2>Install Savi</h2>
@@ -107,12 +152,12 @@
       </div>
     </section>
 
-    <section class="section on-tint" id="sent">
+    <section class="section" id="sent">
       <div class="wrap split">
         <div>
           <h3>What is sent, and what is not</h3>
           <ul class="points">
-            <li><b>Sent, only when you approve it.</b> Your name, email and phone, whether you are writing for a business and its name, the state, the kind of matter, the timing, the other people involved, how you heard about me, a short summary, and the context you approved: what you want, key facts, the names of documents, dates and open questions.</li>
+            <li><b>Sent, only when you approve it.</b> Your name, email and phone, whether you are writing for a business and its name, the state, the kind of matter, the timing, the other people involved, how you heard about me, a short summary, and the context you approved: what you want, key facts, the names of documents, dates and open questions, and Savi’s rating if you rated a document.</li>
             <li><b>Not sent to me.</b> Your documents, your matter file, your call brief, and the rest of your conversation.</li>
             <li><b>In a dispute.</b> Savi sends only names, documents and dates. Save the story for our call.</li>
             <li><b>Leave out.</b> Social Security, bank or card numbers, passwords and medical details.</li>
@@ -135,6 +180,8 @@
           <ul><li>April 15: first delivery</li></ul>
           <h4>Still open</h4>
           <ul><li>Who pays if a delivery is late?</li></ul>
+          <h4>Savi’s rating</h4>
+          <ul><li>2 of 3, Have Jonathan review it first <span>Service or supply agreement: documents of this kind start at 2 of 3.</span></li></ul>
         </figure>
       </div>
     </section>
@@ -181,5 +228,6 @@
   </footer>
   <script type="module" src="assets/js/layout.js"></script>
   <script type="module" src="assets/js/flag.js"></script>
+  <script type="module" src="assets/js/savi-rating.js"></script>
 </body>
 </html>

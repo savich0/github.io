@@ -18,6 +18,10 @@ if (area && [...form.elements.practice_area.options].some((o) => o.value === are
 try {
   const name = sessionStorage.getItem('inquiry-name');
   if (name) form.elements.full_name.value = name;
+  // Savi's rating, from the Savi page, so it arrives with the inquiry.
+  const rated = sessionStorage.getItem('inquiry-summary');
+  if (rated && !form.elements.summary.value) form.elements.summary.value = rated;
+  sessionStorage.removeItem('inquiry-summary');
 } catch { /* storage blocked */ }
 
 // Show/hide the organization field depending on client type

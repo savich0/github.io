@@ -441,6 +441,32 @@ textarea { min-height: 160px; resize: vertical; }
 .disclaimer p { margin: 0 0 10px; }
 @media (max-width: 760px) { .footer-grid { grid-template-columns: minmax(0, 1fr); } }
 
+/* Savi's document rating: a meter of three bars, like a signal. Three red bars
+   is the highest rating (use it on your own); one is hand it to a lawyer. */
+.legend { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 4vw; margin-bottom: clamp(48px, 6vw, 88px); }
+.legend h3 { font-size: 1.35rem; letter-spacing: -.03em; margin: 16px 0 8px; }
+.legend p { margin: 0; }
+@media (max-width: 900px) { .legend { grid-template-columns: minmax(0, 1fr); } }
+.meter { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
+.meter i { width: 26px; height: 8px; background: var(--rule); }
+.meter[data-level="3"] i { background: var(--blue); }
+.meter[data-level="2"] i:nth-child(-n + 2) { background: var(--blue); }
+.meter[data-level="1"] i:first-child { background: var(--red); }
+.meter span { margin-left: 8px; font: 700 .95rem/1.3 var(--sans); }
+.meter[data-level="1"] span { color: var(--red); }
+.rate { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 40px 6vw; align-items: start; }
+@media (max-width: 960px) { .rate { grid-template-columns: minmax(0, 1fr); } }
+.rate-q { border: 0; border-top: 1px solid var(--rule); margin: 0; padding: 14px 0 6px; }
+.rate-q legend { float: left; width: 100%; padding: 0; font-weight: 600; margin-bottom: 4px; }
+.rate-actions { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin-top: 20px; }
+.rate-result { background: var(--white); padding: clamp(24px, 3vw, 40px); position: sticky; top: 24px; }
+.rate-result:focus { outline: 2px solid var(--blue); outline-offset: 2px; }
+.rate-result .meter i { width: 40px; height: 12px; }
+.rate-result .meter span { font-size: 1.25rem; letter-spacing: -.02em; }
+.rate-meaning { font-weight: 600; margin: 18px 0 10px; }
+.rate-why { margin: 0 0 18px; padding-left: 1.1em; }
+.rate-result .fine { font-size: .875rem; color: var(--ink-2); margin: 18px 0 0; }
+
 /* ==========================================================
    Motion. Everything above reads complete without it.
    ========================================================== */
