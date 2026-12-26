@@ -165,15 +165,15 @@ ul, ol { margin: 0; padding: 0; }
 @media (max-width: 860px) { .section-head { grid-template-columns: minmax(0, 1fr); } .section-head > a { justify-self: start; } }
 .on-blue { background: var(--blue); color: var(--white); --pen: var(--white); }
 .on-red { background: var(--red); color: var(--white); --pen: var(--white); }
-.on-blue :focus-visible, .on-red :focus-visible, .sheet-2 :focus-visible, .sheet-4 :focus-visible { outline-color: var(--white); }
+.on-blue :focus-visible, .on-red :focus-visible, .sheet-2 :focus-visible, .sheet-3 :focus-visible { outline-color: var(--white); }
 
 /* ---------- Practice: a binder whose sheets stack as you scroll ---------- */
 .practice { background: var(--blue); color: var(--white); padding-top: clamp(72px, 9vw, 140px); }
 .binder { position: relative; }
 .sheet-mark { display: block; height: 0; scroll-margin-top: -16px; }
 .sheet-mark:not(:first-child) { scroll-margin-top: 36px; }
-.sheet { position: relative; --tab: 52px; --w: 23%; padding-top: var(--tab); }
-.sheet-tab { position: absolute; top: 0; left: calc(var(--gutter) + var(--i) * (100% - 2 * var(--gutter)) * .25); width: calc((100% - 2 * var(--gutter)) * .235); height: calc(var(--tab) + 1px); display: flex; align-items: center; padding: 0 22px; background: var(--stock); color: var(--on); text-decoration: none; font-weight: 700; font-size: 1.02rem; line-height: 1.15; letter-spacing: -.01em; clip-path: polygon(0 100%, 12px 0, calc(100% - 12px) 0, 100% 100%); }
+.sheet { position: relative; --tab: 52px; padding-top: var(--tab); }
+.sheet-tab { position: absolute; top: 0; left: calc(var(--gutter) + var(--i) * (100% - 2 * var(--gutter)) / 3); width: calc((100% - 2 * var(--gutter)) * .315); height: calc(var(--tab) + 1px); display: flex; align-items: center; padding: 0 22px; background: var(--stock); color: var(--on); text-decoration: none; font-weight: 700; font-size: 1.02rem; line-height: 1.15; letter-spacing: -.01em; clip-path: polygon(0 100%, 12px 0, calc(100% - 12px) 0, 100% 100%); }
 .sheet-tab:hover { text-decoration: underline; text-decoration-color: currentColor; text-decoration-thickness: 2px; }
 .sheet-body { background: var(--stock); color: var(--on); }
 .sheet-body .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 32px 6vw; padding-block: clamp(36px, 4.4vw, 68px) 0; min-height: min(100svh - var(--bar) - 60px, 700px); grid-template-rows: auto 1fr; }
@@ -188,8 +188,7 @@ ul, ol { margin: 0; padding: 0; }
 .sheet-1 { --i: 0; --stock: var(--white); --on: var(--ink); }
 .sheet:not(.sheet-1) { margin-top: calc(-1 * var(--tab)); }
 .sheet-2 { --i: 1; --stock: var(--red); --on: var(--white); }
-.sheet-3 { --i: 2; --stock: var(--sky); --on: var(--ink); }
-.sheet-4 { --i: 3; --stock: var(--night); --on: var(--white); }
+.sheet-3 { --i: 2; --stock: var(--night); --on: var(--white); }
 @media (min-width: 861px) and (min-height: 640px) {
   .sheet { position: sticky; top: calc(var(--bar) + 8px); }
   .sheet-body { display: grid; min-height: var(--sheet, 0); }
@@ -197,7 +196,7 @@ ul, ol { margin: 0; padding: 0; }
 }
 @media (max-width: 860px) {
   .sheet { --tab: 48px; }
-  .sheet-tab { width: 142px; left: calc(var(--gutter) + var(--i) * (100% - 2 * var(--gutter) - 142px) / 3); }
+  .sheet-tab { width: 142px; left: calc(var(--gutter) + var(--i) * (100% - 2 * var(--gutter) - 142px) / 2); }
   .sheet-body .wrap { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; min-height: 0; }
   .sheet .wrap > ul, .sheet-list { grid-row: auto; padding-bottom: 0; }
   .sheet .emblem { order: 3; justify-self: center; margin-top: 8px; }
