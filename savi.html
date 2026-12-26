@@ -101,6 +101,30 @@
           <div id="rate-result" class="rate-result" tabindex="-1" aria-live="polite" hidden></div>
         </div>
         <noscript><p class="note">The rating needs JavaScript in this page. Savi gives the same rating inside Claude.</p></noscript>
+        <div class="split rate-sample">
+          <div>
+            <h3>Inside Claude, Savi reads the document itself</h3>
+            <p>Share the document and ask “Do I need a lawyer for this?” Savi reads every section, answers what the text settles, and asks you only the rest. Then it shows the section behind each answer, what pulled the rating down, what would raise it, and what to check before you use it.</p>
+            <p>Share a folder and it rates each document, then tells you which one decides what happens next. It never fills in or rewrites anything, and it sends nothing to me unless you approve a brief.</p>
+          </div>
+          <figure class="doc">
+            <figcaption>Savi’s rating of a shared NDA <span>sample</span></figcaption>
+            <div class="meter" data-level="2"><i></i><i></i><i></i><span>2 of 3: Have Jonathan review it first</span></div>
+            <h4>What pulled it down</h4>
+            <ul>
+              <li>Blanks or missing attachments <span>§9 leaves the notice address blank. §2 refers to Exhibit A, which is not attached.</span></li>
+            </ul>
+            <h4>What would raise it to 3 of 3, Use it on your own</h4>
+            <ul>
+              <li>Fill every blank, attach every exhibit and schedule it mentions, and make each name and number match its source. <span>Then ask Savi to rate it again.</span></li>
+            </ul>
+            <h4>Already checked</h4>
+            <ul>
+              <li>Two parties, Example Coffee LLC and Acme Roasters, Inc. <span>Opening paragraph and signature blocks</span></li>
+              <li>No amendment to an earlier agreement <span>Read in full</span></li>
+            </ul>
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -111,7 +135,8 @@
         </div>
         <dl class="asks">
           <div><dt>“I need Jonathan’s help with a supply agreement.”</dt><dd>A few questions, then a brief, shown to you word for word and sent only after you say yes.</dd></div>
-          <div><dt>“Do I need a lawyer for this NDA?”</dt><dd>Savi’s rating, from three bars to one, with the reasons behind it.</dd></div>
+          <div><dt>“Do I need a lawyer for this NDA?”</dt><dd>Savi reads it and rates it from three bars to one, with the section behind each answer and what would raise the rating.</dd></div>
+          <div><dt>“Rate the documents in this folder.”</dt><dd>A rating for each, and which one decides what happens next.</dd></div>
           <div><dt>“Explain this lease to me.”</dt><dd>What it says in plain English, section by section, with questions to ask a lawyer, and the rating.</dd></div>
           <div><dt>“Help me get my papers in order.”</dt><dd>A matter file with the people, documents, dates and open questions. You keep it.</dd></div>
           <div><dt>“I have a call with Jonathan on Thursday.”</dt><dd>A one-page brief with your key facts, dates and questions.</dd></div>

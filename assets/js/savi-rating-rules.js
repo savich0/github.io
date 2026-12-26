@@ -11,7 +11,7 @@ export const RULES = {
     "2": {
       "meter": "■■□",
       "label": "Have Jonathan review it first",
-      "meaning": "The document makes choices with legal consequences. Fill it in or gather it, then have a lawyer review it before you sign it or send it.",
+      "meaning": "Have a lawyer review it before you sign it or send it. Documents like this make choices with legal consequences, or something in this one needs a second look.",
       "next": "Savi can collect the context and send Jonathan a brief asking for a review."
     },
     "3": {
@@ -50,22 +50,51 @@ export const RULES = {
     "nda": {
       "label": "Confidentiality agreement (NDA)",
       "examples": "A mutual or one-way NDA between two parties",
-      "level": 3
+      "level": 3,
+      "check": [
+        "Each party’s exact legal name, as on its formation documents, and the same everywhere it appears",
+        "Whether it is mutual or one-way, and that this matches who is sharing",
+        "The purpose of sharing, in words that fit what you are actually discussing",
+        "How long confidentiality lasts, and the date it starts",
+        "Which state’s law it names, and the address for notices",
+        "Who signs for each side, with their title"
+      ]
     },
     "routine_consent": {
       "label": "Routine board or owner consent",
       "examples": "An annual consent, electing an officer or director, consenting to notices by email",
-      "level": 3
+      "level": 3,
+      "check": [
+        "The company’s exact legal name and state, as on its certificate of formation",
+        "Every director or owner who must sign, by name, matching the company’s records",
+        "The names, titles and dates in each resolution",
+        "Whether the bylaws or operating agreement require anything more, such as notice or a meeting",
+        "Where the signed copy will be kept with the company’s records"
+      ]
     },
     "ip_assignment": {
       "label": "Invention or IP assignment to the company",
       "examples": "A founder or employee assigning what they built to the company",
-      "level": 3
+      "level": 3,
+      "check": [
+        "The person’s and the company’s exact legal names",
+        "That the description or list of what is assigned covers everything they built for the company",
+        "Any earlier inventions the person keeps, listed by name",
+        "Whether the person worked somewhere else while building it",
+        "Who signs for the company, with their title"
+      ]
     },
     "standard_safe": {
       "label": "SAFE on the published standard form",
       "examples": "A post-money SAFE with only the cap, discount or MFN filled in, and no side letter",
-      "level": 3
+      "level": 3,
+      "check": [
+        "That the text matches the published form word for word, apart from the blanks",
+        "The company’s and the investor’s exact legal names, and the state of incorporation",
+        "The purchase amount, valuation cap and discount, written the same way everywhere",
+        "That the board has approved the SAFE, and the cap table is updated",
+        "Who signs for the company, with their title"
+      ]
     },
     "offer_letter": {
       "label": "Offer letter or employment agreement",
@@ -207,12 +236,14 @@ export const RULES = {
     "gaps_or_mismatches": {
       "question": "Does it have blanks, missing attachments, or names and numbers that do not match?",
       "cap": 2,
-      "why": "It has blanks, missing attachments, or names and numbers that do not match."
+      "why": "It has blanks, missing attachments, or names and numbers that do not match.",
+      "fix": "Fill every blank, attach every exhibit and schedule it mentions, and make each name and number match its source."
     },
     "signer_unclear": {
       "question": "Is it unclear who can sign it, or who the parties are?",
       "cap": 2,
-      "why": "It is not clear who can sign it or who the parties are."
+      "why": "It is not clear who can sign it or who the parties are.",
+      "fix": "Confirm each party’s exact legal name from its formation documents, and who has authority to sign for it."
     }
   },
   "NOT_ADVICE": "This rating comes from fixed rules about the kind of document and the answers above. It is not legal advice, and it does not say whether the terms are fair, usual or safe to sign."

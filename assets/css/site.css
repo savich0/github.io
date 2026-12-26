@@ -465,6 +465,9 @@ textarea { min-height: 160px; resize: vertical; }
 .rate-result .meter span { font-size: 1.25rem; letter-spacing: -.02em; }
 .rate-meaning { font-weight: 600; margin: 18px 0 10px; }
 .rate-why { margin: 0 0 18px; padding-left: 1.1em; }
+.rate-result h4 { font: 700 1rem/1.3 var(--sans); margin: 16px 0 6px; }
+.rate-sample { margin-top: clamp(56px, 7vw, 104px); }
+.rate-sample .doc .meter { margin-bottom: 6px; }
 .rate-result .fine { font-size: .875rem; color: var(--ink-2); margin: 18px 0 0; }
 
 /* ==========================================================

@@ -17,21 +17,38 @@ const AREA = {
   court_or_government_paper: 'other', other: 'other',
 };
 
-/** The same rule as rating.ts: start at the kind's level; yes or unsure can only lower it. */
+/** The same rules as rating.ts: start at the kind's level; yes or unsure can only lower it. */
+function levelOf(kind, answers, skip = () => false) {
+  let level = KINDS[kind].level;
+  for (const id of CONCERN_IDS) {
+    if (skip(id) || (answers[id] ?? 'unsure') === 'no') continue;
+    if (CONCERNS[id].cap < level) level = CONCERNS[id].cap;
+  }
+  return level;
+}
+
 export function rate(kind, answers) {
   const k = KINDS[kind];
-  let level = k.level;
+  const level = levelOf(kind, answers);
   const why = [kind === 'other'
     ? 'Savi could not place it among the kinds it knows, so a lawyer should look.'
     : `${k.label}: documents of this kind start at ${k.level} of 3.`];
+  const pulled = [];
+  const fixes = [];
   for (const id of CONCERN_IDS) {
     const answer = answers[id] ?? 'unsure';
     if (answer === 'no') continue;
     const c = CONCERNS[id];
-    if (c.cap < level) level = c.cap;
     why.push(answer === 'unsure' ? `Not known yet, so treated as yes: ${c.question}` : c.why);
+    if (c.cap < k.level) pulled.push(answer === 'unsure' ? `Not known yet: ${c.question}` : c.why);
+    if (c.fix) fixes.push(c.fix);
   }
-  return { level, why, ...LEVELS[level], kind: k.label };
+  const fixed = levelOf(kind, answers, (id) => Boolean(CONCERNS[id].fix));
+  return {
+    level, why, pulled, ...LEVELS[level], kind: k.label,
+    ifFixed: fixed > level ? { level: fixed, label: LEVELS[fixed].label, doThis: fixes } : null,
+    check: level === 3 ? k.check ?? null : null,
+  };
 }
 
 const form = document.getElementById('rate-form');
@@ -65,11 +82,14 @@ if (form && out) {
          el('div', { class: 'rate-actions' },
            el('a', { class: 'btn btn-sm', href: `work-with-me.html?area=${AREA[kind.value]}`, 'data-carry': '' }, 'Start an inquiry'),
            el('a', { class: 'btn btn-sm btn-ghost', href: '#install' }, 'Install Savi'))];
+    const part = (title, items) => items?.length ? [el('h4', {}, title), el('ul', { class: 'rate-why' }, ...items.map((w) => el('li', {}, w)))] : [];
     out.replaceChildren(
       el('div', { class: 'meter', 'data-level': String(r.level) }, el('i'), el('i'), el('i'),
         el('span', {}, `${r.level} of 3: ${r.label}`)),
       el('p', { class: 'rate-meaning' }, r.meaning),
-      el('ul', { class: 'rate-why' }, ...r.why.map((w) => el('li', {}, w))),
+      ...part(r.pulled.length ? 'What pulled it down' : 'Why', r.pulled.length ? r.pulled : r.why.slice(0, 1)),
+      ...(r.ifFixed ? part(`What would raise it to ${r.ifFixed.level} of 3, ${r.ifFixed.label}`, r.ifFixed.doThis) : []),
+      ...part('Before you use it, check', r.check),
       ...actions,
       el('p', { class: 'fine' }, NOT_ADVICE),
     );
