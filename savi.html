@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Savi | Jonathan G. Savich</title>
-  <meta name="description" content="Savi is a Claude plugin for clients of Jonathan G. Savich. It explains legal documents in plain English, organizes your matter, and sends a short inquiry when you approve it.">
+  <meta name="description" content="Savi is an agent for clients of Jonathan G. Savich. It works inside your own Claude, collects the context of your legal matter, and hands over a brief when you say yes.">
   <meta property="og:title" content="Savi | Jonathan G. Savich">
-  <meta property="og:description" content="Savi is a Claude plugin for clients of Jonathan G. Savich. It explains legal documents in plain English, organizes your matter, and sends a short inquiry when you approve it.">
+  <meta property="og:description" content="Savi is an agent for clients of Jonathan G. Savich. It works inside your own Claude, collects the context of your legal matter, and hands over a brief when you say yes.">
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%230a2a5c' d='M0 0h64v64H0z'/%3E%3Cpath fill='%23fff' d='M32.0%208.5L37.8%2026.5L56.7%2026.5L41.4%2037.6L47.3%2055.5L32.0%2044.4L16.7%2055.5L22.6%2037.6L7.3%2026.5L26.2%2026.5z'/%3E%3C/svg%3E">
@@ -36,8 +36,9 @@
       <div class="canton">
         <p class="crumb"><a href="ai-tools.html#for-clients">AI Tools</a>, for clients</p>
         <h1>Savi</h1>
-        <p class="lede">Savi works inside your own Claude. It explains your documents in plain English, gets your matter organized, and sends me a short inquiry when you say so.</p>
+        <p class="lede">Savi is an agent that collects the context of your legal matter and hands it to me. You explain it once, inside your own Claude, and I start with the facts.</p>
         <nav class="filters" aria-label="On this page">
+          <a class="chip" href="#how">How it works</a>
           <a class="chip" href="#ask">What to ask for</a>
           <a class="chip" href="#install">Install</a>
           <a class="chip" href="#sent">What is sent</a>
@@ -45,21 +46,35 @@
       </div>
     </section>
 
-    <section class="section" id="ask">
+    <section class="section" id="how">
+      <div class="wrap">
+        <div class="head">
+          <h2>How it works</h2>
+        </div>
+        <ol class="steps-run three">
+          <li><b>Savi collects the context.</b><span>One short question at a time: who is involved, what you want, what is on paper, and what is still open.</span></li>
+          <li><b>Savi decides what happens next.</b><span>If you only need to understand a document or get organized, it helps you do that. If you need a lawyer, it goes to me.</span></li>
+          <li><b>I get the brief.</b><span>You read it word for word first, and nothing is sent until you say yes.</span></li>
+        </ol>
+        <p class="note"><strong>Planned, not available yet:</strong> for simple matters, a first draft from my own baseline.</p>
+      </div>
+    </section>
+
+    <section class="section on-tint" id="ask">
       <div class="wrap">
         <div class="head">
           <h2>What you can ask for</h2>
         </div>
         <dl class="asks">
+          <div><dt>“I need Jonathan’s help with a supply agreement.”</dt><dd>A few questions, then a brief, shown to you word for word and sent only after you say yes.</dd></div>
           <div><dt>“Explain this lease to me.”</dt><dd>What it says in plain English, section by section, with questions to ask a lawyer.</dd></div>
           <div><dt>“Help me get my papers in order.”</dt><dd>A matter file with the people, documents, dates and open questions. You keep it.</dd></div>
           <div><dt>“I have a call with Jonathan on Thursday.”</dt><dd>A one-page brief with your key facts, dates and questions.</dd></div>
-          <div><dt>“Help me contact Jonathan about a contract problem.”</dt><dd>A short inquiry, shown to you word for word and sent only after you say yes.</dd></div>
         </dl>
       </div>
     </section>
 
-    <section class="section on-tint" id="install">
+    <section class="section" id="install">
       <div class="wrap">
         <div class="section-head">
           <h2>Install Savi</h2>
@@ -72,7 +87,7 @@
               <li><strong>Open Customize, then Plugins</strong><span>On the web or in the desktop app.</span></li>
               <li><strong>Select Add, then Add marketplace</strong><span>Enter this address:</span><span class="copy"><code>savich0/savi-plugin</code></span></li>
               <li><strong>Select Savi and add it</strong><span>It appears in the list once the marketplace is added.</span></li>
-              <li><strong>Open Savi’s Connectors tab and add the connector</strong><span>This is what lets Savi send your inquiry. Everything else works without it.</span></li>
+              <li><strong>Open Savi’s Connectors tab and add the connector</strong><span>This is what lets Savi send your brief. Everything else works without it.</span></li>
             </ol>
           </div>
           <div>
@@ -81,38 +96,45 @@
             <p class="copy"><code>/plugin marketplace add savich0/savi-plugin</code></p>
             <p class="copy"><code>/plugin install savi@savi-client</code></p>
             <h3>Connector only</h3>
-            <p>If you can’t add plugins, open Customize, then Connectors, select Add custom connector and enter this address. It needs no sign-in. You can send an inquiry, without the document and matter tools.</p>
+            <p>If you can’t add plugins, open Customize, then Connectors, select Add custom connector and enter this address. It needs no sign-in. Savi can collect your context and send a brief, without the document and matter tools.</p>
             <p class="copy"><code>https://mucifouwtigejpgrtxdr.supabase.co/functions/v1/savi</code></p>
           </div>
         </div>
         <div class="notice before">
-          <p><strong>Before you use it.</strong> Savi is not a lawyer and does not give legal advice. It can make mistakes, so check anything important against the document itself. Using Savi or sending an inquiry does not create an attorney-client relationship.</p>
+          <p><strong>Before you use it.</strong> Savi is not a lawyer and does not give legal advice. It can make mistakes, so check anything important against the document itself. Using Savi or sending a brief does not create an attorney-client relationship.</p>
           <p>What you type to an AI assistant may not be protected by attorney-client privilege. Keep confidential details for your conversation with me. If you have a court date or a response deadline close by, do not wait for a reply. Contact a lawyer directly.</p>
         </div>
       </div>
     </section>
 
-    <section class="section" id="sent">
+    <section class="section on-tint" id="sent">
       <div class="wrap split">
         <div>
           <h3>What is sent, and what is not</h3>
           <ul class="points">
-            <li><b>Sent, only when you approve it.</b> Your name, email and phone, whether you are writing for a business and its name, the state, the kind of matter, the timing, the other people involved, how you heard about me, and a short summary.</li>
+            <li><b>Sent, only when you approve it.</b> Your name, email and phone, whether you are writing for a business and its name, the state, the kind of matter, the timing, the other people involved, how you heard about me, a short summary, and the context you approved: what you want, key facts, the names of documents, dates and open questions.</li>
             <li><b>Not sent to me.</b> Your documents, your matter file, your call brief, and the rest of your conversation.</li>
+            <li><b>In a dispute.</b> Savi sends only names, documents and dates. Save the story for our call.</li>
             <li><b>Leave out.</b> Social Security, bank or card numbers, passwords and medical details.</li>
           </ul>
           <p>Anthropic handles your conversation under the terms of your own Claude account. Read the <a href="https://github.com/savich0/savi-plugin/blob/main/PRIVACY.md" target="_blank" rel="noopener">privacy notice</a>.</p>
         </div>
-        <figure class="doc tint">
-          <figcaption>An inquiry, before it is sent <span>sample</span></figcaption>
-          <dl>
-            <dt>From</dt><dd>Dana Example, for a business</dd>
-            <dt>State</dt><dd>Texas</dd>
-            <dt>Kind of matter</dt><dd>Contracts</dd>
-            <dt>Timing</dt><dd>Within a few weeks</dd>
-            <dt>Others involved</dt><dd>Acme Robotics, Inc.</dd>
-            <dt>Summary</dt><dd>I have been asked to sign a supply agreement and would like it reviewed before I do.</dd>
-          </dl>
+        <figure class="doc brief">
+          <figcaption>A brief, before it is sent <span>sample</span></figcaption>
+          <p>Dana Example’s company, Example Coffee LLC, wants a supply agreement with Acme Roasters, Inc. The two have agreed on price and volume by email. Nothing is signed.</p>
+          <h4>What they want</h4>
+          <p>A written agreement that both sides can sign.</p>
+          <h4>Facts</h4>
+          <ul>
+            <li>Acme supplies 400 pounds a month. <span>Source: email of March 3</span></li>
+            <li>Dana can sign for the company. <span>Source: client said</span></li>
+          </ul>
+          <h4>Documents</h4>
+          <ul><li>Email thread with Acme</li><li>Acme’s price list</li></ul>
+          <h4>Dates</h4>
+          <ul><li>April 15: first delivery</li></ul>
+          <h4>Still open</h4>
+          <ul><li>Who pays if a delivery is late?</li></ul>
         </figure>
       </div>
     </section>

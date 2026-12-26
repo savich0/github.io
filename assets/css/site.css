@@ -212,6 +212,9 @@ ul, ol { margin: 0; padding: 0; }
 .doc figcaption span { font-weight: 400; color: var(--ink-2); }
 .doc h4 { font: 700 1.05rem/1.4 var(--serif); letter-spacing: 0; margin: 24px 0 8px; }
 .doc p { margin: 0 0 1em; }
+.doc ul { list-style: none; }
+.doc li span { display: block; font: 400 .95rem/1.5 var(--sans); color: var(--ink-2); }
+.brief ul { display: grid; gap: 6px; }
 .doc ol { list-style: none; display: grid; gap: 10px; }
 .doc ol li { display: grid; grid-template-columns: 2.6em minmax(0, 1fr); }
 .doc ol code { font: 600 .92rem/1.75 var(--sans); color: var(--blue); }
@@ -263,11 +266,11 @@ a.entry:hover h3 span, .entry:has(a:hover) h3 span { background-size: 100% 3px; 
 .install h3 { margin-bottom: 20px; }
 .install p + h3 { margin-top: 44px; }
 @media (max-width: 860px) { .install { grid-template-columns: minmax(0, 1fr); } }
-.copy { display: flex; align-items: stretch; margin: 10px 0 0; background: var(--white); }
+.copy { display: flex; align-items: stretch; margin: 10px 0 0; background: var(--sky-light); }
 .copy code { flex: 1; min-width: 0; padding: 14px 16px; font: 400 .98rem/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; overflow-wrap: anywhere; }
 .copy button { flex: none; min-width: 84px; font: 600 1rem var(--sans); color: var(--ink); background: var(--sky); border: 0; cursor: pointer; }
 .copy button:hover { background: var(--ink); color: var(--white); }
-.notice.before { background: var(--white); margin-top: clamp(40px, 5vw, 72px); max-width: 60em; }
+.notice.before { margin-top: clamp(40px, 5vw, 72px); max-width: 60em; }
 .notice.before p:last-child { margin: 0; }
 
 /* Definitions, set the way a contract sets them */
@@ -378,8 +381,11 @@ a.entry:hover h3 span, .entry:has(a:hover) h3 span { background-size: 100% 3px; 
 .steps-run li { padding-top: 22px; }
 .steps-run b { display: block; font: 800 1.35rem/1.12 var(--sans); letter-spacing: -.03em; margin-bottom: 10px; }
 .steps-run span { font-size: 1rem; line-height: 1.5; }
+.steps-run.three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 5vw; margin-bottom: 44px; }
+.steps-run.three b { font-size: clamp(1.5rem, 2.3vw, 2.1rem); line-height: 1.06; letter-spacing: -.035em; }
+.steps-run.three span { font-size: 1.0625rem; }
 @media (max-width: 1100px) {
-  .steps-run { grid-template-columns: minmax(0, 1fr); padding-left: 28px; gap: 26px; }
+  .steps-run, .steps-run.three { grid-template-columns: minmax(0, 1fr); padding-left: 28px; gap: 26px; }
   .steps-run::before, .steps-run::after { right: auto; bottom: 0; width: 3px; height: auto; }
   .steps-run li { padding: 0; }
 }
