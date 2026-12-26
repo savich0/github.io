@@ -3,25 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Jonathan G. Savich | Attorney: Corporate & Startup Law, Legal AI</title>
-  <meta name="description" content="Texas-licensed attorney advising on corporate, startup, constitutional and general legal matters, and building AI tools for law firms.">
-  <meta property="og:title" content="Jonathan G. Savich | Attorney: Corporate & Startup Law, Legal AI">
-  <meta property="og:description" content="Texas-licensed attorney advising on corporate, startup, constitutional and general legal matters, and building AI tools for law firms.">
+  <title>Jonathan G. Savich | Attorney: Corporate &amp; Startup Law, Legal AI</title>
+  <meta name="description" content="Texas-licensed attorney advising on corporate, startup and constitutional matters, and building AI tools for law firms.">
+  <meta property="og:title" content="Jonathan G. Savich | Attorney: Corporate &amp; Startup Law, Legal AI">
+  <meta property="og:description" content="Texas-licensed attorney advising on corporate, startup and constitutional matters, and building AI tools for law firms.">
   <meta property="og:type" content="website">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%231b2a41'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='32' text-anchor='middle' fill='%23f3e9d2'%3EJS%3C/text%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%230a2a5c' d='M0 0h64v64H0z'/%3E%3Cpath fill='%23fff' d='M32.0%208.5L37.8%2026.5L56.7%2026.5L41.4%2037.6L47.3%2055.5L32.0%2044.4L16.7%2055.5L22.6%2037.6L7.3%2026.5L26.2%2026.5z'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/franklin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/schola-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Page-to-page transitions: inline, because browsers check for this before the stylesheet is ready. -->
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+  <!-- First visit of the session: hold the headline until its opening is ready to play. -->
+  <script>
+    try {
+      if (!sessionStorage.getItem('redline') && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        document.documentElement.classList.add('opening');
+        setTimeout(() => document.documentElement.classList.remove('opening'), 4000);
+      }
+    } catch { /* storage blocked: skip the opening */ }
+  </script>
   <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="index.html">
-        <span class="brand-mark" aria-hidden="true">JS</span>
-        <span class="brand-name">Jonathan G. Savich<small>Attorney at Law</small></span>
-      </a>
+      <a class="brand" href="index.html">Jonathan G. Savich<small>Attorney at Law</small></a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav class="nav" id="site-nav" aria-label="Main">
         <a href="index.html#about">About</a>
@@ -34,162 +42,192 @@
   </header>
 
   <main id="main">
-    <section class="hero">
-      <div class="wrap">
-        <div>
-          <p class="eyebrow">Attorney &amp; legal technologist · Licensed in Texas</p>
-          <h1>Practical counsel for founders and businesses, <em>built for how law works now.</em></h1>
-          <p class="lede">I advise startups and small businesses on formation, governance and financing, take on constitutional and general legal matters, and build AI tools that help lawyers draft and review with confidence.</p>
-          <div class="hero-actions">
-            <a class="btn" href="work-with-me.html">Start an inquiry</a>
-            <a class="btn btn-ghost" href="media.html">See my work</a>
-          </div>
+    <section class="flag hero">
+      <div class="canton">
+        <h1 class="redline" data-redline>You should understand every document you sign.</h1>
+        <fieldset class="views" data-views hidden>
+          <legend>Show it as</legend>
+          <label><input type="radio" name="view" value="original"><span>Legalese</span></label>
+          <label><input type="radio" name="view" value="marked"><span>Redline</span></label>
+          <label><input type="radio" name="view" value="clean" checked><span>Plain English</span></label>
+        </fieldset>
+        <p class="lede">I’m a Texas-licensed attorney. I advise startups and small businesses on formation, governance and financing, take on constitutional matters, and build AI tools that help lawyers draft and review with confidence.</p>
+        <div class="hero-actions">
+          <a class="btn" href="work-with-me.html">Start an inquiry</a>
+          <a href="media.html">See my work</a>
         </div>
-        <figure class="portrait" data-photo aria-label="Photo of Jonathan G. Savich">
-          <span class="monogram" aria-hidden="true">JS</span>
-        </figure>
       </div>
     </section>
 
-    <section class="cred-strip" aria-label="Credentials">
-      <div class="wrap">
-        <dl>
-          <div><dt>Bar admission</dt><dd>State Bar of Texas<br>No. 24157865</dd></div>
-          <div><dt>Education</dt><dd>J.D., Cooley Law School (2026)<br>B.A., Oakland University</dd></div>
-          <div><dt>Focus</dt><dd>Corporate &amp; startup law<br>Constitutional law · Legal AI</dd></div>
-          <div><dt>Speaking</dt><dd>“Building AI Inside a Law Firm”<br>Cooley Law School, 2026</dd></div>
-          <div><dt>Languages</dt><dd>English<br>Japanese (conversational)</dd></div>
-        </dl>
+    <section class="practice" id="practice">
+      <div class="wrap section-head">
+        <h2>How I can help</h2>
+        <p>Clear, fixed-scope work where possible, with plain-English explanations of what each document does and why it matters.</p>
       </div>
-    </section>
-
-    <section class="section" id="practice">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Practice</p>
-            <h2>How I can help</h2>
-          </div>
-          <p>Clear, fixed-scope work where possible, with plain-English explanations of what each document does and why it matters.</p>
-        </div>
-        <div class="grid grid-2">
-          <article class="card practice">
-            <div class="num">I.</div>
-            <h3>Corporate &amp; Startup Law</h3>
-            <p>For founders and growing companies, from formation through financing.</p>
-            <p class="partner-note">Corporate matters are handled through <strong>FalloneSV</strong> (Fallone, PLLC), the startup and venture capital law firm where I practice.</p>
-            <ul>
-              <li>Entity selection and formation (LLC, C-Corp)</li>
+      <div class="binder">
+        <span class="sheet-mark" id="corporate"></span>
+        <article class="sheet sheet-1">
+          <a class="sheet-tab" href="#corporate">Corporate</a>
+          <div class="sheet-body">
+            <div class="wrap">
+              <div>
+                <h3>Corporate &amp; Startup Law</h3>
+                <p class="lede">For founders and growing companies, from formation through financing.</p>
+              </div>
+              <div class="sheet-list">
+              <ul>
+              <li>Entity selection and formation (LLC, <span class="nowrap">C-Corp</span>)</li>
               <li>Bylaws, operating agreements, board consents</li>
               <li>SAFEs, convertible notes, priced-round documents</li>
               <li>Cap table review and dilution modeling</li>
               <li>Commercial contracts and vendor agreements</li>
-            </ul>
-          </article>
-          <article class="card practice">
-            <div class="num">II.</div>
-            <h3>Constitutional Law</h3>
-            <p>Constitutional claims against government action, under the original Articles and the amendments.</p>
-            <ul>
+              </ul>
+              <p class="note">Corporate matters are handled through FalloneSV (Fallone, PLLC), the startup and venture capital law firm where I practice.</p>
+              </div>
+              <svg class="emblem" viewBox="0 0 520 370" aria-hidden="true"><path fill="#0a2a5c" d="M60 40h400v332H60z"/><path fill="#0a2a5c" d="M44 24h432v20H44z"/><path fill="#061a3b" d="M300 44h160v328H300z" opacity=".35"/><path fill="#fff" d="M200.0 63.0L203.4 73.4L214.3 73.4L205.4 79.8L208.8 90.1L200.0 83.7L191.2 90.1L194.6 79.8L185.7 73.4L196.6 73.4zM260.0 55.0L264.7 69.5L280.0 69.5L267.6 78.5L272.3 93.0L260.0 84.0L247.7 93.0L252.4 78.5L240.0 69.5L255.3 69.5zM320.0 63.0L323.4 73.4L334.3 73.4L325.4 79.8L328.8 90.1L320.0 83.7L311.2 90.1L314.6 79.8L305.7 73.4L316.6 73.4z"/><path fill="#061a3b" d="M60 176h400v38H60z"/><path fill="#a9cdf5" d="M88 214h196v88H88z"/><path fill="#fff" d="M120 214h56l-60 88h-28v-46z" opacity=".55"/><path fill="#fff" d="M212 214h22l-60 88h-22z" opacity=".55"/><path fill="#0a2a5c" d="M184 214h5v88h-5z"/><path fill="#fff" d="M326 214h92v158h-92z"/><path fill="#a9cdf5" d="M340 228h64v80h-64z"/><path fill="#fff" d="M380 228h24v12l-50 68h-14v-22z" opacity=".55"/><circle cx="411" cy="322" r="4.5" fill="#c8102e"/><path fill="#c8102e" d="M60.0 112H104.4L81.1 172A25.6 25.6 0 0 1 30.0 172z"/><path fill="#a00c24" d="M30.0 172H81.1A25.6 25.6 0 0 1 30.0 172z"/><path fill="#fff" d="M104.4 112H148.9L132.2 172A25.6 25.6 0 0 1 81.1 172z"/><path fill="#d5e4f6" d="M81.1 172H132.2A25.6 25.6 0 0 1 81.1 172z"/><path fill="#c8102e" d="M148.9 112H193.3L183.3 172A25.6 25.6 0 0 1 132.2 172z"/><path fill="#a00c24" d="M132.2 172H183.3A25.6 25.6 0 0 1 132.2 172z"/><path fill="#fff" d="M193.3 112H237.8L234.4 172A25.6 25.6 0 0 1 183.3 172z"/><path fill="#d5e4f6" d="M183.3 172H234.4A25.6 25.6 0 0 1 183.3 172z"/><path fill="#c8102e" d="M237.8 112H282.2L285.6 172A25.6 25.6 0 0 1 234.4 172z"/><path fill="#a00c24" d="M234.4 172H285.6A25.6 25.6 0 0 1 234.4 172z"/><path fill="#fff" d="M282.2 112H326.7L336.7 172A25.6 25.6 0 0 1 285.6 172z"/><path fill="#d5e4f6" d="M285.6 172H336.7A25.6 25.6 0 0 1 285.6 172z"/><path fill="#c8102e" d="M326.7 112H371.1L387.8 172A25.6 25.6 0 0 1 336.7 172z"/><path fill="#a00c24" d="M336.7 172H387.8A25.6 25.6 0 0 1 336.7 172z"/><path fill="#fff" d="M371.1 112H415.6L438.9 172A25.6 25.6 0 0 1 387.8 172z"/><path fill="#d5e4f6" d="M387.8 172H438.9A25.6 25.6 0 0 1 387.8 172z"/><path fill="#c8102e" d="M415.6 112H460.0L490.0 172A25.6 25.6 0 0 1 438.9 172z"/><path fill="#a00c24" d="M438.9 172H490.0A25.6 25.6 0 0 1 438.9 172z"/><path fill="#061a3b" d="M56 104h408v10H56z"/></svg>
+            </div>
+          </div>
+        </article>
+        <span class="sheet-mark" id="constitutional"></span>
+        <article class="sheet sheet-2">
+          <a class="sheet-tab" href="#constitutional">Constitutional</a>
+          <div class="sheet-body">
+            <div class="wrap">
+              <div>
+                <h3>Constitutional Law</h3>
+                <p class="lede">Constitutional claims against government action, under the original Articles and the amendments.</p>
+              </div>
+              <ul>
               <li>First Amendment: speech, religion and assembly</li>
               <li>Due process and equal protection</li>
               <li>Fourth Amendment search and seizure issues</li>
               <li>Challenges to government regulation and agency action under the original Articles: separation of powers, limits on congressional power, and federal preemption</li>
-            </ul>
-          </article>
-          <article class="card practice">
-            <div class="num">III.</div>
-            <h3>General Practice</h3>
-            <p>Everyday legal needs for individuals and small businesses.</p>
-            <ul>
-              <li>Contract drafting and review</li>
-              <li>Business and regulatory questions</li>
-              <li>Demand letters and pre-dispute strategy</li>
-              <li>Compliance assessments</li>
-              <li>Referrals to trusted counsel when a matter needs it</li>
-            </ul>
-          </article>
-          <article class="card practice">
-            <div class="num">IV.</div>
-            <h3>AI Governance for Law Firms</h3>
-            <p>For firms adopting AI responsibly.</p>
-            <ul>
+              </ul>
+              <svg class="emblem" viewBox="0 0 520 370" aria-hidden="true"><path fill="#fff" d="M260 6 462 92H58z"/><path fill="#a9cdf5" d="M260 26 412 84H108z"/><path fill="#0a2a5c" d="M260.0 45.0L264.3 58.1L278.1 58.1L266.9 66.2L271.2 79.4L260.0 71.3L248.8 79.4L253.1 66.2L241.9 58.1L255.7 58.1z"/><path fill="#fff" d="M58 92h404v30H58z"/><path fill="#a9cdf5" d="M58 100h404v5H58z"/><path fill="#0a2a5c" d="M78 122h364v124H78z"/><path fill="#fff" d="M79.0 122h44v9h-44z M79.0 237h44v9h-44z M84.0 131h34v106h-34z"/><path fill="#a9cdf5" d="M106.0 131h12v106h-12z"/><path fill="#fff" d="M142.6 122h44v9h-44z M142.6 237h44v9h-44z M147.6 131h34v106h-34z"/><path fill="#a9cdf5" d="M169.6 131h12v106h-12z"/><path fill="#fff" d="M206.2 122h44v9h-44z M206.2 237h44v9h-44z M211.2 131h34v106h-34z"/><path fill="#a9cdf5" d="M233.2 131h12v106h-12z"/><path fill="#fff" d="M269.8 122h44v9h-44z M269.8 237h44v9h-44z M274.8 131h34v106h-34z"/><path fill="#a9cdf5" d="M296.8 131h12v106h-12z"/><path fill="#fff" d="M333.4 122h44v9h-44z M333.4 237h44v9h-44z M338.4 131h34v106h-34z"/><path fill="#a9cdf5" d="M360.4 131h12v106h-12z"/><path fill="#fff" d="M397.0 122h44v9h-44z M397.0 237h44v9h-44z M402.0 131h34v106h-34z"/><path fill="#a9cdf5" d="M424.0 131h12v106h-12z"/><path fill="#fff" d="M52 246h416v16H52z M28 267h464v16H28z M4 288h512v16H4z M0 309h520v16H0z M0 330h520v16H0z M0 351h520v19H0z"/></svg>
+            </div>
+          </div>
+        </article>
+        <span class="sheet-mark" id="ai-governance"></span>
+        <article class="sheet sheet-3">
+          <a class="sheet-tab" href="#ai-governance">Law firm AI</a>
+          <div class="sheet-body">
+            <div class="wrap">
+              <div>
+                <h3>AI Governance for Law Firms</h3>
+                <p class="lede">For firms adopting AI responsibly.</p>
+              </div>
+              <ul>
               <li>AI use and supervision policies</li>
               <li>Ethics review under Rules 1.1, 1.6 and 2.1 and ABA Formal Op. 512</li>
               <li>Designing source-grounded drafting workflows</li>
               <li>Training attorneys and staff</li>
-            </ul>
-          </article>
-        </div>
+              </ul>
+              <svg class="emblem" viewBox="0 0 520 380" aria-hidden="true"><path d="M260.0 18.0L298.8 132.6L419.8 134.1L322.8 206.4L358.7 321.9L260.0 252.0L161.3 321.9L197.2 206.4L100.2 134.1L221.2 132.6zM298.8 132.6L260.0 252.0M322.8 206.4L197.2 206.4M260.0 252.0L221.2 132.6M197.2 206.4L298.8 132.6M221.2 132.6L322.8 206.4" fill="none" stroke="#a9cdf5" stroke-width="2" opacity=".7"/><path fill="#fff" d="M298.8 123.6L300.8 129.8L307.4 129.8L302.1 133.7L304.1 139.9L298.8 136.0L293.5 139.9L295.5 133.7L290.2 129.8L296.8 129.8zM322.8 197.4L324.8 203.6L331.3 203.6L326.0 207.5L328.1 213.7L322.8 209.8L317.5 213.7L319.5 207.5L314.2 203.6L320.7 203.6zM260.0 243.0L262.0 249.2L268.6 249.2L263.3 253.1L265.3 259.3L260.0 255.4L254.7 259.3L256.7 253.1L251.4 249.2L258.0 249.2zM197.2 197.4L199.3 203.6L205.8 203.6L200.5 207.5L202.5 213.7L197.2 209.8L191.9 213.7L194.0 207.5L188.7 203.6L195.2 203.6zM221.2 123.6L223.2 129.8L229.8 129.8L224.5 133.7L226.5 139.9L221.2 136.0L215.9 139.9L217.9 133.7L212.6 129.8L219.2 129.8z"/><path fill="#fff" d="M419.8 119.1L423.1 129.4L434.0 129.4L425.2 135.9L428.6 146.2L419.8 139.8L411.0 146.2L414.3 135.9L405.5 129.4L416.4 129.4zM358.7 306.9L362.1 317.3L373.0 317.3L364.2 323.7L367.6 334.1L358.7 327.6L349.9 334.1L353.3 323.7L344.5 317.3L355.4 317.3zM161.3 306.9L164.6 317.3L175.5 317.3L166.7 323.7L170.1 334.1L161.3 327.6L152.4 334.1L155.8 323.7L147.0 317.3L157.9 317.3zM100.2 119.1L103.6 129.4L114.5 129.4L105.7 135.9L109.0 146.2L100.2 139.8L91.4 146.2L94.8 135.9L86.0 129.4L96.9 129.4z"/><path fill="#c8102e" d="M260.0 -6.0L265.4 10.6L282.8 10.6L268.7 20.8L274.1 37.4L260.0 27.2L245.9 37.4L251.3 20.8L237.2 10.6L254.6 10.6z"/><path fill="#a9cdf5" d="M260.0 169.0L263.8 180.7L276.2 180.7L266.2 188.0L270.0 199.8L260.0 192.5L250.0 199.8L253.8 188.0L243.8 180.7L256.2 180.7z"/><path fill="#a9cdf5" d="M40.0 54.0L41.3 58.1L45.7 58.1L42.2 60.7L43.5 64.9L40.0 62.3L36.5 64.9L37.8 60.7L34.3 58.1L38.7 58.1zM92.0 191.0L93.1 194.5L96.8 194.5L93.8 196.6L94.9 200.0L92.0 197.9L89.1 200.0L90.2 196.6L87.2 194.5L90.9 194.5zM56.0 272.0L57.8 277.5L63.6 277.5L58.9 280.9L60.7 286.5L56.0 283.1L51.3 286.5L53.1 280.9L48.4 277.5L54.2 277.5zM452.0 55.0L453.6 59.8L458.7 59.8L454.5 62.8L456.1 67.7L452.0 64.7L447.9 67.7L449.5 62.8L445.3 59.8L450.4 59.8zM486.0 165.0L487.1 168.5L490.8 168.5L487.8 170.6L488.9 174.0L486.0 171.9L483.1 174.0L484.2 170.6L481.2 168.5L484.9 168.5zM438.0 255.0L439.6 259.8L444.7 259.8L440.5 262.8L442.1 267.7L438.0 264.7L433.9 267.7L435.5 262.8L431.3 259.8L436.4 259.8zM150.0 25.0L151.1 28.5L154.8 28.5L151.8 30.6L152.9 34.0L150.0 31.9L147.1 34.0L148.2 30.6L145.2 28.5L148.9 28.5zM364.0 19.0L365.1 22.5L368.8 22.5L365.8 24.6L366.9 28.0L364.0 25.9L361.1 28.0L362.2 24.6L359.2 22.5L362.9 22.5z" opacity=".6"/></svg>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
-    <section class="section alt">
+    <section class="section" hidden>
       <div class="wrap">
         <div class="section-head">
-          <div>
-            <p class="eyebrow">Writing</p>
-            <h2>Recent articles</h2>
-          </div>
-          <a class="btn btn-sm btn-ghost" href="media.html#writing">All writing</a>
+          <h2>Recent articles</h2>
+          <a href="media.html#writing">All writing</a>
         </div>
-        <div class="grid grid-3" data-feed="articles" data-limit="3"></div>
+        <div data-feed="articles" data-limit="3" data-optional></div>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" hidden>
       <div class="wrap">
         <div class="section-head">
-          <div>
-            <p class="eyebrow">Media</p>
-            <h2>Talks &amp; short videos</h2>
-          </div>
-          <a class="btn btn-sm btn-ghost" href="media.html#videos">All videos</a>
+          <h2>Talks &amp; short videos</h2>
+          <a href="media.html#videos">All videos</a>
         </div>
-        <div class="grid grid-3" data-feed="videos" data-limit="3"></div>
+        <div class="grid grid-3" data-feed="videos" data-limit="3" data-optional></div>
       </div>
     </section>
 
-    <section class="section alt">
+    <section class="section on-tint">
       <div class="wrap">
         <div class="section-head">
-          <div>
-            <p class="eyebrow">Legal AI</p>
-            <h2>Tools I’ve built</h2>
-          </div>
-          <a class="btn btn-sm btn-ghost" href="ai-tools.html">All tools</a>
+          <h2>Tools I’ve built</h2>
+          <a href="ai-tools.html">All tools</a>
         </div>
-        <div class="grid grid-3" data-feed="ai_tools" data-limit="3"></div>
+        <div class="tools-grid">
+          <div>
+            <a class="entry" href="savi.html">
+              <span class="who">For clients</span>
+              <h3><span>Savi</span></h3>
+              <p>An agent that collects the context of your legal matter and hands it to me. It works inside your own Claude, and nothing is sent until you say yes.</p>
+            </a>
+            <a class="entry" href="drafting-baseline.html">
+              <span class="who">For lawyers</span>
+              <h3><span>The Drafting Baseline</span></h3>
+              <p>Every AI draft follows the firm’s own drafting rules and is checked by an independent objectivity agent.</p>
+            </a>
+          </div>
+          <figure class="doc">
+            <figcaption>What the agent leaves in the Word file</figcaption>
+            <div class="clause">
+              <p><b>9. Remedies.</b> (b) the other party fails to cure a material breach within <del>thirty (30)</del><ins>ten (10)</ins> days after written notice of it.</p>
+              <aside class="cmt"><b>AI Objectivity Agent</b>§9(a) gives ten days for the parallel default, so a thirty-day cure here conflicts with it. Conformed to ten days.</aside>
+            </div>
+            <div class="clause">
+              <p><b>12. Notices.</b> Notices go to the addresses on the signature page.</p>
+              <aside class="cmt"><b>AI Objectivity Agent: flag</b>The signature page has no address block for either party, so this mechanic can’t be used as written.</aside>
+            </div>
+          </figure>
+        </div>
       </div>
     </section>
 
     <section class="section" id="about">
       <div class="wrap about-grid">
-        <div>
-          <p class="eyebrow">About</p>
+        <figure class="portrait" data-photo aria-label="Photo of Jonathan G. Savich">
+          <svg class="ring" viewBox="-100 -100 200 200" aria-hidden="true"><path d="M0.0 -95.5L3.0 -86.2L12.8 -86.2L4.9 -80.4L7.9 -71.1L0.0 -76.8L-7.9 -71.1L-4.9 -80.4L-12.8 -86.2L-3.0 -86.2zM44.4 -84.6L42.7 -74.9L51.4 -70.3L41.7 -68.9L40.1 -59.2L35.7 -68.0L26.0 -66.6L33.0 -73.5L28.7 -82.3L37.4 -77.7zM78.6 -54.3L72.6 -46.5L78.2 -38.4L69.0 -41.6L63.0 -33.8L63.2 -43.7L54.0 -46.9L63.4 -49.7L63.6 -59.5L69.2 -51.4zM94.8 -11.5L85.9 -7.4L87.1 2.4L80.4 -4.8L71.5 -0.7L76.3 -9.3L69.6 -16.4L79.2 -14.6L84.0 -23.1L85.2 -13.4zM89.3 33.9L79.5 33.4L76.0 42.6L73.4 33.1L63.6 32.6L71.8 27.2L69.3 17.8L76.9 23.9L85.1 18.6L81.6 27.7zM63.3 71.5L54.9 66.5L47.5 73.0L49.6 63.4L41.2 58.5L51.0 57.5L53.1 47.9L57.0 56.9L66.8 56.0L59.4 62.5zM22.9 92.7L17.7 84.4L8.2 86.7L14.5 79.2L9.3 70.9L18.4 74.6L24.7 67.1L24.0 76.9L33.1 80.6L23.6 82.9zM-22.9 92.7L-23.6 82.9L-33.1 80.6L-24.0 76.9L-24.7 67.1L-18.4 74.6L-9.3 70.9L-14.5 79.2L-8.2 86.7L-17.7 84.4zM-63.3 71.5L-59.4 62.5L-66.8 56.0L-57.0 56.9L-53.1 47.9L-51.0 57.5L-41.2 58.5L-49.6 63.4L-47.5 73.0L-54.9 66.5zM-89.3 33.9L-81.6 27.7L-85.1 18.6L-76.9 23.9L-69.3 17.8L-71.8 27.2L-63.6 32.6L-73.4 33.1L-76.0 42.6L-79.5 33.4zM-94.8 -11.5L-85.2 -13.4L-84.0 -23.1L-79.2 -14.6L-69.6 -16.4L-76.3 -9.3L-71.5 -0.7L-80.4 -4.8L-87.1 2.4L-85.9 -7.4zM-78.6 -54.3L-69.2 -51.4L-63.6 -59.5L-63.4 -49.7L-54.0 -46.9L-63.2 -43.7L-63.0 -33.8L-69.0 -41.6L-78.2 -38.4L-72.6 -46.5zM-44.4 -84.6L-37.4 -77.7L-28.7 -82.3L-33.0 -73.5L-26.0 -66.6L-35.7 -68.0L-40.1 -59.2L-41.7 -68.9L-51.4 -70.3L-42.7 -74.9z"/></svg>
+          <span class="monogram" aria-hidden="true">JS</span>
+        </figure>
+        <div class="about-copy">
           <h2>A lawyer who builds</h2>
           <p class="lede">I’m a Texas-licensed attorney working where corporate law meets legal technology.</p>
           <p>At a startup and venture capital law firm, I lead the legal technology initiative: AI drafting, editing and review tools that work from the firm’s own precedent, with every AI-generated passage tagged to its source so an attorney can verify it. I also wrote the firm’s AI ethics plan and AI Use and Supervision Policy with its partners.</p>
           <p>Before law school I worked in sales and community management, explaining contracts to the people signing them. That habit stays with me: you should understand every document you sign.</p>
           <p>I earned my J.D. at Thomas M. Cooley Law School, where I served as President of the Moot Court program, and my B.A. in Public Relations and Strategic Communication at Oakland University.</p>
+          <dl class="facts">
+            <div><dt>Bar admission</dt><dd>State Bar of Texas<br>No. 24157865</dd></div>
+            <div><dt>Education</dt><dd>J.D., Cooley Law School (2026)<br>B.A., Oakland University</dd></div>
+            <div><dt>Speaking</dt><dd>“Building AI Inside a Law Firm”<br>Cooley Law School, 2026</dd></div>
+            <div><dt>Languages</dt><dd>English<br>Japanese (conversational)</dd></div>
+          </dl>
+          <table class="docket">
+            <caption>Work so far</caption>
+            <tr><th scope="row">2025 – Present</th><td><strong>Attorney / AI Consultant</strong>Startup &amp; venture capital law firm (remote). AI tooling, AI ethics policy, financing diligence automation.</td></tr>
+            <tr><th scope="row">Fall 2026</th><td><strong>Guest Lecturer, Cooley Law School</strong>“Building AI Inside a Law Firm.”</td></tr>
+            <tr><th scope="row">Summer 2025</th><td><strong>Compliance Consultant, Arka, Inc.</strong>Regulatory readiness roadmap and C-Corp restructuring guidance.</td></tr>
+            <tr><th scope="row">Summer 2024</th><td><strong>Legal Intern, U.S. Army JAG Corps</strong>Research memoranda, briefs and case files.</td></tr>
+            <tr><th scope="row">2024</th><td><strong>President, Cooley Moot Court</strong>Led a 24-member board; authored competition problems.</td></tr>
+          </table>
         </div>
-        <ol class="timeline">
-          <li><div class="when">2025 – Present</div><h4>Attorney / AI Consultant</h4><p>Startup &amp; venture capital law firm (remote). AI tooling, AI ethics policy, financing diligence automation.</p></li>
-          <li><div class="when">Fall 2026</div><h4>Guest Lecturer, Cooley Law School</h4><p>“Building AI Inside a Law Firm.”</p></li>
-          <li><div class="when">Summer 2025</div><h4>Compliance Consultant, Arka, Inc.</h4><p>Regulatory readiness roadmap and C-Corp restructuring guidance.</p></li>
-          <li><div class="when">Summer 2024</div><h4>Legal Intern, U.S. Army JAG Corps</h4><p>Research memoranda, briefs and case files.</p></li>
-          <li><div class="when">2024</div><h4>President, Cooley Moot Court</h4><p>Led a 24-member board; authored competition problems.</p></li>
-        </ol>
       </div>
     </section>
 
-    <section class="cta-band">
+    <section class="section ask on-red" aria-labelledby="ask-title">
+      <div class="big-star" aria-hidden="true"></div>
       <div class="wrap">
-        <div>
-          <h2>Have a matter in mind?</h2>
-          <p>Tell me a little about it. I’ll run a conflict check and follow up to set a time to talk.</p>
-        </div>
-        <a class="btn" href="work-with-me.html">Start an inquiry</a>
+        <h2 class="sr" id="ask-title">Start an inquiry</h2>
+        <form action="work-with-me.html" data-ask>
+          <p class="sentence">My name is <input id="ask-name" type="text" maxlength="200" autocomplete="name" placeholder="your name" aria-label="Your name"> and I need help with <select id="ask-area" name="area" aria-label="Type of matter">
+            <option value="corporate">a company or startup</option>
+            <option value="contracts">a contract</option>
+            <option value="constitutional">a constitutional claim</option>
+            <option value="ai_governance">AI at my law firm</option>
+            <option value="other">something else</option>
+          </select></p>
+          <button class="btn" type="submit">Continue your inquiry</button>
+          <p class="fine">I’ll run a conflict check and follow up to set a time to talk. Nothing is sent until you finish the form on the next page.</p>
+        </form>
       </div>
     </section>
   </main>
@@ -198,12 +236,11 @@
     <div class="wrap">
       <div class="footer-grid">
         <div>
-          <h4>Jonathan G. Savich</h4>
-          <p>Attorney licensed in Texas. Corporate and startup law, constitutional law, general practice, and legal AI.</p>
-          <p><a href="work-with-me.html">Start an inquiry →</a></p>
+          <p class="footer-name">Jonathan G. Savich</p>
+          <p>Attorney licensed in Texas. Corporate and startup law, constitutional law, and legal AI.</p>
         </div>
         <div>
-          <h4>Explore</h4>
+          <h2>Explore</h2>
           <ul>
             <li><a href="media.html#writing">Writing</a></li>
             <li><a href="media.html#videos">Videos</a></li>
@@ -212,7 +249,7 @@
           </ul>
         </div>
         <div>
-          <h4>Elsewhere</h4>
+          <h2>Elsewhere</h2>
           <ul data-social></ul>
         </div>
       </div>
@@ -224,6 +261,8 @@
     </div>
   </footer>
   <script type="module" src="assets/js/layout.js"></script>
+  <script type="module" src="assets/js/flag.js"></script>
   <script type="module" src="assets/js/content.js"></script>
+  <script type="module" src="assets/js/home.js"></script>
 </body>
 </html>

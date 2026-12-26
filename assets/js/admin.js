@@ -5,6 +5,8 @@ import { el, formatDate, PLATFORM_LABEL, STATUS_LABEL } from './util.js';
 const root = document.getElementById('admin-root');
 let sb = null;
 
+const AUDIENCE_LABEL = { lawyer: 'Pro tool for lawyers', client: 'Client-facing' };
+
 // ---------- Content definitions (drive the generic editor) ----------
 const CONTENT = {
   articles: {
@@ -56,7 +58,6 @@ const CONTENT = {
   },
 };
 
-const AUDIENCE_LABEL = { lawyer: 'Pro tool for lawyers', client: 'Client-facing' };
 const INQUIRY_STATUS = ['new', 'contacted', 'conflict_check', 'engaged', 'declined', 'closed'];
 const AREA_LABEL = { corporate: 'Corporate & startup', constitutional: 'Constitutional law', contracts: 'Contracts', general: 'General practice', ai_governance: 'AI governance', other: 'Other' };
 const TIMELINE_LABEL = { urgent: 'Urgent (days)', weeks: 'Within a few weeks', months: 'Within a few months', exploring: 'Just exploring' };

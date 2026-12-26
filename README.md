@@ -4,10 +4,13 @@ A fast static site with a Supabase back end.
 
 | Page | File | What it does |
 |---|---|---|
-| Home | `index.html` | Hero with your photo, credentials, practice areas, latest articles/videos/tools, bio, call to action |
-| Media | `media.html` | Your media profile: articles and videos with All / Writing / Videos filters and search |
+| Home | `index.html` | Redlined headline, practice areas, latest articles/videos, tools, bio, and a one-sentence start to an inquiry |
+| Media | `media.html` | Articles and videos with All / Writing / Videos filters and search |
+| Law review article | `downstream-of-the-cross.html` | Working draft with its notes beside the text (`article.css`, `article.js`). Listed on Media and Home from `assets/js/hosted-articles.js`. Remove its `noindex` tag when it is final |
 | AI Tools | `ai-tools.html` | Legal AI tools in two sections: For clients, and Pro tools for lawyers |
-| Work With Me | `work-with-me.html` | Client inquiry form with conflict-check fields and disclaimers |
+| Savi | `savi.html` | Client tool page: what to ask Savi, how to install it, and what it sends. Keep it in step with [savi-plugin](https://github.com/savich0/savi-plugin) |
+| Drafting Baseline | `drafting-baseline.html` | Pro tool page: how the drafting baseline works (firm drafting rules, objectivity agent) and the supplemental drafting and review tools |
+| Work With Me | `work-with-me.html` | Client inquiry form with conflict-check fields and disclaimers. Savi links here, so keep the path |
 | Admin | `admin.html` | Private: sign in to post content and read or triage inquiries |
 
 **Why two hosts?** Supabase runs the database, file storage (PDFs) and sign-in, but it
@@ -35,7 +38,9 @@ go on a free static host (Netlify, Cloudflare Pages or Vercel).
 
 ## 2. Publish the pages
 
-Easiest: Netlify. Go to app.netlify.com/drop and drag this whole folder in. Then add
+GitHub Pages already publishes the `main` branch at savich0.github.io/github.io, so merging to
+`main` updates the live site. It does not read the `_headers` file. To move to another host, the
+easiest is Netlify. Go to app.netlify.com/drop and drag this whole folder in. Then add
 your own domain in Site settings → Domain management. Cloudflare Pages and Vercel
 work the same way (no build step; publish directory is the folder root). The `_headers`
 file adds security headers on Netlify and Cloudflare.
@@ -46,12 +51,24 @@ Go to `https://your-domain/admin.html`, sign in, and use the tabs:
 - **Articles**: title, journal, citation, date, abstract, topics, PDF upload and/or a publisher/SSRN link.
 - **Videos**: paste the video link and choose the platform.
 - **AI Tools**: name, who it’s for (client-facing or pro tool for lawyers), summary, status, features (one per line), demo and product links.
-- **Profile photo**: upload your headshot; it appears on the home and Media pages.
+- **Profile photo**: upload your headshot; it replaces the initials inside the ring of thirteen stars on the home page.
 - **Inquiries**: every form submission, with status (new → contacted → conflict check → engaged/declined/closed) and private notes.
 
 Nothing appears publicly until **Show on the site** is ticked.
 
 Social profile links for the footer go in `assets/js/config.js`.
+
+The home page shows Recent articles and Talks & short videos only once something is published.
+
+## Design notes
+
+- **Colours** are the variables at the top of `assets/css/site.css`: flag blue, red and white, with sky blue for quiet grounds.
+- **Headline**: the finished sentence is in `index.html`; the legalese it is cut from is `DRAFT` in `assets/js/home.js`. Change both together. On the first visit of a session the pen strokes through the legalese widen into the stripes of the flag.
+- **The flag**: a section with the class `flag` holding one `canton` (the blue block with the text). CSS draws it flat; `assets/js/flag.js` makes it move. `--rows` is the number of stripes, and `grid-template-rows` says how many the canton takes (keep that number odd, so white sits under the blue).
+- **Practice folders**: each `sheet` in `index.html` holds its own picture as inline SVG. The foot of a picture runs long on purpose, because the next folder's tab covers it.
+- **Motion** is the last block of `site.css`. All of it switches off for visitors who ask their device for reduced motion, and the pages read complete without JavaScript.
+- **Fonts** are served from `assets/fonts` (Libre Franklin, SIL Open Font License; TeX Gyre Schola, GUST Font License), so the site loads nothing from Google.
+- The header and footer are repeated in each HTML file. Change one, change them all.
 
 ## 4. Email alert for new inquiries (installed)
 

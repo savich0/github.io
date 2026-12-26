@@ -41,7 +41,7 @@ const baseline = {
   request: 'For Northwind Robotics: add a mutual employee non-solicit to Section 7 of the Ridgeline consulting agreement. Twelve months after the engagement ends.',
   steps: [
     {
-      name: 'Drafting rules',
+      name: 'Firm rules',
       uses: ['rules', 'engine'],
       summary: 'The firm’s drafting rules, and this client’s own rules, are read and followed first.',
       body: () => [
@@ -79,7 +79,7 @@ const baseline = {
       ],
     },
     {
-      name: 'Firm tone',
+      name: 'House style',
       uses: ['rules', 'engine'],
       summary: 'Only the words no source supplies are written by AI, and they are written in the firm’s voice.',
       body: () => [
@@ -91,7 +91,7 @@ const baseline = {
           ['ai', 'This Section 7.4', null],
           ' does not restrict general solicitations, such as job postings, that are not directed at the other Party’s Personnel.',
         ]),
-        el('p', { class: 'legend' }, el('span', { class: 'seg ai' }, el('span', {}, 'Highlighted')), ' text is AI-drafted, firm tone. Everything else is the client’s own executed language.'),
+        el('p', { class: 'legend' }, el('span', { class: 'seg ai' }, el('span', {}, 'Highlighted')), ' text is AI-drafted, house style. Everything else is the client’s own executed language.'),
       ],
     },
     {
@@ -109,7 +109,7 @@ const baseline = {
       ],
     },
     {
-      name: 'Source tags',
+      name: 'Sourcing',
       uses: ['output'],
       summary: 'Every passage says where it came from, so the attorney can check it in seconds.',
       output: true,
@@ -129,7 +129,7 @@ const baseline = {
           ['Source', 'Client doc: Northwind / Atlas Labs Services Agreement §8'],
           ['Objectivity Agent', 'The request asked for twelve months; the text carried eighteen from the source agreement.', 'agent'],
           ['Objectivity Agent – Flag', '“Personnel” is not defined in this agreement. Define it in Section 1 or use “employees”. (AI-suggested – verify)', 'flag'],
-          ['Source', 'AI-drafted, firm tone – verify', 'ai'],
+          ['Source', 'AI-drafted, house style – verify', 'ai'],
         ]),
         box('In chat, with the file', el('p', {}, 'Added Section 7.4 from Northwind’s own Atlas Labs agreement, made mutual and set at twelve months. Objectivity agent: ran, 1 change, 1 flag. Before it goes out: confirm non-solicit enforceability under the governing law.')),
       ],
