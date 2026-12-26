@@ -7,7 +7,23 @@ if (toggle && nav) {
   toggle.addEventListener('click', () => {
     const open = nav.classList.toggle('open');
     toggle.setAttribute('aria-expanded', String(open));
+    toggle.textContent = open ? 'Close' : 'Menu';
   });
+  const close = () => { nav.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); toggle.textContent = 'Menu'; };
+  nav.addEventListener('click', (e) => { if (e.target.closest('a')) close(); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { close(); toggle.focus(); } });
+}
+
+// Marked-up documents: the pen runs when the page comes into view.
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const seen = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      e.target.classList.remove('pre');
+      seen.unobserve(e.target);
+    }
+  }, { rootMargin: '0px 0px -30% 0px' });
+  document.querySelectorAll('.doc:has(del, .cmt)').forEach((doc) => { doc.classList.add('pre'); seen.observe(doc); });
 }
 
 // Footer year

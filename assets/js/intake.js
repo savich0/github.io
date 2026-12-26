@@ -11,6 +11,15 @@ const val = (name) => {
   return v ? v : null;
 };
 
+// Carry over what the visitor already told us: the matter type from the link,
+// and the name from the home page (kept out of the address).
+const area = new URLSearchParams(location.search).get('area');
+if (area && [...form.elements.practice_area.options].some((o) => o.value === area)) form.elements.practice_area.value = area;
+try {
+  const name = sessionStorage.getItem('inquiry-name');
+  if (name) form.elements.full_name.value = name;
+} catch { /* storage blocked */ }
+
 // Show/hide the organization field depending on client type
 form.querySelectorAll('input[name="client_type"]').forEach((r) =>
   r.addEventListener('change', () => {
@@ -66,9 +75,9 @@ form.addEventListener('submit', async (e) => {
 function showSuccess() {
   const preview = !isConfigured();
   form.replaceChildren(el('div', { class: 'form-success' },
-    el('div', { class: 'seal', 'aria-hidden': 'true' }, '✓'),
     el('h3', {}, 'Thank you. Your inquiry was received.'),
     el('p', { class: 'muted' }, 'I review every inquiry personally and will reply, usually within two business days, after a conflict check. Please don’t send documents or confidential details until we’ve spoken.'),
     preview && el('p', { class: 'hint' }, '(Preview mode: nothing was saved.)')));
-  form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  try { sessionStorage.removeItem('inquiry-name'); } catch { /* storage blocked */ }
+  form.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
 }

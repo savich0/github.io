@@ -1,0 +1,36 @@
+/* Admin page only. Shared parts (buttons, fields, header) are in site.css. */
+.admin-shell { padding: 40px 0 80px; }
+.tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--rule); margin-bottom: 24px; flex-wrap: wrap; }
+.tabs button { font: 600 .9rem var(--sans); background: none; border: 0; padding: 12px 16px; color: var(--ink-2); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tabs button[aria-selected="true"] { color: var(--red); border-bottom-color: var(--red); }
+.tabs .count { background: var(--red); color: #fff; border-radius: 999px; font-size: .8rem; padding: 1px 7px; margin-left: 6px; }
+table.data { width: 100%; border-collapse: collapse; background: var(--white); border: 1px solid var(--rule); font-size: .92rem; }
+table.data th, table.data td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+table.data th { background: var(--blue-light); font-size: .9rem; color: var(--ink-2); }
+table.data tr:last-child td { border-bottom: 0; }
+table.data tr.clickable { cursor: pointer; }
+table.data tr.clickable:hover td { background: var(--blue-light); }
+.pill { font-size: .85rem; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: var(--blue-light); border: 1px solid var(--rule); text-transform: capitalize; white-space: nowrap; }
+.pill.new { background: var(--red); border-color: var(--red); color: var(--white); }
+.pill.yes { background: var(--blue); border-color: var(--blue); }
+.toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+dialog { border: 1px solid var(--rule); padding: 0; width: min(720px, 94vw); max-height: 90vh; box-shadow: 0 20px 60px rgba(0,0,0,.25); background: var(--white); color: var(--ink); }
+dialog::backdrop { background: rgba(17,24,35,.45); }
+dialog .dlg-head { display: flex; justify-content: space-between; align-items: center; padding: 18px 24px; border-bottom: 1px solid var(--rule); position: sticky; top: 0; background: var(--white); z-index: 1; }
+dialog .dlg-head h3 { margin: 0; }
+dialog .dlg-body { padding: 24px; }
+dialog .dlg-foot { display: flex; justify-content: space-between; gap: 12px; padding: 16px 24px; border-top: 1px solid var(--rule); background: var(--white); }
+.kv { display: grid; grid-template-columns: 170px 1fr; gap: 8px 16px; font-size: .93rem; margin: 0 0 18px; }
+.kv dt { color: var(--ink-2); font-size: .9rem; padding-top: 2px; }
+.kv dd { margin: 0; white-space: pre-wrap; word-break: break-word; }
+.login-card { max-width: 420px; margin: 72px auto; }
+
+
+/* Admin profile tab */
+.profile-admin { display: grid; grid-template-columns: 260px 1fr; gap: 40px; align-items: start; max-width: 820px; }
+.admin-portrait { max-width: 260px; justify-self: start; }
+@media (max-width: 700px) { .profile-admin { grid-template-columns: 1fr; } }
+
+.admin-portrait { display: grid; place-items: center; }
+.admin-portrait img { border-radius: 50%; }
+.empty { font-size: 1.1rem; }
