@@ -6,6 +6,7 @@ A fast static site with a Supabase back end.
 |---|---|---|
 | Home | `index.html` | Redlined headline, practice areas, latest articles/videos, tools, bio, and a one-sentence start to an inquiry |
 | Media | `media.html` | Articles and videos with All / Writing / Videos filters and search |
+| Law review article | `downstream-of-the-cross.html` | Working draft with its notes beside the text (`article.css`, `article.js`). Listed on Media and Home from `assets/js/hosted-articles.js`. Remove its `noindex` tag when it is final |
 | AI Tools | `ai-tools.html` | Legal AI tools in two sections: For clients, and Pro tools for lawyers |
 | Savi | `savi.html` | Client tool page: what to ask Savi, how to install it, and what it sends. Keep it in step with [savi-plugin](https://github.com/savich0/savi-plugin) |
 | Drafting Baseline | `drafting-baseline.html` | Pro tool page: how the drafting baseline works (firm drafting rules, objectivity agent) and the supplemental drafting and review tools |
