@@ -283,6 +283,8 @@ a.entry:hover h3 span, .entry:has(a:hover) h3 span { background-size: 100% 3px; 
 .article-row { display: grid; grid-template-columns: 9em minmax(0, 1fr) auto; gap: 10px 4vw; padding: 34px 0; border-top: 1px solid var(--ink); }
 .article-row:last-child { border-bottom: 1px solid var(--ink); }
 .article-row h3 { font-size: clamp(1.7rem, 2.9vw, 2.7rem); letter-spacing: -.03em; max-width: 22em; }
+.article-row h3 a { text-decoration: none; }
+.article-row h3 a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
 .article-row .pub { font: italic 400 1.15rem/1.4 var(--serif); margin-top: 12px; }
 .article-row .abstract { margin: 16px 0 0; max-width: 42em; }
 .article-row .links { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
@@ -309,6 +311,7 @@ a.entry:hover h3 span, .entry:has(a:hover) h3 span { background-size: 100% 3px; 
 .chip[aria-pressed="true"] { font-weight: 600; }
 .chip-count { margin-left: 6px; color: var(--ink-2); font-weight: 400; }
 .portfolio-group { padding-top: 48px; }
+@media (max-width: 860px) { .portfolio-bar { position: static; } }
 [data-portfolio] + .hint { margin: 40px 0 0; }
 .group-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 26px; margin-bottom: 26px; }
 .group-head p { margin: 0; }

@@ -1,6 +1,7 @@
 import { isConfigured } from './config.js';
 import { getClient, publicFileUrl } from './supabase-client.js';
 import { SAMPLE } from './sample-data.js';
+import { HOSTED } from './hosted-articles.js';
 import { el, formatDate, youtubeId, PLATFORM_LABEL, STATUS_LABEL } from './util.js';
 
 const COLUMNS = {
@@ -9,7 +10,14 @@ const COLUMNS = {
   ai_tools: 'id,name,tagline,description,features,status,link_url,demo_url,audience',
 };
 
+// Articles with their own page on this site head the list, above any added in the admin.
 export async function load(table, limit) {
+  if (table !== 'articles') return fetchRows(table, limit);
+  const rows = await fetchRows(table, limit).catch((err) => { console.error(err); return []; });
+  return [...HOSTED, ...rows].slice(0, limit || undefined);
+}
+
+async function fetchRows(table, limit) {
   if (!isConfigured()) return (SAMPLE[table] || []).slice(0, limit || undefined);
   const sb = await getClient();
   let q = sb.from(table).select(COLUMNS[table]).eq('is_published', true).order('sort_order', { ascending: true });
@@ -27,6 +35,7 @@ export const empty = (msg) => el('div', { class: 'empty' }, msg);
 function articleLinks(a) {
   const pdf = publicFileUrl(a.pdf_path);
   return [
+    a.page && el('a', { class: 'btn btn-sm', href: a.page }, 'Read the article'),
     pdf && el('a', { class: 'btn btn-sm', href: pdf, target: '_blank', rel: 'noopener' }, 'Read PDF'),
     a.external_url && el('a', { class: 'btn btn-sm btn-ghost', href: a.external_url, target: '_blank', rel: 'noopener' }, 'View at publisher'),
   ].filter(Boolean);
@@ -34,9 +43,9 @@ function articleLinks(a) {
 
 export function articleRow(a) {
   return el('article', { class: 'article-row' },
-    el('div', { class: 'date' }, formatDate(a.published_on) || '—'),
+    el('div', { class: 'date' }, formatDate(a.published_on) || a.state || '—'),
     el('div', {},
-      el('h3', {}, a.title),
+      el('h3', {}, a.page ? el('a', { href: a.page }, a.title) : a.title),
       a.publication && el('div', { class: 'pub' }, a.publication),
       a.citation && el('div', { class: 'cite' }, a.citation),
       a.abstract && el('p', { class: 'abstract' }, a.abstract),
