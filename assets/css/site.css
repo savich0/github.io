@@ -317,7 +317,7 @@ a.entry:hover h3 span, .entry:has(a:hover) h3 span { background-size: 100% 3px; 
 /* ---------- About ---------- */
 .about-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 56px 7vw; align-items: start; }
 .about-copy h2 { margin-bottom: 26px; }
-.portrait { position: relative; margin: 0; width: 100%; max-width: 560px; aspect-ratio: 1; display: grid; place-items: center; }
+.portrait { position: relative; overflow: clip; margin: 0; width: 100%; max-width: 560px; aspect-ratio: 1; display: grid; place-items: center; }
 .portrait .ring { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--white); background: var(--blue); border-radius: 50%; }
 .portrait .monogram, .portrait > img { width: 64%; position: relative; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: var(--red); }
 .portrait > img { object-fit: cover; object-position: center 25%; }
