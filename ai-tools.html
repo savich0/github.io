@@ -8,20 +8,18 @@
   <meta property="og:title" content="AI Tools | Jonathan G. Savich">
   <meta property="og:description" content="Legal AI plugins and workflows built by Jonathan G. Savich: source-grounded drafting, disclosure review and AI ethics compliance.">
   <meta property="og:type" content="website">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%231b2a41'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='32' text-anchor='middle' fill='%23f3e9d2'%3EJS%3C/text%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%230a2a5c' d='M0 0h64v64H0z'/%3E%3Cpath fill='%23fff' d='M32.0%208.5L37.8%2026.5L56.7%2026.5L41.4%2037.6L47.3%2055.5L32.0%2044.4L16.7%2055.5L22.6%2037.6L7.3%2026.5L26.2%2026.5z'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/franklin.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Page-to-page transitions: inline, because browsers check for this before the stylesheet is ready. -->
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
   <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="index.html">
-        <span class="brand-mark" aria-hidden="true">JS</span>
-        <span class="brand-name">Jonathan G. Savich<small>Attorney at Law</small></span>
-      </a>
+      <a class="brand" href="index.html">Jonathan G. Savich<small>Attorney at Law</small></a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav class="nav" id="site-nav" aria-label="Main">
         <a href="index.html#about">About</a>
@@ -34,51 +32,60 @@
   </header>
 
   <main id="main">
-    <section class="page-hero">
-      <div class="wrap">
-        <p class="eyebrow">Legal AI</p>
+    <section class="flag page-hero">
+      <div class="canton">
         <h1>AI tools for legal work</h1>
         <p class="lede">Plugins and workflows that draft from precedent, review against a standard, and keep an attorney in control of every output.</p>
+        <nav class="filters" aria-label="On this page">
+          <a class="chip" href="#for-clients">For clients</a>
+          <a class="chip" href="#for-lawyers">For lawyers</a>
+        </nav>
       </div>
     </section>
-    <section class="section">
+
+    <section class="section on-tint" id="for-clients">
       <div class="wrap">
-        <div class="grid grid-3" style="margin-bottom:56px">
-          <div><h3>Grounded</h3><p class="muted">Output is drawn from vetted sources, such as a firm’s precedent library or published model forms, and every passage says where it came from.</p></div>
-          <div><h3>Supervised</h3><p class="muted">Nothing is filed, sent or signed without an attorney’s approval.</p></div>
-          <div><h3>Confidential</h3><p class="muted">Client data stays inside approved systems, with consent and confidentiality rules enforced in the tool itself.</p></div>
+        <div class="section-head">
+          <h2>For clients</h2>
+          <p>Tools that help founders and businesses understand their documents and get organized before we talk.</p>
         </div>
-        <div class="tool-switch filters" role="group" aria-label="Jump to">
-          <a class="chip" href="#for-clients">For clients</a>
-          <a class="chip" href="#for-lawyers">Pro tools for lawyers</a>
+        <a class="entry entry-wide" href="savi.html">
+          <span class="who">Inside your own Claude</span>
+          <h3><span>Savi</span></h3>
+          <p>An agent that collects the context of your legal matter and hands it to me. Nothing is sent until you say yes.</p>
+        </a>
+        <div data-feed="ai_tools" data-audience="client" data-optional></div>
+      </div>
+    </section>
+
+    <section class="section" id="for-lawyers">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Pro tools for lawyers</h2>
+          <p>For attorneys and firms: drafting from precedent, diligence review and AI ethics compliance.</p>
         </div>
-        <section class="tool-group" id="for-clients">
-          <div class="group-head"><h2>For clients</h2><p class="muted">Tools that help founders and businesses understand their documents and get organized before we talk.</p></div>
-          <div class="grid grid-3" data-feed="ai_tools" data-variant="full" data-audience="client" data-empty="Client-facing tools are on the way."></div>
-        </section>
-        <section class="tool-group" id="for-lawyers">
-          <div class="group-head"><h2>Pro tools for lawyers</h2><p class="muted">For attorneys and firms: drafting from precedent, diligence review and AI ethics compliance.</p></div>
-          <article class="card tool ls-feature" style="margin-bottom:24px">
-            <div class="tool-head"><h3>The Drafting Baseline</h3><span class="badge available">How it works</span></div>
-            <div class="tagline">Every AI draft follows the firm’s own drafting rules and is checked by an independent objectivity agent.</div>
-            <ul>
-              <li>Firm drafting rules, by document type and by client, followed on every draft</li>
-              <li>An objectivity agent that reads each draft cold and flags errors of substance</li>
-              <li>Supplemental drafting and review tools built on the same baseline</li>
-            </ul>
-            <div class="actions"><a href="drafting-baseline.html">See how it works →</a></div>
-          </article>
-          <div class="grid grid-3" data-feed="ai_tools" data-variant="full" data-audience="lawyer" data-empty="Tools for lawyers are on the way."></div>
-        </section>
-        <div class="cta-band" style="border-radius:14px;margin-top:56px;padding:48px 0">
-          <div class="wrap">
-            <div>
-              <h2>Bringing AI into your firm?</h2>
-              <p>I help firms write AI policies and design workflows that hold up to ethics review.</p>
-            </div>
-            <a class="btn" href="work-with-me.html?area=ai_governance">Talk about your firm</a>
-          </div>
+        <dl class="definitions">
+          <div><dt>“Grounded”</dt> <dd>means output is drawn from vetted sources, such as a firm’s precedent library or published model forms, and every passage says where it came from.</dd></div>
+          <div><dt>“Supervised”</dt> <dd>means nothing is filed, sent or signed without an attorney’s approval.</dd></div>
+          <div><dt>“Confidential”</dt> <dd>means client data stays inside approved systems, with consent and confidentiality rules enforced in the tool itself.</dd></div>
+        </dl>
+        <a class="entry entry-wide" href="drafting-baseline.html">
+          <span class="who">How it works</span>
+          <h3><span>The Drafting Baseline</span></h3>
+          <p>Every AI draft follows the firm’s own drafting rules, by document type and by client. An objectivity agent then reads each draft cold and flags errors of substance. Supplemental drafting and review tools are built on the same baseline.</p>
+        </a>
+        <div data-feed="ai_tools" data-audience="lawyer" data-optional></div>
+      </div>
+    </section>
+
+    <section class="closing on-red">
+      <div class="big-star" aria-hidden="true"></div>
+      <div class="wrap">
+        <div>
+          <h2>Bringing AI into your firm?</h2>
+          <p>I help firms write AI policies and design workflows that hold up to ethics review.</p>
         </div>
+        <a class="btn" href="work-with-me.html?area=ai_governance">Talk about your firm</a>
       </div>
     </section>
   </main>
@@ -87,12 +94,11 @@
     <div class="wrap">
       <div class="footer-grid">
         <div>
-          <h4>Jonathan G. Savich</h4>
-          <p>Attorney licensed in Texas. Corporate and startup law, constitutional law, general practice, and legal AI.</p>
-          <p><a href="work-with-me.html">Start an inquiry →</a></p>
+          <p class="footer-name">Jonathan G. Savich</p>
+          <p>Attorney licensed in Texas. Corporate and startup law, constitutional law, and legal AI.</p>
         </div>
         <div>
-          <h4>Explore</h4>
+          <h2>Explore</h2>
           <ul>
             <li><a href="media.html#writing">Writing</a></li>
             <li><a href="media.html#videos">Videos</a></li>
@@ -101,7 +107,7 @@
           </ul>
         </div>
         <div>
-          <h4>Elsewhere</h4>
+          <h2>Elsewhere</h2>
           <ul data-social></ul>
         </div>
       </div>
@@ -113,6 +119,7 @@
     </div>
   </footer>
   <script type="module" src="assets/js/layout.js"></script>
+  <script type="module" src="assets/js/flag.js"></script>
   <script type="module" src="assets/js/content.js"></script>
 </body>
 </html>

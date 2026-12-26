@@ -32,18 +32,6 @@ function articleLinks(a) {
   ].filter(Boolean);
 }
 
-export function articleCard(a) {
-  const pdf = publicFileUrl(a.pdf_path);
-  return el('article', { class: 'card' },
-    el('div', { class: 'meta' }, [a.publication, formatDate(a.published_on)].filter(Boolean).join(' · ')),
-    el('h3', {}, a.title),
-    a.abstract && el('p', {}, a.abstract.length > 180 ? `${a.abstract.slice(0, 177)}…` : a.abstract),
-    el('div', { class: 'actions' },
-      pdf && el('a', { href: pdf, target: '_blank', rel: 'noopener' }, 'Read PDF →'),
-      a.external_url && el('a', { href: a.external_url, target: '_blank', rel: 'noopener' }, 'Publisher →'),
-      !pdf && !a.external_url && el('a', { href: 'media.html#writing' }, 'All writing →')));
-}
-
 export function articleRow(a) {
   return el('article', { class: 'article-row' },
     el('div', { class: 'date' }, formatDate(a.published_on) || '—'),
@@ -52,7 +40,7 @@ export function articleRow(a) {
       a.publication && el('div', { class: 'pub' }, a.publication),
       a.citation && el('div', { class: 'cite' }, a.citation),
       a.abstract && el('p', { class: 'abstract' }, a.abstract),
-      a.tags?.length && el('div', { class: 'tags' }, a.tags.map((t) => el('span', { class: 'tag' }, t)))),
+      a.tags?.length && el('div', { class: 'tags' }, a.tags.map((t) => el('span', {}, t)))),
     el('div', { class: 'links' }, articleLinks(a)));
 }
 
@@ -79,19 +67,20 @@ export function videoCard(v) {
     el('span', { class: 'platform' }, [PLATFORM_LABEL[v.platform], formatDate(v.published_on)].filter(Boolean).join(' · ')),
     el('h3', {}, v.title),
     v.description && el('p', {}, v.description),
-    el('div', { class: 'actions' }, el('a', { href: v.url, target: '_blank', rel: 'noopener' }, `Open on ${PLATFORM_LABEL[v.platform] || 'site'} →`)));
+    el('div', { class: 'actions' }, el('a', { href: v.url, target: '_blank', rel: 'noopener' }, `Open on ${PLATFORM_LABEL[v.platform] || 'site'}`)));
 }
 
 // ---------- AI tools ----------
-export function toolCard(t) {
-  return el('article', { class: 'card tool' },
-    el('div', { class: 'tool-head' }, el('h3', {}, t.name), el('span', { class: `badge ${t.status}` }, STATUS_LABEL[t.status] || t.status)),
-    t.tagline && el('div', { class: 'tagline' }, t.tagline),
+export function toolEntry(t) {
+  return el('article', { class: 'entry' },
+    el('span', { class: 'who' }, STATUS_LABEL[t.status] || t.status),
+    el('h3', {}, el('span', {}, t.name)),
+    t.tagline && el('p', {}, t.tagline),
     t.description && el('p', {}, t.description),
     t.features?.length && el('ul', {}, t.features.map((f) => el('li', {}, f))),
     (t.link_url || t.demo_url) && el('div', { class: 'actions' },
-      t.demo_url && el('a', { href: t.demo_url, target: '_blank', rel: 'noopener' }, 'Watch demo →'),
-      t.link_url && el('a', { href: t.link_url, target: '_blank', rel: 'noopener' }, 'Learn more →')));
+      t.demo_url && el('a', { href: t.demo_url, target: '_blank', rel: 'noopener' }, 'Watch the demo'),
+      t.link_url && el('a', { href: t.link_url, target: '_blank', rel: 'noopener' }, 'Learn more')));
 }
 
 // ---------- Profile photo ----------
@@ -110,37 +99,36 @@ if (photoBoxes.length) {
     photoBoxes.forEach((box) => {
       const img = el('img', { src: url, alt: 'Jonathan G. Savich', loading: 'eager' });
       img.addEventListener('load', () => box.classList.add('has-photo'));
-      box.replaceChildren(img);
+      const holder = box.querySelector('.monogram');
+      if (holder) holder.replaceWith(img); else box.append(img);
     });
   }).catch(console.error);
 }
 
 // ---------- Boot ----------
-const RENDER = {
-  'articles:compact': articleCard, 'articles:full': articleRow,
-  'videos:compact': videoCard, 'videos:full': videoCard,
-  'ai_tools:compact': toolCard, 'ai_tools:full': toolCard,
-};
+const RENDER = { articles: articleRow, videos: videoCard, ai_tools: toolEntry };
 const EMPTY = {
   articles: 'Articles are on the way.', videos: 'Videos are on the way.', ai_tools: 'Tool write-ups are on the way.',
 };
 
 for (const box of document.querySelectorAll('[data-feed]')) {
   const table = box.dataset.feed;
-  const variant = box.dataset.variant || 'compact';
-  const render = RENDER[`${table}:${variant}`];
+  const render = RENDER[table];
   load(table, Number(box.dataset.limit) || 0)
     .then((all) => {
       const rows = box.dataset.audience ? all.filter((r) => (r.audience || 'lawyer') === box.dataset.audience) : all;
       if (!rows.length) {
-        // On the home page, hide a section until it has content.
-        if (variant === 'compact') { const sec = box.closest('section'); if (sec) sec.hidden = true; return; }
-        box.replaceChildren(empty(box.dataset.empty || EMPTY[table])); return;
+        // Optional feeds add to what is already on the page, so none is fine.
+        if (!('optional' in box.dataset)) box.replaceChildren(empty(box.dataset.empty || EMPTY[table]));
+        return;
       }
+      // Home page sections stay hidden until they have something to show.
+      const sec = box.closest('section[hidden]');
+      if (sec) sec.hidden = false;
       box.replaceChildren(...rows.map(render));
     })
     .catch((err) => {
       console.error(err);
-      box.replaceChildren(empty('This section could not load right now. Please try again shortly.'));
+      if (!('optional' in box.dataset)) box.replaceChildren(empty('This section could not load right now. Please try again shortly.'));
     });
 }

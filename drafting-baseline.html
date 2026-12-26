@@ -8,20 +8,18 @@
   <meta property="og:title" content="The Drafting Baseline | Jonathan G. Savich">
   <meta property="og:description" content="How the drafting baseline of a law firm’s AI drafting system works: the firm’s own drafting rules come first, and an independent objectivity agent checks every draft. Plus the supplemental drafting and review tools built on it.">
   <meta property="og:type" content="website">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%231b2a41'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='32' text-anchor='middle' fill='%23f3e9d2'%3EJS%3C/text%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%230a2a5c' d='M0 0h64v64H0z'/%3E%3Cpath fill='%23fff' d='M32.0%208.5L37.8%2026.5L56.7%2026.5L41.4%2037.6L47.3%2055.5L32.0%2044.4L16.7%2055.5L22.6%2037.6L7.3%2026.5L26.2%2026.5z'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/franklin.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Page-to-page transitions: inline, because browsers check for this before the stylesheet is ready. -->
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
   <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="index.html">
-        <span class="brand-mark" aria-hidden="true">JS</span>
-        <span class="brand-name">Jonathan G. Savich<small>Attorney at Law</small></span>
-      </a>
+      <a class="brand" href="index.html">Jonathan G. Savich<small>Attorney at Law</small></a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav class="nav" id="site-nav" aria-label="Main">
         <a href="index.html#about">About</a>
@@ -34,52 +32,52 @@
   </header>
 
   <main id="main">
-    <section class="page-hero">
-      <div class="wrap">
-        <p class="eyebrow"><a href="ai-tools.html#for-lawyers">AI Tools</a> · Pro tool for lawyers</p>
+    <section class="flag page-hero">
+      <div class="canton">
+        <p class="crumb"><a href="ai-tools.html#for-lawyers">AI Tools</a>, for lawyers</p>
         <h1>The Drafting Baseline</h1>
         <p class="lede">The core of an AI drafting system built for a law firm. Whenever the AI writes or changes legal language, the firm’s own rules come first, and an independent objectivity agent checks the result before an attorney sees it. A set of supplemental drafting and review tools runs on the same baseline.</p>
-        <div class="tool-switch filters ls-jump" role="group" aria-label="Jump to">
+        <nav class="filters" aria-label="On this page">
           <a class="chip" href="#baseline">How the baseline works</a>
-          <a class="chip" href="#tools">Supplemental drafting and review tools</a>
-        </div>
+          <a class="chip" href="#tools">Drafting and review tools</a>
+        </nav>
       </div>
     </section>
 
     <section class="section" id="baseline">
       <div class="wrap">
-        <div class="ls-head">
+        <div class="head">
           <h2>How the baseline works</h2>
-          <p>Whenever the AI writes or changes legal language, in a firm tool or in plain chat, the same six steps run in the same order. Nobody has to ask for them, and no step runs twice.</p>
+          <p class="lede">Whenever the AI writes or changes legal language, in a firm tool or in plain chat, the same six steps run in the same order. Nobody has to ask for them, and no step runs twice.</p>
         </div>
-        <ol class="ls-flow">
-          <li class="ls-key"><b>1. Firm rules</b><span>The firm’s drafting rules, and the client’s own rules, are read and followed first.</span></li>
+        <ol class="steps-run">
+          <li><b>1. Firm rules</b><span>The firm’s drafting rules, and the client’s own rules, are read and followed first.</span></li>
           <li><b>2. Client context</b><span>The client’s file is read only when the wording needs a fact or a past decision.</span></li>
           <li><b>3. The look</b><span>The form library, the client’s documents, model forms and the law, weighed as references.</span></li>
           <li><b>4. House style</b><span>Anything the AI words itself is written to the firm’s style guide.</span></li>
-          <li class="ls-key"><b>5. Objectivity agent</b><span>A separate agent reads the result cold and checks it against the request.</span></li>
+          <li><b>5. Objectivity agent</b><span>A separate agent reads the result cold and checks it against the request.</span></li>
           <li><b>6. Sourcing</b><span>Every passage is tagged with where it came from, until an attorney checks it.</span></li>
         </ol>
 
-        <div class="grid grid-2 ls-split">
+        <div class="split tint-doc">
           <div>
             <h3>Proprietary drafting rules</h3>
             <p>A drafter makes dozens of calls a document doesn’t force, such as which law governs, whether a cure period is offered or whether a release is mutual. Most firms keep those calls in a partner’s head. Here each one is written down once as a binary rule that a draft either follows or doesn’t, and it is followed in every draft after that, by every seat.</p>
-            <ul class="ls-points">
+            <ul class="points">
               <li><b>Firm-wide and by document type.</b> One page covers the whole firm, and each folder of the form library has its own page, such as NDAs or board consents.</li>
               <li><b>Client rules on top.</b> A standing call for one client outranks the firm rule for that client.</li>
               <li><b>Saved the moment it’s made.</b> When an attorney says “we always…”, the rule is filed on the right page with its reason.</li>
               <li><b>A clear order of authority.</b> The attorney’s instruction comes first, then a rule in force, then text taken word for word from a source, then house style.</li>
             </ul>
           </div>
-          <figure class="ls-paper">
+          <figure class="doc">
             <figcaption>Drafting Rules – NDAs <span>sample page</span></figcaption>
             <h4>Rules</h4>
-            <ol class="ls-rules">
-              <li><code>R-1</code> The governing law and forum are Delaware unless the attorney says otherwise.</li>
-              <li><code>R-2</code> The cure period for a breach is the same for both parties.</li>
-              <li><code>R-3</code> Residuals clauses are never offered on the firm’s paper.</li>
-              <li><code>R-4</code> Affiliates may receive information only if bound by terms at least as protective.</li>
+            <ol>
+              <li><code>R-1</code><span>The governing law and forum are Delaware unless the attorney says otherwise.</span></li>
+              <li><code>R-2</code><span>The cure period for a breach is the same for both parties.</span></li>
+              <li><code>R-3</code><span>Residuals clauses are never offered on the firm’s paper.</span></li>
+              <li><code>R-4</code><span>Affiliates may receive information only if bound by terms at least as protective.</span></li>
             </ol>
             <h4>Rationale and commentary</h4>
             <p>R-3: a residuals clause lets the other side use what its people remember, which defeats the agreement for a technology client.</p>
@@ -88,45 +86,51 @@
           </figure>
         </div>
 
-        <div class="grid grid-2 ls-split">
+        <div class="split tint-doc">
           <div>
             <h3>The objectivity agent</h3>
             <p>The session that wrote a draft leans toward its own sources. So once the draft is written, a separate agent reads it cold. It has no library, no form, no style guide and no idea how the text was built, only what the attorney asked for and the document itself.</p>
-            <ul class="ls-points">
+            <ul class="points">
               <li><b>Errors of substance only.</b> It looks for provisions that don’t work as written, conflicting terms, missing mechanics, numbers that don’t reconcile, or wording carried over from a different kind of deal.</li>
               <li><b>Contradictions above all.</b> It checks every page, exhibits and signature blocks included, for anything an edit left inconsistent.</li>
               <li><b>It never overrides the attorney.</b> It can replace only wording the AI drafted, as a tracked change the attorney can reject. It never touches the attorney’s words or text taken from a source.</li>
               <li><b>Signed, so it can be filtered.</b> Its changes and flags carry its own name, so an attorney can see the second read at a glance.</li>
             </ul>
           </div>
-          <figure class="ls-doc">
+          <figure class="doc">
             <figcaption>What the agent leaves in the Word file</figcaption>
-            <p><strong>9. Remedies.</strong> (b) the other party fails to cure a material breach within <del>thirty (30)</del><ins>ten (10)</ins> days after written notice of it.<span class="ls-cmt ls-agent"><b>AI Objectivity Agent:</b> §9(a) gives ten days for the parallel default, so a thirty-day cure here conflicts with it. Conformed to ten days.</span></p>
-            <p><strong>12. Notices.</strong> Notices go to the addresses on the signature page.<span class="ls-cmt ls-flag"><b>AI Objectivity Agent – Flag:</b> The signature page has no address block for either party, so this mechanic can’t be used as written.</span></p>
+            <div class="clause">
+              <p><b>9. Remedies.</b> (b) the other party fails to cure a material breach within <del>thirty (30)</del><ins>ten (10)</ins> days after written notice of it.</p>
+              <aside class="cmt"><b>AI Objectivity Agent</b>§9(a) gives ten days for the parallel default, so a thirty-day cure here conflicts with it. Conformed to ten days.</aside>
+            </div>
+            <div class="clause">
+              <p><b>12. Notices.</b> Notices go to the addresses on the signature page.</p>
+              <aside class="cmt"><b>AI Objectivity Agent: flag</b>The signature page has no address block for either party, so this mechanic can’t be used as written.</aside>
+            </div>
           </figure>
         </div>
       </div>
     </section>
 
-    <section class="section ls-alt" id="tools">
+    <section class="section on-tint" id="tools">
       <div class="wrap">
-        <div class="ls-head">
+        <div class="head">
           <h2>Supplemental drafting and review tools</h2>
-          <p>On top of the baseline sits a set of tools for specific jobs. The drafting tools run the same six steps themselves, so a draft gets the firm’s rules and the objectivity agent whichever way it was made. The review tools check finished work before it leaves the attorney’s hands.</p>
+          <p class="lede">On top of the baseline sits a set of tools for specific jobs. The drafting tools run the same six steps themselves, so a draft gets the firm’s rules and the objectivity agent whichever way it was made. The review tools check finished work before it leaves the attorney’s hands.</p>
         </div>
-        <div class="grid grid-2 ls-tools">
-          <div class="card">
+        <div class="grid grid-2">
+          <div class="block">
             <h3>Drafting tools</h3>
-            <ul class="ls-points">
+            <ul class="points">
               <li><b>Library drafter.</b> Builds a client’s document from the firm’s own form library, pulling each deal value from the client’s documents with its source, and shows the options before writing a word.</li>
               <li><b>New draft.</b> For a document the library has no form for, built section by section with a source and a reason on each.</li>
               <li><b>Inline edit.</b> Turns an attorney’s bracketed instructions and Word comments into tracked changes, each with a source comment.</li>
               <li><b>Template filler.</b> Fills a set of templates from one form, so a shared value is entered once.</li>
             </ul>
           </div>
-          <div class="card">
+          <div class="block">
             <h3>Review tools</h3>
-            <ul class="ls-points">
+            <ul class="points">
               <li><b>Quality check.</b> Grammar as tracked changes and house-style points as comments, before a draft reaches the reviewing partner.</li>
               <li><b>Final review.</b> Every check on the firm’s own review checklist answered with cited evidence, plus a sweep for critical errors.</li>
               <li><b>Open review and source review.</b> A cold read for errors of substance, and a source-by-source check of what the draft relied on.</li>
@@ -134,16 +138,17 @@
             </ul>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="cta-band" style="border-radius:14px;margin-top:56px;padding:48px 0">
-          <div class="wrap">
-            <div>
-              <h2>Want this in your firm?</h2>
-              <p>I set it up on a firm’s own form library and drafting rules, and help write the AI policy around it.</p>
-            </div>
-            <a class="btn" href="work-with-me.html?area=ai_governance">Talk about your firm</a>
-          </div>
+    <section class="closing on-red">
+      <div class="big-star" aria-hidden="true"></div>
+      <div class="wrap">
+        <div>
+          <h2>Want this in your firm?</h2>
+          <p>I set it up on a firm’s own form library and drafting rules, and help write the AI policy around it.</p>
         </div>
+        <a class="btn" href="work-with-me.html?area=ai_governance">Talk about your firm</a>
       </div>
     </section>
   </main>
@@ -152,12 +157,11 @@
     <div class="wrap">
       <div class="footer-grid">
         <div>
-          <h4>Jonathan G. Savich</h4>
-          <p>Attorney licensed in Texas. Corporate and startup law, constitutional law, general practice, and legal AI.</p>
-          <p><a href="work-with-me.html">Start an inquiry →</a></p>
+          <p class="footer-name">Jonathan G. Savich</p>
+          <p>Attorney licensed in Texas. Corporate and startup law, constitutional law, and legal AI.</p>
         </div>
         <div>
-          <h4>Explore</h4>
+          <h2>Explore</h2>
           <ul>
             <li><a href="media.html#writing">Writing</a></li>
             <li><a href="media.html#videos">Videos</a></li>
@@ -166,7 +170,7 @@
           </ul>
         </div>
         <div>
-          <h4>Elsewhere</h4>
+          <h2>Elsewhere</h2>
           <ul data-social></ul>
         </div>
       </div>
@@ -178,5 +182,6 @@
     </div>
   </footer>
   <script type="module" src="assets/js/layout.js"></script>
+  <script type="module" src="assets/js/flag.js"></script>
 </body>
 </html>
