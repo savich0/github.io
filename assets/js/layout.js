@@ -26,6 +26,26 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   document.querySelectorAll('.doc:has(del, .cmt)').forEach((doc) => { doc.classList.add('pre'); seen.observe(doc); });
 }
 
+// Copy buttons beside commands and addresses
+for (const line of document.querySelectorAll('.copy')) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = 'Copy';
+  const code = line.querySelector('code');
+  button.setAttribute('aria-label', `Copy ${code.textContent}`);
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      button.textContent = 'Copied';
+    } catch {
+      getSelection().selectAllChildren(code); // clipboard blocked: leave it selected
+      button.textContent = 'Selected';
+    }
+    setTimeout(() => { button.textContent = 'Copy'; }, 2000);
+  });
+  line.append(button);
+}
+
 // Footer year
 document.querySelectorAll('[data-year]').forEach((n) => { n.textContent = new Date().getFullYear(); });
 

@@ -187,6 +187,10 @@ ul, ol { margin: 0; padding: 0; }
 .doc ins { text-decoration: none; color: var(--red-deep); border-bottom: 2px solid var(--red); margin-left: .3em; transition: opacity .3s .95s; }
 .doc.pre del { background-size: 0% 2px; }
 .doc.pre ins, .doc.pre .cmt { opacity: 0; }
+.doc dl { margin: 0; display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: 12px 20px; }
+.doc dt { font: 600 1rem/1.75 var(--sans); }
+.doc dd { margin: 0; }
+@media (max-width: 480px) { .doc dl { grid-template-columns: minmax(0, 1fr); gap: 0; } .doc dd { margin-bottom: 14px; } }
 .clause { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 10px 34px; padding-block: 18px; }
 .cmt { position: relative; align-self: start; font: 400 .95rem/1.5 var(--sans); padding: 10px 14px; background: var(--blue-light); transition: opacity .5s 1.3s; }
 .cmt::before { content: ""; position: absolute; right: 100%; top: 22px; width: 34px; border-top: 1px dashed var(--red); }
@@ -216,8 +220,26 @@ a.entry:hover h3 span, .entry:has(a:hover) h3 span { background-size: 100% 3px; 
 .entry-wide p { align-self: end; font: 400 1.15rem/1.5 var(--serif); }
 @media (max-width: 860px) { .entry-wide { grid-template-columns: minmax(0, 1fr); } .entry-wide p { margin-top: 16px; } }
 
+/* Savi: what to say, and what comes back */
+.asks { margin: 0; }
+.asks div { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 10px 6vw; align-items: baseline; padding: 28px 0; border-top: 1px solid var(--ink); }
+.asks div:last-child { border-bottom: 1px solid var(--ink); }
+.asks dt { font: 400 clamp(1.6rem, 2.9vw, 2.7rem)/1.12 var(--serif); letter-spacing: -.03em; text-indent: -.42em; padding-left: .42em; }
+.asks dd { margin: 0; }
+@media (max-width: 860px) { .asks div { grid-template-columns: minmax(0, 1fr); } }
+.install { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 6vw; align-items: start; }
+.install h3 { margin-bottom: 20px; }
+.install p + h3 { margin-top: 44px; }
+@media (max-width: 860px) { .install { grid-template-columns: minmax(0, 1fr); } }
+.copy { display: flex; align-items: stretch; margin: 10px 0 0; background: var(--white); }
+.copy code { flex: 1; min-width: 0; padding: 14px 16px; font: 400 .98rem/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+.copy button { flex: none; min-width: 84px; font: 600 1rem var(--sans); color: var(--ink); background: var(--blue); border: 0; cursor: pointer; }
+.copy button:hover { background: var(--ink); color: var(--white); }
+.notice.before { background: var(--white); margin-top: clamp(40px, 5vw, 72px); max-width: 60em; }
+.notice.before p:last-child { margin: 0; }
+
 /* Definitions, set the way a contract sets them */
-.definitions { margin: 0; display: grid; gap: clamp(20px, 2.4vw, 34px); max-width: 60em; }
+.definitions { margin: 0; display: grid; gap: clamp(20px, 2.4vw, 34px); max-width: 60em; margin-bottom: clamp(44px, 5vw, 76px); }
 .definitions div { font: 400 clamp(1.25rem, 2vw, 1.8rem)/1.42 var(--serif); letter-spacing: -.01em; }
 .definitions dt, .definitions dd { display: inline; margin: 0; }
 .definitions dt { font-weight: 700; }
@@ -315,7 +337,7 @@ a.entry:hover h3 span, .entry:has(a:hover) h3 span { background-size: 100% 3px; 
 .points li { padding: 14px 0; border-top: 1px solid var(--rule); }
 .points b { font-weight: 600; }
 .on-tint { background: var(--blue-light); }
-.tint-doc .doc { background: var(--blue-light); }
+.doc.tint, .tint-doc .doc { background: var(--blue-light); }
 .tint-doc .cmt { background: var(--white); }
 
 /* The six steps, joined by a line that fills as you read */

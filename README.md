@@ -7,7 +7,7 @@ A fast static site with a Supabase back end.
 | Home | `index.html` | Redlined headline, practice areas, latest articles/videos, tools, bio, and a one-sentence start to an inquiry |
 | Media | `media.html` | Articles and videos with All / Writing / Videos filters and search |
 | AI Tools | `ai-tools.html` | Legal AI tools in two sections: For clients, and Pro tools for lawyers |
-| Savi | `savi.html` | Client tool page: what Savi does and what it sends. Marked in development |
+| Savi | `savi.html` | Client tool page: what to ask Savi, how to install it, and what it sends. Keep it in step with [savi-plugin](https://github.com/savich0/savi-plugin) |
 | Drafting Baseline | `drafting-baseline.html` | Pro tool page: how the drafting baseline works (firm drafting rules, objectivity agent) and the supplemental drafting and review tools |
 | Work With Me | `work-with-me.html` | Client inquiry form with conflict-check fields and disclaimers. Savi links here, so keep the path |
 | Admin | `admin.html` | Private: sign in to post content and read or triage inquiries |
