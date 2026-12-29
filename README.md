@@ -51,7 +51,7 @@ Go to `https://your-domain/admin.html`, sign in, and use the tabs:
 - **Articles**: title, journal, citation, date, abstract, topics, PDF upload and/or a publisher/SSRN link.
 - **Videos**: paste the video link and choose the platform.
 - **AI Tools**: name, who it’s for (client-facing or pro tool for lawyers), summary, status, features (one per line), demo and product links.
-- **Profile photo**: upload your headshot; it replaces the initials inside the ring of thirteen stars on the home page.
+- **Profile photo**: the photo inside the ring of thirteen stars on the home page is in `assets/img`. Upload another here to replace it; remove that one and the original comes back.
 - **Inquiries**: every form submission, with status (new → contacted → conflict check → engaged/declined/closed) and private notes.
 
 Nothing appears publicly until **Show on the site** is ticked.
