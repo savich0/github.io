@@ -321,9 +321,9 @@ a.entry:hover h3 span, .entry:has(a:hover) h3 span { background-size: 100% 3px; 
 .about-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 56px 7vw; align-items: start; }
 .about-copy h2 { margin-bottom: 26px; }
 .portrait { position: relative; overflow: clip; margin: 0; width: 100%; max-width: 560px; aspect-ratio: 1; display: grid; place-items: center; }
-.portrait .ring { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--white); background: var(--blue); border-radius: 50%; }
+.portrait .ring { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--white); background: radial-gradient(closest-side, var(--blue) calc(100% - 1px), transparent); }
 .portrait .monogram, .portrait > img { width: 64%; position: relative; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: var(--red); }
-.portrait > img { object-fit: cover; object-position: center 25%; }
+.portrait > img { height: auto; background: none; object-fit: cover; object-position: center 25%; }
 .portrait .monogram { font: 800 clamp(3.4rem, 8vw, 7rem)/1 var(--sans); letter-spacing: -.07em; color: var(--white); }
 @media (min-width: 861px) { .about-grid .portrait { position: sticky; top: calc(var(--bar) + 32px); } }
 @media (max-width: 860px) { .about-grid { grid-template-columns: minmax(0, 1fr); } .about-grid .portrait { max-width: 360px; } }

@@ -108,7 +108,7 @@ if (photoBoxes.length) {
     photoBoxes.forEach((box) => {
       const img = el('img', { src: url, alt: 'Jonathan G. Savich', loading: 'eager' });
       img.addEventListener('load', () => box.classList.add('has-photo'));
-      const holder = box.querySelector('.monogram');
+      const holder = box.querySelector('img, .monogram');
       if (holder) holder.replaceWith(img); else box.append(img);
     });
   }).catch(console.error);
