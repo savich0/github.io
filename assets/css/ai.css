@@ -1,0 +1,209 @@
+/* ==========================================================
+   Savich: the AI pages
+
+   Loaded after site.css, on the AI pages only. The rest of the
+   site is paper, flag and a lawyer. This side is white ground,
+   black type and one signal blue: the flag's blue with the
+   light turned all the way up.
+
+   Three voices:
+   - Geist       everything that explains
+   - Geist Mono  a condition, which is either met or not met
+   - Schola      words written by people, as on the law pages
+
+   A filled square always means "met". An empty one means "not met".
+   ========================================================== */
+@font-face { font-family: Geist; src: url(../fonts/geist.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url(../fonts/geist-mono.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@property --cell { syntax: "<percentage>"; inherits: false; initial-value: 100%; }
+
+:root {
+  --signal: #1238ff;
+  --ink: #0c0d10;
+  --ink-2: #565b64;
+  --night: #0c0d10;
+  --rule: rgb(12 13 16 / .15);
+  /* site.css names its colours after the flag; here they all become ink, signal or grey. */
+  --blue: var(--signal);
+  --red: var(--signal);
+  --red-deep: #0b24b0;
+  --sky: #e2e4e8;
+  --sky-light: #f4f5f7;
+  --human: Schola, "Century Schoolbook", Georgia, serif;
+  --sans: Geist, "Helvetica Neue", Arial, sans-serif;
+  --serif: var(--sans);
+  --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+h1, h2, h3, h4 { font-weight: 500; letter-spacing: -.04em; }
+h1 { font-size: clamp(2.8rem, 5.6vw, 5.6rem); letter-spacing: -.055em; }
+h2 { font-size: clamp(2.2rem, 4.6vw, 4.3rem); letter-spacing: -.05em; }
+::selection { background: var(--signal); color: var(--white); }
+
+/* ---------- Header ---------- */
+.brand { font-weight: 600; white-space: nowrap; }
+.nav a { white-space: nowrap; }
+@media (min-width: 861px) and (max-width: 1060px) { .nav a:not(.btn) { font-size: .94rem; } }
+.nav a.to-law:not(.btn) { font: 600 .97rem/1 Franklin, "Helvetica Neue", Arial, sans-serif; padding: 11px 14px; border: 5px solid; border-image: repeating-linear-gradient(-45deg, #c8102e 0 7px, #fff 7px 14px, #0a2a5c 14px 21px, #fff 21px 28px) 5; background: #fffdf8; color: #0b1f41; }
+.nav a.to-law:not(.btn)::after { display: none; }
+@media (max-width: 860px) {
+  .nav a:not(.btn) { font: 500 1.7rem/1.25 var(--sans); }
+  .nav a.to-law:not(.btn) { font: 600 1.15rem/1 Franklin, sans-serif; margin-top: 18px; align-self: flex-start; }
+}
+
+/* ---------- Buttons: plain and square ---------- */
+.btn { --point: 0px; padding-inline: 22px; font-weight: 500; }
+.btn:hover { --point: 0px; }
+.btn::before { clip-path: none; border-radius: 6px; background: var(--ink); }
+.btn:hover::before { background: var(--signal); }
+.btn-sm { padding-inline: 16px; }
+.btn-ghost::before { background: var(--sky); }
+.btn-ghost:hover { color: var(--white); }
+.on-red .btn:hover { color: var(--white); }
+.on-red .btn:hover::before { background: var(--ink); }
+
+/* ---------- Opening ---------- */
+.lab { position: relative; isolation: isolate; overflow: clip; background: var(--sky-light); display: grid; align-items: center; min-height: calc(min(100svh, 940px) - var(--bar)); }
+.lab canvas { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; }
+.lab-copy { padding: clamp(40px, 6vw, 90px) var(--gutter) clamp(40px, 6vw, 90px) var(--edge); width: min(100%, 52vw); }
+.lab h1 { max-width: 8.5em; margin-bottom: 28px; }
+.lab .lede { margin: 0; max-width: 29em; }
+.lab .filters { margin-top: 32px; }
+.lab .crumb { margin-bottom: 18px; color: var(--ink-2); }
+@media (max-width: 860px) {
+  .lab { min-height: 0; align-items: start; padding-bottom: min(112vw, 620px); }
+  .lab-copy { width: 100%; padding-bottom: 0; }
+  .lab canvas { top: auto; height: min(112vw, 620px); }
+}
+.lab-sub { min-height: min(62svh, 600px); }
+.lab-sub .lab-copy { width: min(100%, 64vw); }
+.lab-sub h1 { max-width: 11em; }
+@media (max-width: 860px) {
+  .lab-sub { min-height: 0; padding-bottom: 132px; }
+  .lab-sub .lab-copy { width: 100%; }
+  .lab-sub canvas { height: 108px; }
+}
+.chip { font-weight: 500; }
+
+/* How far along something is: a square that is filled, half filled or empty */
+.stage { display: flex; align-items: center; gap: 10px; margin: 0 0 18px; font-weight: 500; }
+.stage::before { content: ""; width: 14px; height: 14px; border: 2px solid var(--signal); background: linear-gradient(var(--signal), var(--signal)) no-repeat 0 100% / 100% var(--done, 0%); }
+.stage.half { --done: 50%; }
+.stage.full { --done: 100%; }
+
+/* ---------- AI-native contracts ---------- */
+.pitch { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px 6vw; align-items: end; margin-bottom: clamp(40px, 5vw, 72px); }
+.pitch p:not(.stage) { max-width: 35em; }
+.pitch p:last-child { margin: 0; }
+@media (max-width: 860px) { .pitch { grid-template-columns: minmax(0, 1fr); } }
+
+.trial { margin: 0; border: 1px solid var(--ink); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); }
+.trial > * { padding: clamp(22px, 2.8vw, 44px); }
+.trial h3 { font-size: 1.15rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.3; margin-bottom: 18px; }
+.trial .said { grid-column: 1; grid-row: 2; background: #fffdf8; font: 400 clamp(1.2rem, 1.75vw, 1.6rem)/1.5 var(--human); }
+.trial .said p { margin: 0 0 20px; }
+.trial mark { background: none; color: inherit; border-bottom: 2px dotted currentColor; }
+.trial .argue { list-style: none; font-size: 1.12rem; line-height: 1.45; font-style: italic; display: grid; gap: 6px; min-height: 5.8em; align-content: start; margin: 0; }
+.trial .exact { grid-column: 2; grid-row: 2; border-left: 1px solid var(--ink); }
+.terms { list-style: none; }
+.terms li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 2px 14px; padding: 13px 10px; margin-inline: -10px; border-top: 1px solid var(--rule); transition: background-color .2s; }
+.terms li::before { content: ""; width: 16px; height: 16px; margin-top: 4px; border: 2px solid var(--signal); background: var(--signal); transition: background-color .25s; }
+.terms li[data-met="no"]::before { background: transparent; border-color: var(--ink); }
+.terms b { font: 500 .98rem/1.5 var(--mono); letter-spacing: -.02em; }
+.terms span { grid-column: 2; font-size: .97rem; line-height: 1.45; color: var(--ink-2); }
+.terms li[data-met="no"] span { color: var(--ink); font-weight: 500; }
+.trial:has([data-term="a"]:hover) [data-of="a"], .trial:has([data-term="b"]:hover) [data-of="b"],
+.trial:has([data-term="c"]:hover) [data-of="c"], .trial:has([data-term="d"]:hover) [data-of="d"] { background: var(--sky-light); }
+.trial .happened { grid-column: 1 / -1; grid-row: 1; border-bottom: 1px solid var(--ink); background: var(--sky-light); }
+.knobs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 3vw; align-items: start; }
+.knob label { display: flex; justify-content: space-between; gap: 10px; font-weight: 500; font-size: 1rem; line-height: 1.3; }
+.knob output { font: 500 1rem/1.3 var(--mono); white-space: nowrap; }
+.knob input[type="range"] { appearance: none; width: 100%; height: 44px; min-height: 0; margin: 0; padding: 0; border: 0; background: linear-gradient(var(--ink), var(--ink)) no-repeat 0 50% / 100% 2px; cursor: pointer; }
+.knob input[type="range"]::-webkit-slider-thumb { appearance: none; width: 22px; height: 22px; border: 0; border-radius: 0; background: var(--signal); }
+.knob input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border: 0; border-radius: 0; background: var(--signal); }
+.knob .check { justify-content: flex-start; align-items: center; min-height: 44px; margin-top: 6px; cursor: pointer; }
+.knob .check input { appearance: none; width: 22px; height: 22px; min-height: 0; margin: 0; padding: 0; border: 2px solid var(--ink); background: var(--white); cursor: pointer; }
+.knob .check input:checked { background: var(--signal); border-color: var(--signal); }
+.trial .result { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 16px 0; align-items: center; background: var(--signal); color: var(--white); }
+.result .sum { font: 500 clamp(2.4rem, 5vw, 4.6rem)/1 var(--sans); letter-spacing: -.055em; font-variant-numeric: tabular-nums; margin: 0; }
+.result .sum small { display: block; font: 500 1.05rem/1.4 var(--sans); letter-spacing: -.01em; margin-bottom: 10px; }
+.result .math { margin: 0; padding-left: clamp(22px, 2.8vw, 44px); font: 400 .98rem/1.7 var(--mono); letter-spacing: -.02em; list-style: none; min-height: 6.8em; align-content: center; }
+.result .math li { display: flex; justify-content: space-between; gap: 20px; }
+.result .math span + span { white-space: nowrap; }
+.trial-note { margin: 16px 0 0; font-size: .95rem; color: var(--ink-2); max-width: 46em; }
+@media (max-width: 900px) {
+  .trial, .trial .result { grid-template-columns: minmax(0, 1fr); }
+  .trial .said, .trial .exact { grid-column: 1; grid-row: auto; }
+  .trial .exact { border: 0; border-top: 1px solid var(--ink); }
+  .knobs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 28px; }
+  .result .math { padding: 0; min-height: 0; }
+}
+@media (max-width: 560px) { .knobs { grid-template-columns: minmax(0, 1fr); gap: 8px; } }
+
+/* From words to code to conditions */
+.forms { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 4vw; margin-top: clamp(64px, 8vw, 120px); }
+.forms svg { display: block; width: 100%; max-width: 250px; height: auto; margin-bottom: 24px; }
+.forms b { display: block; font: 500 clamp(1.5rem, 2.1vw, 2rem)/1.1 var(--sans); letter-spacing: -.04em; margin-bottom: 10px; }
+.forms span { display: block; max-width: 26em; }
+@media (max-width: 860px) { .forms { grid-template-columns: minmax(0, 1fr); } .forms svg { max-width: 180px; margin-bottom: 16px; } }
+
+.unanswered { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 32px 6vw; margin-top: clamp(64px, 8vw, 120px); }
+.unanswered h3 { font-size: clamp(1.7rem, 2.6vw, 2.5rem); }
+.unanswered dl { margin: 0; }
+.unanswered dl div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 4px 3vw; padding: 20px 0; border-top: 1px solid var(--ink); }
+.unanswered dl div:last-child { border-bottom: 1px solid var(--ink); }
+.unanswered dt { font-weight: 600; }
+.unanswered dd { margin: 0; }
+@media (max-width: 860px) { .unanswered, .unanswered dl div { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Tools ---------- */
+.tool { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 32px 6vw; align-items: start; border-top: 1px solid var(--ink); padding-top: 34px; }
+.tool .entry { border: 0; padding: 0; }
+.tool .entry h3 { font-size: clamp(2.4rem, 4.4vw, 4rem); letter-spacing: -.05em; margin: 0 0 18px; }
+.tool .who { margin: 0 0 12px; }
+@media (max-width: 1000px) { .tool { grid-template-columns: minmax(0, 1fr); } }
+.definitions { max-width: none; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px 4vw; }
+.definitions div { font-size: 1.0625rem; line-height: 1.55; letter-spacing: 0; }
+.definitions dt { display: block; font: 500 1.5rem/1.2 var(--sans); letter-spacing: -.035em; margin-bottom: 8px; }
+.definitions dd { display: block; }
+@media (max-width: 860px) { .definitions { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Parts shared with the law pages ---------- */
+.note::before { width: 8px; height: 8px; top: .5em; }
+.doc:has(.clause) { font-family: var(--human); }
+.doc:has(.clause) b { font-weight: 700; }
+.cmt b { font-family: var(--sans); }
+.doc { border: 1px solid var(--rule); }
+.doc ol code, .copy code { font-family: var(--mono); letter-spacing: -.02em; }
+.asks dt { font-weight: 500; letter-spacing: -.045em; }
+.steps-run b { font-weight: 500; }
+.steps li::before { font-weight: 500; }
+.meter { flex-wrap: nowrap; }
+.meter i { flex: none; width: 16px; height: 16px; border: 2px solid var(--ink); background: none; }
+.meter[data-level] i:first-child, .meter[data-level="2"] i:nth-child(-n + 2), .meter[data-level="3"] i { background: var(--signal); border-color: var(--signal); }
+.meter[data-level="1"] span { color: var(--ink); }
+.rate-result .meter i { width: 24px; height: 24px; }
+.footer-name { font-weight: 500; letter-spacing: -.055em; }
+.site-footer { color: #b9bdc6; }
+
+/* ==========================================================
+   Motion
+   ========================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  /* Law pages arrive as stripes. These arrive as cells. */
+  ::view-transition-new(root) {
+    animation: cells .65s cubic-bezier(.5, 0, .2, 1) both;
+    mask: linear-gradient(90deg, #000 var(--cell), #0000 0) 0 0 / 40px 40px, linear-gradient(#000 var(--cell), #0000 0) 0 0 / 40px 40px;
+    mask-composite: intersect;
+  }
+  @keyframes cells { from { --cell: 0%; } to { --cell: 100%; } }
+
+  /* Coming from the envelope on the home page: the letter itself grows into
+     this page's opening. ai.js and the page's head set the class. */
+  .via-letter .lab { view-transition-name: letter; }
+  .via-letter::view-transition-new(root) { mask: none; animation: appear .3s .35s both; }
+  .via-letter::view-transition-group(letter) { animation-duration: .8s; background: var(--white); overflow: clip; }
+  .via-letter::view-transition-old(letter), .via-letter::view-transition-new(letter) { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
+  .via-letter::view-transition-old(letter) { object-fit: contain; animation-duration: .3s; }
+  .via-letter::view-transition-new(letter) { animation: appear .45s .35s both; }
+  @keyframes appear { from { opacity: 0; } }
+}

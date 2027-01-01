@@ -51,7 +51,7 @@
           <label><input type="radio" name="view" value="marked"><span>Redline</span></label>
           <label><input type="radio" name="view" value="clean" checked><span>Plain English</span></label>
         </fieldset>
-        <p class="lede">I’m a Texas-licensed attorney. I advise startups and small businesses on formation, governance and financing, take on constitutional matters, and build AI tools that help lawyers draft and review with confidence.</p>
+        <p class="lede">I’m a Texas-licensed attorney. I advise startups and small businesses on formation, governance and financing, and I take on constitutional matters.</p>
         <div class="hero-actions">
           <a class="btn" href="work-with-me.html">Start an inquiry</a>
           <a href="media.html">See my work</a>
@@ -149,37 +149,41 @@
       </div>
     </section>
 
-    <section class="section on-tint">
+    <section class="section on-tint mail">
       <div class="wrap">
-        <div class="section-head">
-          <h2>Tools I’ve built</h2>
-          <a href="ai-tools.html">All tools</a>
+        <div class="mail-copy">
+          <h2>There’s an AI side, too</h2>
+          <p class="lede">I build AI tools for clients and law firms, and I’m working out a contract that goes past plain language. That work looks nothing like this page, so it has its own.</p>
+          <a class="btn" href="ai-tools.html" data-open-mail>Open the envelope</a>
         </div>
-        <div class="tools-grid">
-          <div>
-            <a class="entry" href="savi.html">
-              <span class="who">For clients</span>
-              <h3><span>Savi</span></h3>
-              <p>An agent that collects the context of your legal matter and hands it to me. It works inside your own Claude, and nothing is sent until you say yes.</p>
-            </a>
-            <a class="entry" href="drafting-baseline.html">
-              <span class="who">For lawyers</span>
-              <h3><span>The Drafting Baseline</span></h3>
-              <p>Every AI draft follows the firm’s own drafting rules and is checked by an independent objectivity agent.</p>
-            </a>
-          </div>
-          <figure class="doc">
-            <figcaption>What the agent leaves in the Word file</figcaption>
-            <div class="clause">
-              <p><b>9. Remedies.</b> (b) the other party fails to cure a material breach within <del>thirty (30)</del><ins>ten (10)</ins> days after written notice of it.</p>
-              <aside class="cmt"><b>AI Objectivity Agent</b>§9(a) gives ten days for the parallel default, so a thirty-day cure here conflicts with it. Conformed to ten days.</aside>
-            </div>
-            <div class="clause">
-              <p><b>12. Notices.</b> Notices go to the addresses on the signature page.</p>
-              <aside class="cmt"><b>AI Objectivity Agent: flag</b>The signature page has no address block for either party, so this mechanic can’t be used as written.</aside>
-            </div>
-          </figure>
-        </div>
+        <a class="envelope" href="ai-tools.html" data-open-mail aria-hidden="true" tabindex="-1">
+          <span class="env">
+            <span class="env-lining"></span>
+            <span class="env-flap">
+              <svg class="env-inside" viewBox="0 0 620 250"><path d="M0 0h620L330 236q-20 16-40 0z"/></svg>
+              <svg class="env-outside" viewBox="0 0 620 250">
+                <defs>
+                  <pattern id="airmail" width="72" height="72" patternUnits="userSpaceOnUse" patternTransform="skewX(-35)"><path fill="#fffdf8" d="M0 0h72v72H0z"/><path fill="#c8102e" d="M0 0h20v72H0z"/><path fill="#0a2a5c" d="M36 0h20v72H36z"/></pattern>
+                </defs>
+                <clipPath id="flap"><path d="M0 0h620L330 236q-20 16-40 0z"/></clipPath>
+                <g clip-path="url(#flap)"><path fill="#fffdf8" d="M0 0h620v250H0z"/><path fill="none" stroke="#c8102e" stroke-width="30" stroke-dasharray="15 39" d="M0 0l300 244M620 0L320 244"/><path fill="none" stroke="#0a2a5c" stroke-width="30" stroke-dasharray="15 39" stroke-dashoffset="-27" d="M0 0l300 244M620 0L320 244"/></g>
+              </svg>
+              <span class="env-seal"></span>
+            </span>
+            <span class="env-letter">
+              <svg viewBox="0 0 87 87"><path fill="#1238ff" d="M0 0h21v21H0zM33 0h21v21H33zM66 33h21v21H66zM0 33h21v21H0zM33 66h21v21H33zM66 66h21v21H66z"/><path fill="none" stroke="#0c0d10" stroke-width="3" d="M67.500 1.500h18v18h-18zM34.500 34.500h18v18h-18zM1.500 67.500h18v18h-18z"/></svg>
+              <b>What I’m building with AI</b>
+              <span>AI-native contracts, Savi, The Drafting Baseline</span>
+            </span>
+            <svg class="env-pocket" viewBox="0 0 620 410">
+              <path fill="#f3eee2" d="M0 0l318 214L0 410z"/><path fill="#f3eee2" d="M620 0L302 214l318 196z"/>
+              <path fill="#d9d2c1" d="M0 410L286 198q24-17 48 0l286 212z"/>
+              <path fill="#fffdf8" d="M0 410L288 206q22-15 44 0l288 204z"/>
+              <path fill="url(#airmail)" d="M0 394h620v16H0zM0 0l16 11v399H0zM620 0l-16 11v399h16z"/>
+              <text x="310" y="318">Jonathan G. Savich</text><text x="310" y="346">Attorney at Law</text>
+            </svg>
+          </span>
+        </a>
       </div>
     </section>
 
