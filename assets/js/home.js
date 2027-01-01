@@ -162,3 +162,28 @@ const ask = document.querySelector('[data-ask]');
 ask?.addEventListener('submit', () => {
   try { sessionStorage.setItem('inquiry-name', ask.querySelector('#ask-name').value.trim()); } catch { /* storage blocked */ }
 });
+
+// The envelope: sealed until it comes into view, then it opens itself. A click
+// lets the letter out, and the AI page (see its head) grows out of that letter.
+const envelope = document.querySelector('.envelope');
+if (envelope && !still.matches) {
+  envelope.classList.add('is-sealed');
+  const seen = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    seen.disconnect();
+    setTimeout(() => envelope.classList.remove('is-sealed'), 250);
+  }, { threshold: 0.65 });
+  seen.observe(envelope);
+  for (const link of document.querySelectorAll('[data-open-mail]')) {
+    link.addEventListener('click', (e) => {
+      if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // a new tab: let it
+      e.preventDefault();
+      envelope.classList.remove('is-sealed');
+      envelope.classList.add('is-leaving');
+      try { sessionStorage.setItem('letter', Date.now()); } catch { /* storage blocked */ }
+      setTimeout(() => { location.href = link.href; }, 430);
+    });
+  }
+  // Coming back with the Back button, the letter is in the envelope again.
+  addEventListener('pageshow', (e) => { if (e.persisted) envelope.classList.remove('is-leaving'); });
+}

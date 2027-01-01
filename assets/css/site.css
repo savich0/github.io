@@ -16,6 +16,7 @@
 @font-face { font-family: Schola; src: url(../fonts/schola-regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: Schola; src: url(../fonts/schola-italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
 @font-face { font-family: Schola; src: url(../fonts/schola-bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: Geist; src: url(../fonts/geist.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: Franklin; src: url(../fonts/franklin.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
 
 @property --point { syntax: "<length>"; inherits: true; initial-value: 13px; }
@@ -279,6 +280,37 @@ a.entry:hover h3 span, .entry:has(a:hover) h3 span { background-size: 100% 3px; 
 .definitions dt, .definitions dd { display: inline; margin: 0; }
 .definitions dt { font-weight: 700; }
 
+/* ---------- The envelope: the way from this side of the site to the AI side ----------
+   Drawn open, so it reads without JavaScript. home.js seals it, opens it when it
+   comes into view, and on a click lets the letter out into the next page. */
+.mail { overflow: clip; }
+.mail .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 40px 6vw; align-items: center; }
+.mail h2 { margin-bottom: 22px; }
+.mail .lede { max-width: 27em; margin-bottom: 30px; }
+.envelope { display: block; container-type: inline-size; width: 100%; max-width: 560px; justify-self: end; color: var(--ink); text-decoration: none; }
+.env { display: block; position: relative; aspect-ratio: 620 / 655; perspective: 1500px; transform-style: preserve-3d; }
+.env > * { position: absolute; }
+.env svg { display: block; width: 100%; height: auto; }
+.env-lining { left: 0; right: 0; bottom: 0; height: 62.6%; background: var(--blue); filter: drop-shadow(0 18px 24px rgb(11 31 65 / .22)); }
+.env-flap { left: 0; right: 0; top: 37.4%; aspect-ratio: 620 / 250; transform-origin: 50% 0; transform: rotateX(180deg) translateZ(3px); transform-style: preserve-3d; transition: transform .9s cubic-bezier(.5, 0, .2, 1); }
+.env-flap > * { position: absolute; inset: 0; backface-visibility: hidden; }
+.env-inside { transform: rotateY(180deg); fill: var(--blue); }
+.env-outside text, .env-pocket text { font: 400 21px var(--serif); text-anchor: middle; fill: var(--ink); }
+.env-pocket text { font-style: italic; }
+.env-flap .env-seal { inset: auto auto -7% 50%; width: 15%; aspect-ratio: 1; margin-left: -7.5%; border-radius: 50%; background: var(--red); }
+.env-seal::before { content: ""; position: absolute; inset: 20%; background: var(--white); clip-path: var(--star); }
+.env-letter { left: 6%; right: 6%; bottom: 1%; height: 60%; transform: translate3d(0, -45%, 1px); background: var(--white); box-shadow: 0 2px 14px rgb(11 31 65 / .2); padding: 6.5cqw 6.5cqw 0; font: 400 3.1cqw/1.3 Geist, "Helvetica Neue", Arial, sans-serif; color: #0c0d10; transition: transform .9s .8s var(--ease); }
+.env-letter b { display: block; font-weight: 500; font-size: 7.2cqw; line-height: 1.02; letter-spacing: -.05em; max-width: 6.6em; margin-bottom: 2.6cqw; }
+.env-letter span { display: block; }
+.env .env-letter svg { position: absolute; right: 6.5cqw; top: 6.5cqw; width: 14cqw; }
+.env-pocket { left: 0; bottom: 0; transform: translateZ(2px); }
+.envelope.is-sealed :is(.env-flap, .env-letter) { transition: none; }
+.envelope.is-sealed .env-flap { transform: rotateX(0deg) translateZ(3px); }
+.envelope.is-sealed .env-letter { transform: translate3d(0, 0, 1px); }
+@media (hover: hover) { .envelope:not(.is-sealed, .is-leaving):hover .env-letter, .mail:has(.btn:hover) .envelope:not(.is-sealed, .is-leaving) .env-letter { transform: translate3d(0, -52%, 1px); transition: transform .5s var(--ease); } }
+.envelope.is-leaving .env-letter { transform: translate3d(0, -82%, 1px); transition: transform .42s cubic-bezier(.5, 0, .3, 1); view-transition-name: letter; }
+@media (max-width: 860px) { .mail .wrap { grid-template-columns: minmax(0, 1fr); } .envelope { justify-self: center; } }
+
 /* ---------- Writing, videos ---------- */
 .article-row { display: grid; grid-template-columns: 9em minmax(0, 1fr) auto; gap: 10px 4vw; padding: 34px 0; border-top: 1px solid var(--ink); }
 .article-row:last-child { border-bottom: 1px solid var(--ink); }
@@ -457,6 +489,7 @@ textarea { min-height: 160px; resize: vertical; }
 .rate { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 40px 6vw; align-items: start; }
 @media (max-width: 960px) { .rate { grid-template-columns: minmax(0, 1fr); } }
 .rate-q { border: 0; border-top: 1px solid var(--rule); margin: 0; padding: 14px 0 6px; }
+.rate-q .radio-group { clear: both; }
 .rate-q legend { float: left; width: 100%; padding: 0; font-weight: 600; margin-bottom: 4px; }
 .rate-actions { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin-top: 20px; }
 .rate-result { background: var(--white); padding: clamp(24px, 3vw, 40px); position: sticky; top: 24px; }

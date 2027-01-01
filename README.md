@@ -4,10 +4,10 @@ A fast static site with a Supabase back end.
 
 | Page | File | What it does |
 |---|---|---|
-| Home | `index.html` | Redlined headline, practice areas, latest articles/videos, tools, bio, and a one-sentence start to an inquiry |
+| Home | `index.html` | Redlined headline, practice areas, latest articles/videos, an envelope that opens into the AI pages, bio, and a one-sentence start to an inquiry |
 | Media | `media.html` | Articles and videos with All / Writing / Videos filters and search |
 | Law review article | `downstream-of-the-cross.html` | Working draft with its notes beside the text (`article.css`, `article.js`). Listed on Media and Home from `assets/js/hosted-articles.js`. Remove its `noindex` tag when it is final |
-| AI Tools | `ai-tools.html` | Legal AI tools in two sections: For clients, and Pro tools for lawyers |
+| AI Tools | `ai-tools.html` | What is being built with AI: the AI-native contracts concept with an example to try, then tools for clients and for lawyers |
 | Savi | `savi.html` | Client tool page: what to ask Savi, a document rating anyone can try, how to install it, and what it sends. Keep it in step with [savi-plugin](https://github.com/savich0/savi-plugin). The rating's rules are `assets/js/savi-rating-rules.js`, copied from savi-plugin's `rating.ts`: change them there and copy them again |
 | Drafting Baseline | `drafting-baseline.html` | Pro tool page: how the drafting baseline works (firm drafting rules, objectivity agent) and the supplemental drafting and review tools |
 | Work With Me | `work-with-me.html` | Client inquiry form with conflict-check fields and disclaimers. Savi links here, so keep the path |
@@ -66,8 +66,11 @@ The home page shows Recent articles and Talks & short videos only once something
 - **Headline**: the finished sentence is in `index.html`; the legalese it is cut from is `DRAFT` in `assets/js/home.js`. Change both together. On the first visit of a session the pen strokes through the legalese widen into the stripes of the flag.
 - **The flag**: a section with the class `flag` holding one `canton` (the blue block with the text). CSS draws it flat; `assets/js/flag.js` makes it move. `--rows` is the number of stripes, and `grid-template-rows` says how many the canton takes (keep that number odd, so white sits under the blue).
 - **Practice folders**: each `sheet` in `index.html` holds its own picture as inline SVG. The foot of a picture runs long on purpose, because the next folder's tab covers it.
+- **Two sides.** The law pages are paper, flag and a lawyer. The AI pages (`ai-tools.html`, `savi.html`, `drafting-baseline.html`) load `assets/css/ai.css` after `site.css`, which turns the same parts white, black and signal blue, and have their own header with a way back. On that side a filled square always means a condition is met and an empty one that it is not.
+- **The envelope** on the home page is drawn open, so it reads without JavaScript. `home.js` seals it, opens it when it comes into view, and on a click its letter grows into the opening of `ai-tools.html`.
+- **AI-native contracts** is a concept, and the page says so. The coffee delivery example is made up; its terms are in `ai-tools.html` and its arithmetic is `trial()` in `assets/js/ai.js`. Change both together.
 - **Motion** is the last block of `site.css`. All of it switches off for visitors who ask their device for reduced motion, and the pages read complete without JavaScript.
-- **Fonts** are served from `assets/fonts` (Libre Franklin, SIL Open Font License; TeX Gyre Schola, GUST Font License), so the site loads nothing from Google.
+- **Fonts** are served from `assets/fonts` (Libre Franklin, Geist and Geist Mono, SIL Open Font License; TeX Gyre Schola, GUST Font License), so the site loads nothing from Google.
 - The header and footer are repeated in each HTML file. Change one, change them all.
 
 ## 4. Email alert for new inquiries (installed)
