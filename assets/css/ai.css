@@ -11,7 +11,7 @@
    - Geist Mono  a condition, which is either met or not met
    - Schola      words written by people, as on the law pages
 
-   A filled square always means "met". An empty one means "not met".
+   A filled square always means done, met or in charge. An empty one means not.
    ========================================================== */
 @font-face { font-family: Geist; src: url(../fonts/geist.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: "Geist Mono"; src: url(../fonts/geist-mono.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
@@ -87,6 +87,12 @@ h2 { font-size: clamp(2.2rem, 4.6vw, 4.3rem); letter-spacing: -.05em; }
 /* How far along something is: a square that is filled, half filled or empty */
 .stage { display: flex; align-items: center; gap: 10px; margin: 0 0 18px; font-weight: 500; }
 .stage::before { content: ""; width: 14px; height: 14px; border: 2px solid var(--signal); background: linear-gradient(var(--signal), var(--signal)) no-repeat 0 100% / 100% var(--done, 0%); }
+.stage::before { flex: none; }
+.standing { list-style: none; margin: 34px 0 0; max-width: 34em; border-top: 1px solid var(--ink); }
+.standing .stage { margin: 0; padding: 13px 0; border-bottom: 1px solid var(--rule); flex-wrap: wrap; gap: 0 12px; font-weight: 400; text-decoration: none; }
+.standing b { font-weight: 600; margin-right: auto; }
+.standing a:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--signal); }
+.lab-sub .stage { margin: 0 0 20px; }
 .stage.half { --done: 50%; }
 .stage.full { --done: 100%; }
 
@@ -96,55 +102,92 @@ h2 { font-size: clamp(2.2rem, 4.6vw, 4.3rem); letter-spacing: -.05em; }
 .pitch p:last-child { margin: 0; }
 @media (max-width: 860px) { .pitch { grid-template-columns: minmax(0, 1fr); } }
 
-.trial { margin: 0; border: 1px solid var(--ink); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); }
+/* One clause, and the script under it. The path runs from the clause, along the
+   bus, down one branch and into the answer. */
+.trial { margin: 0; border: 1px solid var(--ink); }
 .trial > * { padding: clamp(22px, 2.8vw, 44px); }
-.trial h3 { font-size: 1.15rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.3; margin-bottom: 18px; }
-.trial .said { grid-column: 1; grid-row: 2; background: #fffdf8; font: 400 clamp(1.2rem, 1.75vw, 1.6rem)/1.5 var(--human); }
-.trial .said p { margin: 0 0 20px; }
-.trial mark { background: none; color: inherit; border-bottom: 2px dotted currentColor; }
-.trial .argue { list-style: none; font-size: 1.12rem; line-height: 1.45; font-style: italic; display: grid; gap: 6px; min-height: 5.8em; align-content: start; margin: 0; }
-.trial .exact { grid-column: 2; grid-row: 2; border-left: 1px solid var(--ink); }
-.terms { list-style: none; }
-.terms li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 2px 14px; padding: 13px 10px; margin-inline: -10px; border-top: 1px solid var(--rule); transition: background-color .2s; }
-.terms li::before { content: ""; width: 16px; height: 16px; margin-top: 4px; border: 2px solid var(--signal); background: var(--signal); transition: background-color .25s; }
-.terms li[data-met="no"]::before { background: transparent; border-color: var(--ink); }
-.terms b { font: 500 .98rem/1.5 var(--mono); letter-spacing: -.02em; }
-.terms span { grid-column: 2; font-size: .97rem; line-height: 1.45; color: var(--ink-2); }
-.terms li[data-met="no"] span { color: var(--ink); font-weight: 500; }
-.trial:has([data-term="a"]:hover) [data-of="a"], .trial:has([data-term="b"]:hover) [data-of="b"],
-.trial:has([data-term="c"]:hover) [data-of="c"], .trial:has([data-term="d"]:hover) [data-of="d"] { background: var(--sky-light); }
-.trial .happened { grid-column: 1 / -1; grid-row: 1; border-bottom: 1px solid var(--ink); background: var(--sky-light); }
-.knobs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 3vw; align-items: start; }
-.knob label { display: flex; justify-content: space-between; gap: 10px; font-weight: 500; font-size: 1rem; line-height: 1.3; }
-.knob output { font: 500 1rem/1.3 var(--mono); white-space: nowrap; }
-.knob input[type="range"] { appearance: none; width: 100%; height: 44px; min-height: 0; margin: 0; padding: 0; border: 0; background: linear-gradient(var(--ink), var(--ink)) no-repeat 0 50% / 100% 2px; cursor: pointer; }
-.knob input[type="range"]::-webkit-slider-thumb { appearance: none; width: 22px; height: 22px; border: 0; border-radius: 0; background: var(--signal); }
-.knob input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border: 0; border-radius: 0; background: var(--signal); }
-.knob .check { justify-content: flex-start; align-items: center; min-height: 44px; margin-top: 6px; cursor: pointer; }
-.knob .check input { appearance: none; width: 22px; height: 22px; min-height: 0; margin: 0; padding: 0; border: 2px solid var(--ink); background: var(--white); cursor: pointer; }
-.knob .check input:checked { background: var(--signal); border-color: var(--signal); }
-.trial .result { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 16px 0; align-items: center; background: var(--signal); color: var(--white); }
-.result .sum { font: 500 clamp(2.4rem, 5vw, 4.6rem)/1 var(--sans); letter-spacing: -.055em; font-variant-numeric: tabular-nums; margin: 0; }
-.result .sum small { display: block; font: 500 1.05rem/1.4 var(--sans); letter-spacing: -.01em; margin-bottom: 10px; }
-.result .math { margin: 0; padding-left: clamp(22px, 2.8vw, 44px); font: 400 .98rem/1.7 var(--mono); letter-spacing: -.02em; list-style: none; min-height: 6.8em; align-content: center; }
-.result .math li { display: flex; justify-content: space-between; gap: 20px; }
-.result .math span + span { white-space: nowrap; }
+.trial h3, .script legend { font: 600 1.15rem/1.3 var(--sans); letter-spacing: -.02em; margin: 0 0 18px; }
+.trial .said { background: #fffdf8; font: 400 clamp(1.3rem, 2.3vw, 2.1rem)/1.42 var(--human); letter-spacing: -.01em; }
+.trial .said p { margin: 0; max-width: 34em; }
+.trial mark { background: none; color: inherit; border-bottom: 2px dotted var(--signal); }
+.trial .said .argue { margin-top: 22px; font-size: 1.12rem; line-height: 1.5; letter-spacing: 0; display: flex; flex-wrap: wrap; gap: 2px 18px; min-height: 3em; align-content: start; }
+.argue span { font: 500 1rem/1.7 var(--sans); }
+
+.script { --line: #b9bdc6; border: 0; border-top: 1px solid var(--ink); margin: 0; min-width: 0; }
+.script legend { float: left; width: 100%; padding: 0; margin-bottom: 26px; }
+.branches { clear: both; position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.branch { position: relative; display: flex; flex-direction: column; padding-top: 30px; color: var(--ink-2); }
+.branch > * { margin-right: 28px; }
+/* the bus across the top, and each branch's trunk */
+.branch::before { content: ""; position: absolute; top: 0; left: 10px; right: -12px; height: 2px; background: var(--line); }
+.branch:last-child::before { right: auto; width: 2px; }
+.branch::after { content: ""; position: absolute; top: 0; bottom: 0; left: 10px; width: 2px; background: var(--line); }
+.branch.is-before::before { background: var(--signal); height: 4px; top: -1px; }
+.branch.is-on::after { background: var(--signal); width: 4px; left: 9px; }
+.branch.is-on { color: var(--ink); }
+.pick, .cond { position: relative; z-index: 1; display: block; padding-left: 36px; line-height: 1.4; }
+.pick { min-height: 44px; font: 500 1.45rem/1.15 var(--sans); letter-spacing: -.035em; cursor: pointer; }
+.pick:hover { color: var(--signal); }
+.pick input, .script .cond input[type="checkbox"], .cond[data-met]::before { position: absolute; left: 0; top: 2px; width: 22px; height: 22px; min-height: 0; margin: 0; padding: 0; appearance: none; border: 2px solid var(--ink); border-radius: 0; background: var(--white); cursor: pointer; }
+.pick input { border-radius: 50%; }
+.pick input:checked { border-color: var(--signal); background: radial-gradient(var(--signal) 45%, var(--white) 50%); }
+.cond { margin-top: 20px; font-size: 1rem; }
+.cond > label { font-weight: 400; display: block; }
+label.cond { cursor: pointer; font-weight: 400; }
+.cond[data-met]::before { content: ""; top: 0; cursor: auto; }
+.script .cond input[type="checkbox"] { top: 0; }
+.branch.is-on .cond[data-met="yes"]::before, .branch.is-on .cond input[type="checkbox"]:checked, .shared input[type="checkbox"]:checked { background: var(--signal) !important; border-color: var(--signal) !important; }
+.branch:not(.is-on) .cond[data-met="yes"]::before, .branch:not(.is-on) .cond input[type="checkbox"]:checked { background: var(--line); }
+.branch:not(.is-on) :is(.cond[data-met]::before, .cond input[type="checkbox"]), .branch:not(.is-on) .cond[data-met]::before { border-color: var(--line); }
+.script :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.dial { display: grid; grid-template-columns: minmax(0, 1fr) 3.2em; gap: 12px; align-items: center; }
+.dial output { font: 500 1rem/1 var(--mono); text-align: right; color: var(--ink); }
+.dial input[type="range"] { appearance: none; width: 100%; height: 44px; min-height: 0; margin: 0; padding: 0; border: 0; background: linear-gradient(var(--ink), var(--ink)) no-repeat 0 50% / 100% 2px; cursor: pointer; }
+.dial input[type="range"]::-webkit-slider-thumb { appearance: none; width: 14px; height: 26px; border: 0; border-radius: 0; background: var(--ink); }
+.dial input[type="range"]::-moz-range-thumb { width: 14px; height: 26px; border: 0; border-radius: 0; background: var(--ink); }
+.branch:not(.is-on) .dial { display: none; }
+/* every branch runs into one last condition */
+.shared { padding-block: 34px 0; margin: 0; font-weight: 500; }
+.shared::before { content: ""; position: absolute; top: 0; left: 10px; width: calc(75% + 2px); height: 4px; margin-top: -1px; background: linear-gradient(var(--signal), var(--signal)) no-repeat 0 0 / calc(var(--here, 0) * 33.34%) 100%, linear-gradient(var(--line), var(--line)) no-repeat 0 1px / 100% 2px; }
+.shared::after { content: ""; position: absolute; z-index: -1; top: 0; left: 9px; width: 4px; bottom: calc(-1 * clamp(22px, 2.8vw, 44px)); background: var(--signal); }
+.script .shared input[type="checkbox"] { top: 33px; }
+
+.trial .result { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 16px 6vw; align-items: end; background: var(--signal); color: var(--white); }
+.result .sum { font: 500 clamp(3.4rem, 8vw, 7rem)/.95 var(--sans); letter-spacing: -.06em; margin: 0; }
+.result .sum small { display: block; font: 500 1.05rem/1.4 var(--sans); letter-spacing: -.01em; margin-bottom: 8px; }
+.result .why { margin: 0; font: 500 clamp(1.2rem, 1.7vw, 1.5rem)/1.3 var(--sans); letter-spacing: -.02em; min-height: 6.4em; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; }
+.result .why small { font: 400 .98rem/1.5 var(--sans); letter-spacing: 0; max-width: 34em; }
 .trial-note { margin: 16px 0 0; font-size: .95rem; color: var(--ink-2); max-width: 46em; }
 @media (max-width: 900px) {
-  .trial, .trial .result { grid-template-columns: minmax(0, 1fr); }
-  .trial .said, .trial .exact { grid-column: 1; grid-row: auto; }
-  .trial .exact { border: 0; border-top: 1px solid var(--ink); }
-  .knobs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 28px; }
-  .result .math { padding: 0; min-height: 0; }
+  .branches { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .branch { padding: 0 0 18px; }
+  .branch > * { margin-right: 0; }
+  .branch::before { display: none; }
+  .branch::after { bottom: 0; }
+  .branch.is-on { padding-bottom: 28px; }
+  .branch::after { background: var(--signal); width: 4px; left: 9px; }
+  .branch:not(.is-on) .cond { display: none; }
+  .shared { padding-top: 8px; }
+  .shared::before { display: none; }
+  .script .shared input[type="checkbox"] { top: 7px; }
+  .trial .result { grid-template-columns: minmax(0, 1fr); }
+  .result .why { min-height: 0; }
 }
-@media (max-width: 560px) { .knobs { grid-template-columns: minmax(0, 1fr); gap: 8px; } }
 
-/* From words to code to conditions */
-.forms { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 4vw; margin-top: clamp(64px, 8vw, 120px); }
-.forms svg { display: block; width: 100%; max-width: 250px; height: auto; margin-bottom: 24px; }
-.forms b { display: block; font: 500 clamp(1.5rem, 2.1vw, 2rem)/1.1 var(--sans); letter-spacing: -.04em; margin-bottom: 10px; }
-.forms span { display: block; max-width: 26em; }
-@media (max-width: 860px) { .forms { grid-template-columns: minmax(0, 1fr); } .forms svg { max-width: 180px; margin-bottom: 16px; } }
+/* Who decides: a filled square is the one that counts */
+.settle { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 28px 6vw; align-items: start; margin-top: clamp(64px, 8vw, 120px); }
+.settle h3 { font-size: clamp(1.7rem, 2.6vw, 2.5rem); margin-bottom: 16px; }
+.settle p { margin: 0; max-width: 30em; }
+.settle table { width: 100%; border-collapse: collapse; }
+.settle th, .settle td { text-align: left; vertical-align: top; padding: 20px 12px 20px 0; border-bottom: 1px solid var(--ink); font-weight: 400; }
+.settle thead :is(th, td) { padding-top: 0; font-weight: 600; }
+.settle tbody th { font-weight: 600; width: 40%; }
+.settle i { font-style: normal; display: flex; gap: 10px; align-items: baseline; }
+.settle i::before { content: ""; flex: none; width: 16px; height: 16px; translate: 0 2px; border: 2px solid var(--signal); background: var(--signal); }
+.settle i.off { color: var(--ink-2); }
+.settle i.off::before { border-color: var(--ink); background: none; }
+@media (max-width: 860px) { .settle { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 480px) { .settle { font-size: 1rem; } .settle i { gap: 7px; } .settle :is(th, td) { padding-right: 8px; } }
 
 .unanswered { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 32px 6vw; margin-top: clamp(64px, 8vw, 120px); }
 .unanswered h3 { font-size: clamp(1.7rem, 2.6vw, 2.5rem); }

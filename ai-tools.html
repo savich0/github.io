@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Built with AI | Jonathan G. Savich</title>
-  <meta name="description" content="AI-native contracts, an idea in progress by attorney Jonathan G. Savich, and the AI tools that go with his practice: Savi for clients and The Drafting Baseline for law firms.">
+  <meta name="description" content="What attorney Jonathan G. Savich is building with AI: The Drafting Baseline for law firms, Savi for clients, and an early plan for AI-native contracts.">
   <meta property="og:title" content="Built with AI | Jonathan G. Savich">
-  <meta property="og:description" content="AI-native contracts, an idea in progress by attorney Jonathan G. Savich, and the AI tools that go with his practice: Savi for clients and The Drafting Baseline for law firms.">
+  <meta property="og:description" content="What attorney Jonathan G. Savich is building with AI: The Drafting Baseline for law firms, Savi for clients, and an early plan for AI-native contracts.">
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23fff' d='M0 0h64v64H0z'/%3E%3Cpath fill='%231238ff' d='M6 6h22v22H6zM36 6h22v22H36zM6 36h22v22H6z'/%3E%3Cpath fill='none' stroke='%230c0d10' stroke-width='4' d='M38 38h18v18H38z'/%3E%3C/svg%3E">
@@ -27,7 +27,6 @@
   </script>
   <link rel="stylesheet" href="assets/css/site.css">
   <link rel="stylesheet" href="assets/css/ai.css">
-  <noscript><style>.trial .happened { display: none; }</style></noscript>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -47,15 +46,15 @@
 
   <main id="main">
     <section class="lab">
-      <canvas data-lattice aria-hidden="true"></canvas>
+      <canvas data-contract aria-hidden="true"></canvas>
       <div class="lab-copy">
         <h1>What I’m building with AI</h1>
-        <p class="lede">The rest of this site is about me, a lawyer. This part is about software: tools you can use now, and a new kind of contract I’m still working out.</p>
-        <nav class="filters" aria-label="On this page">
-          <a class="chip" href="#contracts">AI-native contracts</a>
-          <a class="chip" href="#for-clients">For clients</a>
-          <a class="chip" href="#for-lawyers">For lawyers</a>
-        </nav>
+        <p class="lede">The rest of this site is about me, a lawyer. This part is about the software, and how far along each piece is.</p>
+        <ul class="standing">
+          <li><a class="stage full" href="#for-lawyers"><b>The Drafting Baseline</b> Ready to go: live and in testing</a></li>
+          <li><a class="stage half" href="#for-clients"><b>Savi</b> Built, still experimental</a></li>
+          <li><a class="stage" href="#contracts"><b>AI-native contracts</b> Very early planning</a></li>
+        </ul>
       </div>
     </section>
 
@@ -63,90 +62,82 @@
       <div class="wrap">
         <div class="pitch">
           <div>
-            <p class="stage">An idea in progress, not a product</p>
+            <p class="stage">Very early planning</p>
             <h2>AI-native contracts</h2>
           </div>
           <div>
-            <p class="lede">A contract that goes past plain language. Every term is an absolute condition: it is met or it is not, and each answer has one result.</p>
-            <p>Plain language still leaves room to argue about what a word meant. I’m working on contracts written so that there is nothing left to interpret, something like a smart contract with AI built in from the start.</p>
+            <p class="lede">A normal contract in plain language, with a script underneath the parts that need certainty.</p>
+            <p>Picture a paragraph connected to its own skill tree. You read the clause the way you always would. Under it, the script lays out every condition that decides what the words mean, and each one is either met or not met.</p>
           </div>
         </div>
 
-        <figure class="trial" data-trial aria-label="The same deal as plain language and as exact conditions">
-          <div class="happened">
-            <h3>One coffee delivery. Change what happened.</h3>
-            <div class="knobs">
-              <div class="knob">
-                <label for="t-late">Delivered <output for="t-late" data-out="late">3 days late</output></label>
-                <input type="range" id="t-late" min="0" max="14" value="3">
+        <figure class="trial" data-clause aria-label="One clause in plain language, and the script under it">
+          <div class="said">
+            <h3>The clause, in plain language</h3>
+            <p>“Liquidation Event” means a sale, merger or winding up in which <mark>control</mark> of the Company, or <mark>substantially all</mark> of its assets, passes to someone else.</p>
+            <p class="argue"><span>What the words leave open</span> <i data-open>Do stockholders who keep 45% of the votes still have “control”?</i></p>
+          </div>
+          <fieldset class="script" disabled>
+            <legend>The script under it. Pick a deal and change the facts.</legend>
+            <div class="branches">
+              <div class="branch is-on" data-branch="merger">
+                <label class="pick"><input type="radio" name="deal" value="merger" checked> Merger</label>
+                <div class="cond" data-cond="merged" data-met="yes">
+                  <label for="c-merged"><span class="sr" data-said="merged">Met. </span>Stockholders from before keep 50% of the votes or less</label>
+                  <div class="dial"><input type="range" id="c-merged" min="0" max="100" value="45"><output for="c-merged" data-out="merged">45%</output></div>
+                </div>
               </div>
-              <div class="knob">
-                <label for="t-weight">Weight <output for="t-weight" data-out="weight">400 lb</output></label>
-                <input type="range" id="t-weight" min="300" max="400" step="10" value="400">
+              <div class="branch is-after" data-branch="assets">
+                <label class="pick"><input type="radio" name="deal" value="assets"> Asset sale</label>
+                <div class="cond" data-cond="sold" data-met="no">
+                  <label for="c-sold"><span class="sr" data-said="sold">Not met. </span>80% of the assets or more are sold, by value</label>
+                  <div class="dial"><input type="range" id="c-sold" min="0" max="100" value="70"><output for="c-sold" data-out="sold">70%</output></div>
+                </div>
+                <label class="cond"><input type="checkbox" id="c-outside" checked> The buyer is outside the company</label>
               </div>
-              <div class="knob">
-                <label for="t-age">Roasted before delivery <output for="t-age" data-out="age">9 days</output></label>
-                <input type="range" id="t-age" min="1" max="14" value="9">
+              <div class="branch is-after" data-branch="funding">
+                <label class="pick"><input type="radio" name="deal" value="funding"> Funding round</label>
+                <label class="cond"><input type="checkbox" id="c-more"> It does more than raise money for the company</label>
+                <div class="cond" data-cond="funded" data-met="yes">
+                  <label for="c-funded"><span class="sr" data-said="funded">Met. </span>Stockholders from before keep 50% of the votes or less</label>
+                  <div class="dial"><input type="range" id="c-funded" min="0" max="100" value="48"><output for="c-funded" data-out="funded">48%</output></div>
+                </div>
               </div>
-              <div class="knob">
-                <label class="check"><input type="checkbox" id="t-objects"> The buyer objects in writing</label>
+              <div class="branch is-after" data-branch="winding">
+                <label class="pick"><input type="radio" name="deal" value="winding"> Winding up</label>
+                <label class="cond"><input type="checkbox" id="c-approved" checked> The board and stockholders approved it</label>
               </div>
             </div>
-          </div>
-
-          <div class="said">
-            <h3>In plain language</h3>
-            <p>Seller will <mark data-term="a">promptly</mark> deliver <mark data-term="b">the month’s coffee</mark> in <mark data-term="c">good condition</mark>. Buyer will pay within a reasonable time, unless Buyer has a <mark data-term="d">good faith</mark> objection.</p>
-            <ul class="argue">
-              <li>Is 3 days late still “promptly”?</li>
-              <li>Is a roast 9 days old in “good condition”?</li>
-              <li>And when is a “reasonable time” up?</li>
-            </ul>
-          </div>
-
-          <div class="exact">
-            <h3>As absolute conditions</h3>
-            <ul class="terms">
-              <li data-of="a" data-met="no"><b><span class="sr" data-state="a">Not met. </span>Delivered by the 1st, 5:00 p.m.</b><span>If not: price falls 2% a day. After day 10 the order ends and nothing is owed.</span></li>
-              <li data-of="b" data-met="yes"><b><span class="sr" data-state="b">Met. </span>400 lb on the carrier’s scale</b><span>If not: the buyer pays only for the pounds delivered.</span></li>
-              <li data-of="c" data-met="no"><b><span class="sr" data-state="c">Not met. </span>Roasted 7 days or less before delivery</b><span>If not: price falls 10%.</span></li>
-              <li data-of="d" data-met="yes"><b><span class="sr" data-state="d">Met. </span>No written objection in 3 business days</b><span>If not: payment is held until the person both sides named decides.</span></li>
-            </ul>
-          </div>
-
+            <label class="cond shared"><input type="checkbox" id="c-nowaiver" checked> The preferred stockholders have not waived it in writing</label>
+          </fieldset>
           <div class="result" aria-live="polite">
-            <p class="sum"><small>The buyer pays exactly:</small><span data-sum>$4,032.00</span></p>
-            <ul class="math">
-              <li><span>400 lb × $12.00</span><span>$4,800.00</span></li>
-              <li><span>3 days late, 2% a day</span><span>−$288.00</span></li>
-              <li><span>Roasted over 7 days before, 10%</span><span>−$480.00</span></li>
-              <li><span>When</span><span>day 10, 5:00 p.m.</span></li>
-            </ul>
+            <p class="sum"><small>Is it a Liquidation Event?</small><span data-answer>Yes</span></p>
+            <p class="why"><span data-why>Every condition on the path is met.</span> <small>A filled square is a condition that is met. If every square on the path is filled, the answer is yes. If one is empty, it is no.</small></p>
           </div>
         </figure>
-        <p class="trial-note">An illustration with made-up terms and numbers. It is not a form to use, and it is not legal advice.</p>
+        <p class="trial-note">An illustration with made-up wording and numbers. It is not a form to use, and it is not legal advice. A real script could run to hundreds of conditions.</p>
 
-        <ol class="forms">
-          <li>
-            <svg viewBox="0 0 250 120" aria-hidden="true"><path d="M0 12h54M64 12h28M102 12h70M182 12h40M0 36h30M40 36h66M116 36h36M162 36h62M0 60h72M82 60h22M114 60h58M182 60h30M0 84h44M54 84h60M124 84h28M162 84h66M0 108h62M72 108h34" stroke="#0c0d10" stroke-width="7"/></svg>
-            <b>Plain language</b><span>Says what the parties mean. What the words meant gets decided later, by people.</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 250 120" aria-hidden="true"><path d="M44 60h64M152 60h54" stroke="#0c0d10" stroke-width="3"/><path d="M1.500 39.500h41v41h-41z" fill="#fff" stroke="#0c0d10" stroke-width="3"/><path d="M108 38h44v44h-44z" fill="#1238ff"/><path d="M207.500 39.500h41v41h-41z" fill="#fff" stroke="#0c0d10" stroke-width="3"/></svg>
-            <b>Smart contract</b><span>Runs code when a condition is met. It covers only what someone coded ahead of time.</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 250 120" aria-hidden="true"><path d="M0 0h21v21H0zM33 0h21v21H33zM99 0h21v21H99zM132 0h21v21h-21zM198 0h21v21h-21zM0 33h21v21H0zM66 33h21v21H66zM99 33h21v21H99zM165 33h21v21h-21zM198 33h21v21h-21zM33 66h21v21H33zM66 66h21v21H66zM132 66h21v21h-21zM165 66h21v21h-21zM198 66h21v21h-21zM0 99h21v21H0zM33 99h21v21H33zM99 99h21v21H99zM132 99h21v21h-21zM165 99h21v21h-21z" fill="#1238ff"/><path d="M67.500 1.500h18v18h-18zM166.500 1.500h18v18h-18zM34.500 34.500h18v18h-18zM133.500 34.500h18v18h-18zM1.500 67.500h18v18h-18zM100.500 67.500h18v18h-18zM67.500 100.500h18v18h-18zM199.500 100.500h18v18h-18z" fill="none" stroke="#0c0d10" stroke-width="3"/></svg>
-            <b>AI-native contract</b><span>The whole deal as absolute conditions, with AI turning what the parties mean into terms that can only be met or not met.</span>
-          </li>
-        </ol>
+        <div class="settle">
+          <div>
+            <h3>Who settles a dispute?</h3>
+            <p>One way it could work: both sides agree up front that the script settles most things. If the dispute goes to arbitration or to court, only the plain words count.</p>
+          </div>
+          <table>
+            <caption class="sr">What decides at each stage, in one possible design</caption>
+            <thead><tr><td></td><th scope="col">Plain words</th><th scope="col">Script</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Most disagreements</th><td><i class="off">Read first</i></td><td><i>Decides</i></td></tr>
+              <tr><th scope="row">Arbitration or court</th><td><i>Decide</i></td><td><i class="off">Set aside</i></td></tr>
+            </tbody>
+          </table>
+        </div>
 
         <div class="unanswered">
-          <h3>What the idea still has to answer</h3>
+          <h3>Still open</h3>
           <dl>
-            <div><dt>Who settles the facts?</dt><dd>A condition is only as good as the scale, report or record behind it.</dd></div>
-            <div><dt>What stays with people?</dt><dd>Some terms are left open on purpose. The contract has to say whose judgment counts, and when.</dd></div>
-            <div><dt>How does a court read it?</dt><dd>If a dispute gets that far, a judge needs words that match the conditions exactly.</dd></div>
+            <div><dt>Which one wins, the script or the words?</dt><dd>It could also run the other way, with the plain words in control from the start.</dd></div>
+            <div><dt>How much should AI settle?</dt><dd>Everything short of arbitration, or only some of it. Each contract would have to say.</dd></div>
+            <div><dt>Who settles the facts?</dt><dd>A script is only as good as the numbers and records it is given.</dd></div>
           </dl>
         </div>
       </div>
@@ -160,7 +151,7 @@
         </div>
         <div class="tool">
           <a class="entry" href="savi.html">
-            <span class="who stage full">Ready to install in your own Claude</span>
+            <span class="who stage half">Built, still experimental</span>
             <h3><span>Savi</span></h3>
             <p>An agent that collects the context of your legal matter, rates whether a document needs a lawyer, and hands it to me. Nothing is sent until you say yes.</p>
           </a>
@@ -181,7 +172,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2>Pro tools for lawyers</h2>
-          <p>For attorneys and firms: drafting from precedent, diligence review and AI ethics compliance.</p>
+          <p>For attorneys and firms: drafting from precedent, reviewing diligence, and keeping an attorney in charge of the result.</p>
         </div>
         <dl class="definitions">
           <div><dt>Grounded</dt><dd>Output is drawn from vetted sources, such as a firm’s precedent library or published model forms, and every passage says where it came from.</dd></div>
@@ -190,7 +181,7 @@
         </dl>
         <div class="tool">
           <a class="entry" href="drafting-baseline.html">
-            <span class="who stage full">Set up firm by firm</span>
+            <span class="who stage full">Ready to go: live and in testing</span>
             <h3><span>The Drafting Baseline</span></h3>
             <p>Every AI draft follows the firm’s own drafting rules, by document type and by client. An objectivity agent then reads each draft cold and flags errors of substance. Supplemental drafting and review tools are built on the same baseline.</p>
           </a>
@@ -213,8 +204,8 @@
     <section class="closing on-red">
       <div class="wrap">
         <div>
-          <h2>Bringing AI into your firm?</h2>
-          <p>I help firms write AI policies and design workflows that hold up to ethics review.</p>
+          <h2>I build AI systems for law firms</h2>
+          <p>I’m for hire to design the system, roll it out, and work through the legal and ethics side as a lawyer.</p>
         </div>
         <a class="btn" href="work-with-me.html?area=ai_governance">Talk about your firm</a>
       </div>
